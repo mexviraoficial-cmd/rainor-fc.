@@ -252,7 +252,7 @@ html{overflow-x:clip}
 .esp .lu-fila{display:flex;justify-content:center;align-items:flex-end;padding-top:6%}
 .esp .lu{position:relative;flex:0 0 22%;aspect-ratio:3/4;margin:0 -2%;padding:0;border:0;border-radius:14px;overflow:hidden;background:#0b0c11;cursor:pointer;transform:scale(.9);transform-origin:50% 100%;transition:transform .35s var(--ease);-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
 .esp .lu img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;display:block;filter:none}
-.esp .lu::after{content:'';position:absolute;inset:0;background:#050608;opacity:.62;transition:opacity .35s var(--ease);pointer-events:none}
+.esp .lu::after{content:'';position:absolute;inset:0;background:#050608;opacity:.7;transition:opacity .35s var(--ease);pointer-events:none}
 .esp .lu[aria-pressed=true]::after{opacity:0}
 .esp .lu[aria-pressed=true]{transform:scale(1.18);z-index:3}
 .esp .lu:focus-visible{outline:2px solid #8e9cff;outline-offset:4px}
