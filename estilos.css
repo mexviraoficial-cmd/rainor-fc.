@@ -171,6 +171,19 @@ nav#menu .drop-m a.aqui:not(.redes a){background:var(--azul)}
 @media(max-width:1000px){.ucl-g{grid-template-columns:1fr}}
 @media(max-width:720px){.formato{grid-template-columns:1fr 1fr}.bombos{grid-template-columns:1fr 1fr}}
 
+/* Tarjetas de campeones con ilustración (estilo esports) */
+.tri .k.ilu{padding:0;justify-content:flex-end;background:#0b0c11}
+.tri .k.ilu>.ilu-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%;filter:saturate(.95) contrast(1.05);transition:transform .8s var(--ease),filter .5s}
+.tri .k.ilu:hover>.ilu-img{transform:scale(1.05);filter:saturate(1.1) contrast(1.08)}
+.tri .k.ilu::after{height:58%;background:linear-gradient(#0b0c1100,#0b0c11e6 62%,#0b0c11)}
+.tri .ilu-tag{position:absolute;z-index:2;left:16px;top:16px;padding:5px 10px;border-radius:6px;background:#050608b3;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:12px;font-weight:600;color:#d7d9df}
+.tri .k.sin .ilu-tag{display:none}
+.tri .ilu-tx{position:relative;z-index:1;width:100%;padding:clamp(20px,1.8vw,30px);text-align:center;display:flex;flex-direction:column;align-items:center}
+.tri .ilu-tx p{font-family:Gaming,Archivo,sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--claro)}
+.tri .ilu .a{font-family:Gaming,Archivo,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(28px,2.6vw,44px);letter-spacing:.02em;margin:4px 0 18px;text-shadow:0 4px 20px #000}
+.tri .ilu .b{margin-top:0}
+.tri .k.ilu::before{z-index:2}
+
 /* Eventos */
 .evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
 .ev{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.2vw,36px);min-height:290px;background:linear-gradient(160deg,#10142e,var(--carta) 55%)}

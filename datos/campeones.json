@@ -12,7 +12,7 @@
   {"torneo": 11, "jugador": "manti09", "jugadores": 48},
   {"torneo": 12, "jugador": "14 〆 D O U E ツ", "jugadores": 48},
   {"torneo": 13, "jugador": "Katsu_rx", "jugadores": 48},
-  {"torneo": 14, "jugador": "14 〆 D O U E ツ", "jugadores": 48},
-  {"torneo": 15, "jugador": "brayanlmbp", "jugadores": 48},
-  {"torneo": 16, "jugador": "Katsu_rx", "jugadores": 28}
+  {"torneo": 14, "jugador": "14 〆 D O U E ツ", "jugadores": 48, "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_174421_f6163705-db55-4c48-ad1c-2234ac479250.f6cb4f02caa7692629e2b74c495e3c784a7dbffb91b31ef8c0f0159d614ef49b.png", "apodo": "El capitán"},
+  {"torneo": 15, "jugador": "brayanlmbp", "jugadores": 48, "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_174424_3e929b76-bb5d-4146-8e34-e6968c8fef82.9a1221140263ebd6624bde79553bbb38c50df982e250b6ce4928ed6db685b849.png", "apodo": "El rayo"},
+  {"torneo": 16, "jugador": "Katsu_rx", "jugadores": 28, "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_174416_fedcd22f-a75c-4153-9589-f631b5fa6682.1338f692fc18122766c7780fcb162dc43c6fde057361347aa5d5e74c711f1c9e.png", "apodo": "El central"}
 ]
