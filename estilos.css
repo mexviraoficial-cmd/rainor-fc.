@@ -521,5 +521,4 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
 .patro-riel a{color:var(--suave);font-weight:700;font-size:18px;white-space:nowrap}
 .patro-riel img{height:40px;width:auto;opacity:.8;transition:opacity .2s}.patro-riel a:hover img{opacity:1}
 @keyframes patro{to{transform:translateX(-50%)}}
-@media(max-width:560px){.tile-t{font-size:clamp(15px,4.5vw,20px);overflow-wrap:anywhere}}
-.tile[href="#noticias"]>img{object-position:0 50%}
+@media(max-width:560px){.tile-t{font-size:clamp(15px,4.5vw,20px)}.t-alta .tile-t{font-size:clamp(14px,4vw,18px)}}
