@@ -24,15 +24,13 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
 
 /* Apartados en bloques: al presionar uno se muestra solo ese */
 {
-  const panes = $$('.panel'), tabs = $$('[data-tab]'), ids = panes.map(p => p.id), paneles = $('.paneles'), navs = $$('nav#menu a[href^="#"]');
+  const panes = $$('.panel'), ids = panes.map(p => p.id), paneles = $('.paneles'), navs = $$('nav#menu a[href^="#"]');
   const abrir = (id, baja) => {
     panes.forEach(p => { const ok = p.id === id; if (ok && p.hidden) { p.classList.remove('entra'); void p.offsetWidth; p.classList.add('entra'); } p.hidden = !ok; });
-    tabs.forEach(t => { const ok = t.dataset.tab === id; t.setAttribute('aria-selected', ok); t.tabIndex = ok ? 0 : -1; if (ok) t.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'auto' }); });
-    navs.forEach(a => a.classList.toggle('aqui', a.getAttribute('href') === '#' + id));
-    if (baja) { const tope = $('header').offsetHeight + $('.pestanas').offsetHeight + 8; scrollTo({ top: paneles.getBoundingClientRect().top + scrollY - tope, behavior: calma.matches ? 'auto' : 'smooth' }); }
+    navs.forEach(a => { const ok = a.getAttribute('href') === '#' + id; a.classList.toggle('aqui', ok); ok ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+    if (baja) { const tope = $('header').offsetHeight + 16; scrollTo({ top: paneles.getBoundingClientRect().top + scrollY - tope, behavior: calma.matches ? 'auto' : 'smooth' }); }
     history.replaceState(null, '', '#' + id);
   };
-  tabs.forEach((t, i) => { t.onclick = () => abrir(t.dataset.tab, true); t.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); abrir(n.dataset.tab, false); }; });
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href').slice(1); if (!ids.includes(id)) return; e.preventDefault(); menu(false); abrir(id, true); });
   const h = location.hash.slice(1); abrir(ids.includes(h) ? h : 'torneos', false);
   if (ids.includes(h)) requestAnimationFrame(() => abrir(h, true));
