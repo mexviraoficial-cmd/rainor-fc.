@@ -22,7 +22,7 @@ Agrega una línea al final con el nuevo campeón y cuántos jugadores participar
 La portada, la lista de campeones y los torneos recientes se actualizan solos.
 
 ## datos/videos.json
-La página muestra los primeros 4. Para elegir el video de fondo de Comunidad, agrega `"fondo": true` a ese video; si ninguno lo tiene, se usa el primero. `id` es lo que va después de `/shorts/` o de `watch?v=` en el enlace de YouTube.
+La página muestra los primeros 4. `id` es lo que va después de `/shorts/` o de `watch?v=` en el enlace de YouTube.
 
 ## datos/eventos.json
 Eventos del juego FC Mobile. Cada uno lleva:

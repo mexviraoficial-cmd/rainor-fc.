@@ -122,10 +122,15 @@ header .sig{justify-self:end}header .b{justify-self:end;min-height:46px;padding:
 /* Comunidad */
 /* Video de fondo en Comunidad */
 .cab-video{position:relative;overflow:hidden;border-radius:var(--r);padding:clamp(64px,8vw,130px) 20px;background:#04050a;isolation:isolate}
-.fondo-v{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#04050a center/cover no-repeat}
-.fondo-v iframe{position:absolute;left:0;top:50%;width:100%;aspect-ratio:9/16;height:auto;transform:translateY(-50%);border:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
-.fondo-v.lista iframe{opacity:1}
-.fondo-v::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 90% at 50% 50%,#050608aa,#050608ee),linear-gradient(#1f3fff33,#05060866)}
+.fondo-v{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#06071a}
+.fondo-v i{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;filter:blur(60px);opacity:.7}
+.fondo-v i:nth-child(1){background:#5865f2;left:-8%;top:-30%}
+.fondo-v i:nth-child(2){background:#25f4ee;left:22%;top:40%;width:34%;opacity:.45}
+.fondo-v i:nth-child(3){background:#fe2c55;left:52%;top:-25%;width:36%;opacity:.55}
+.fondo-v i:nth-child(4){background:#dd2a7b;right:-10%;top:30%}
+.fondo-v i:nth-child(5){background:#1f3fff;left:30%;top:-45%;width:40%}
+.fondo-v::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 80% at 50% 50%,#05060888,#050608cc)}
+.anim .fondo-v i{animation:deriva 14s ease-in-out infinite alternate}.anim .fondo-v i:nth-child(2){animation-duration:11s;animation-direction:alternate-reverse}.anim .fondo-v i:nth-child(3){animation-duration:16s}.anim .fondo-v i:nth-child(4){animation-duration:12s;animation-direction:alternate-reverse}.anim .fondo-v i:nth-child(5){animation-duration:18s}
 .cab-video .baj{color:#d7d9df}
 
 /* Fondos animados con el color de cada red */
