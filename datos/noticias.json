@@ -103,7 +103,9 @@
     "titulo": "Mira el MLS All-Star en vivo en FCM TV",
     "resumen": "Los eventos del All-Star se transmitieron dentro del juego, y los jugadores recibieron una prueba gratis de Apple TV.",
     "imagen": "duelo",
-    "enlace": "https://www.ea.com/es-mx/games/ea-sports-fc/fc-mobile/news/appletv-offer-2026-mls-allstar"
+    "enlace": "https://www.ea.com/es-mx/games/ea-sports-fc/fc-mobile/news/appletv-offer-2026-mls-allstar",
+    "imagen_url": "img/noticias/mls-all-star.webp",
+    "credito": "EA SPORTS FC"
   },
   {
     "fecha": "2026-07-24",
