@@ -63,7 +63,7 @@ header .sig{justify-self:end}header .b{justify-self:end;min-height:46px;padding:
 .red-c .ic{display:flex;align-items:center;gap:10px}.red-c .ic svg{width:22px;height:22px;flex:none;transition:transform .4s var(--ease)}.red-c:hover .ic svg{transform:scale(1.2) rotate(-8deg)}
 
 /* Cifras */
-.cifras{display:grid;grid-template-columns:repeat(4,1fr);margin-top:var(--g);border:1px solid var(--linea);border-radius:var(--r);overflow:hidden}
+.cifras{display:grid;grid-template-columns:.8fr repeat(4,1fr);margin-top:var(--g);border:1px solid var(--linea);border-radius:var(--r);overflow:hidden}
 .cifras div{padding:clamp(22px,2.4vw,40px);border-left:1px solid var(--linea);position:relative}.cifras div:first-child{border:0}
 .cifras b{display:block;font-stretch:125%;font-weight:850;font-size:clamp(34px,4vw,64px);line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(#fff 40%,var(--claro));-webkit-background-clip:text;background-clip:text;color:transparent}
 .cifras span{display:block;margin-top:10px;color:var(--suave);font-size:15px}
@@ -193,3 +193,8 @@ html.anim .rev.zoom{transform:scale(.94)}html.anim .rev.zoom.vis{transform:none}
 @media(max-width:520px){.vids{gap:20px 12px}.vids a{font-size:15px}.tor dl{grid-template-columns:1fr}}
 @media(hover:none){.tilt{transform:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.tilt{transform:none!important}}
+
+.cifras .tres{padding:0;background:radial-gradient(closest-side,#1f3fff55,transparent);display:grid;place-items:center}
+.tres model-viewer{width:100%;height:100%;min-height:180px;--poster-color:transparent;background:transparent}
+.cifras .tres+div{border-left:1px solid var(--linea)}
+@media(max-width:1000px){.cifras{grid-template-columns:1fr 1fr}.cifras .tres{grid-column:1/-1;border-bottom:1px solid var(--linea)}.tres model-viewer{min-height:220px}.cifras div:nth-child(3){border-left:1px solid var(--linea)}.cifras div:nth-child(4){border-left:0}}

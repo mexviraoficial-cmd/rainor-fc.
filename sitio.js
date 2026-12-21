@@ -176,4 +176,13 @@ if (anim && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => { let k = 0; es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el); el.style.setProperty('--d', Math.min(k++, 6) * .08 + 's'); el.classList.add('vis'); el.addEventListener('transitionend', ev => { if (ev.target === el && ev.propertyName === 'transform') { el.classList.remove('rev', 'vis', 'zoom'); el.style.removeProperty('--d'); } }); }); }, { rootMargin: '0px 0px -8% 0px' });
   $$('.cifras>div,.cab,.prox>*,.pasos li,.sub,.tri>.k,.banda,.letras,.par>.k,.nota,.ev,.filtros,.nt,.com>a,.fama,.vids>a,details,.lista li,footer>div>*').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) return; el.classList.add('rev'); if (el.matches('.nt,.ev,.com>a,.tri>.k')) el.classList.add('zoom'); io.observe(el); });
 } else $$('.pasos,.ev,.fama,.cab').forEach(el => el.classList.add('vista'));
+
+/* Escudo 3D: se balancea mostrando siempre el frente; se puede girar con el dedo o el mouse */
+{
+  const mv = $('.tres model-viewer');
+  /* El programa del 3D (1 MB) se descarga solo cuando el escudo está por aparecer */
+  if (mv) new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); const sc = document.createElement('script'); sc.type = 'module'; sc.src = 'js/model-viewer.min.js'; document.head.append(sc); }, { rootMargin: '300px' }).observe(mv);
+  if (mv && anim) { let suelto = true, t0 = performance.now(); mv.addEventListener('pointerdown', () => suelto = false); addEventListener('pointerup', () => { if (!suelto) setTimeout(() => { suelto = true; t0 = performance.now(); }, 1500); });
+    const gira = t => { if (suelto && !document.hidden) { const k = (t - t0) / 1000; mv.cameraOrbit = `${Math.sin(k * .9) * 32}deg ${85 + Math.sin(k * .6) * 6}deg auto`; } requestAnimationFrame(gira); }; mv.interpolationDecay = 120; requestAnimationFrame(gira); }
+}
 })();
