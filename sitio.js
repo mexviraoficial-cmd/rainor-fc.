@@ -80,7 +80,7 @@ let [torneos, grupos, campeones, videos, eventos, noticias, ucl] = await Promise
 if (campeones?.length) {
   const C = [...campeones].reverse(), d = $('#ficha'); let n = 0;
   pon('[data-campeon]', C[0].jugador); pon('[data-resumen]', `${C.length} torneos jugados`);
-  $('[data-lista]').innerHTML = C.map((c, i) => `<li><button type="button" data-i="${i}"><span>${esc(c.jugador)}</span><span>Torneo ${c.torneo}</span></button></li>`).join('');
+  $('[data-lista]').innerHTML = C.map((c, i) => `<li><button type="button" data-i="${i}" aria-label="${esc(c.jugador)}, torneo ${c.torneo}"><span>${esc(c.jugador)}</span><span class="t"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3a5 5 0 0 1-4.2 4.9A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1a5 5 0 0 1-2.8-3A5 5 0 0 1 4 8V5h3V3zm-1 4v1a3 3 0 0 0 1.2 2.4C7.1 10 7 9.5 7 9V7H6zm11 0v2c0 .5-.1 1-.2 1.4A3 3 0 0 0 18 8V7h-1z"/></svg>${c.torneo}</span></button></li>`).join('');
   $('[data-tri]').innerHTML = C.slice(0, 3).map((c, i) => c.ilustracion
     ? `<button type="button" class="k tilt ilu" data-i="${i}"><img class="ilu-img" src="${esc(c.ilustracion)}" width="900" height="1200" alt="" loading="lazy" decoding="async" onerror="this.src='img/${FOTOS[i]}-900.webp';this.onerror=null;this.closest('.ilu').classList.add('sin')"><span class="ilu-tag">Ilustración creada con IA</span><div class="ilu-tx"><p>Torneo ${c.torneo}${c.apodo ? ` · ${esc(c.apodo)}` : ''}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></div></button>`
     : `<button type="button" class="k tilt" data-i="${i}">${foto(FOTOS[i], '(max-width:720px) 130vw,33vw')}<p>Torneo ${c.torneo}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></button>`).join('');
@@ -108,6 +108,9 @@ if (torneos) {
   const tarjeta = t => { const f = hora(t.fecha), g = t.lugares % 4 ? '' : `${t.lugares / 4} grupos de 4`;
     return `<article class="k tor"><div class="top"><span class="chip on">Próximo</span><span class="chip">${f ? diaH(f) : 'Fecha por anunciar'}</span></div><h3 class="a">Torneo ${esc(t.numero)}</h3>${f ? `<div class="reloj" data-reloj="${esc(t.fecha)}">${['Días', 'Horas', 'Min', 'Seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>` : '<p class="espera"><i><span></span></i>Fecha por anunciar. Te avisamos en Discord.</p>'}<dl>${[['Lugares', t.lugares], ['Entrada', t.entrada], ['Premio', t.premio], ['Formato', g]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl><a class="b" href="https://discord.gg/4aphfzBJG">Inscribirme en Discord</a></article>`; };
   caja.innerHTML = (t ? tarjeta(t) : '') + (lista[1] ? lista.slice(1, 2).map(tarjeta).join('') : `<div class="k aviso"><div><h3 class="a">${t ? 'Después del ' + esc(t.numero) : 'Pronto, el siguiente'}</h3><p>Los torneos se anuncian primero en Discord. Activa las notificaciones para apartar tu lugar antes que nadie.</p></div><a class="b" href="https://discord.gg/4aphfzBJG">Activar avisos</a></div>`);
+  /* Portada: cuenta regresiva grande en la primera diapositiva */
+  const rp = $('[data-reloj-portada]');
+  if (rp) rp.innerHTML = t && hora(t.fecha) ? `<div class="reloj reloj--portada" data-reloj="${esc(t.fecha)}">${['días', 'horas', 'min', 'seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>` : '<p class="fecha-p">Fecha por anunciar</p>';
   const relojes = $$('[data-reloj]'), late = () => relojes.forEach(r => { let s = Math.max(0, Math.floor((hora(r.dataset.reloj) - Date.now()) / 1000)); const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60]; r.querySelectorAll('b').forEach((b, i) => { const x = String(v[i]).padStart(2, '0'); if (b.textContent !== x) { b.textContent = x; if (anim) { b.classList.remove('tic'); void b.offsetWidth; b.classList.add('tic'); } } }); });
   if (relojes.length) { late(); setInterval(late, 1000); }
   const cabeza = () => { const t = prox()[0], f = t && hora(t.fecha); pon('[data-num]', t ? t.numero : Math.max(0, ...torneos.map(t => t.numero)) + 1); pon('[data-fecha]', f && !isNaN(f) ? `${diaH(f)}. Faltan ${falta(f - Date.now())}` : 'Fecha por anunciar'); };
@@ -116,7 +119,9 @@ if (torneos) {
 }
 
 /* Grupos: la tabla sale de los marcadores */
-const aviso = '<li class="av"><h3 class="a">No te pierdas un partido</h3><p>Avisos en <a href="https://discord.gg/4aphfzBJG">Discord</a></p></li>';
+const aviso = '<li class="av"><h3 class="a">No te pierdas <em>un partido</em></h3><p>Avisos en Discord</p><a class="ap" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Activar avisos</a></li>';
+/* Equipo con su bandera a la izquierda, como los escudos en los calendarios de esports */
+const eq = n => { const m = /^([^\p{L}\s]+)\s+(.+)$/u.exec(n); return m ? `<span class="eq"><i aria-hidden="true">${m[1]}</i>${esc(m[2])}</span>` : `<span class="eq">${esc(n)}</span>`; };
 $('[data-sigue]').innerHTML = aviso;
 if (grupos) {
   const PARES = [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2]], L = Object.keys(grupos), res = m => /^\s*(\d+)\s*-\s*(\d+)\s*$/.exec(m || ''), nom = (l, i) => grupos[l].jugadores[i] || `Lugar ${l}${i + 1}`;
@@ -132,7 +137,7 @@ if (grupos) {
   };
   bl.forEach((b, i) => b.onclick = () => pinta(L[i])); pinta(L[0]);
   const pend = []; PARES.forEach(([a, b], k) => L.forEach(l => { if (!res(grupos[l].marcadores[k])) pend.push([l, Math.floor(k / 2) + 1, nom(l, a), nom(l, b)]); }));
-  $('[data-sigue]').innerHTML = pend.slice(0, 3).map(p => `<li><p>Grupo ${esc(p[0])}, jornada ${p[1]}</p><b>${esc(p[2])}</b><b>${esc(p[3])}</b></li>`).join('') + aviso;
+  $('[data-sigue]').innerHTML = pend.slice(0, 3).map(p => `<li class="pt"><p class="liga"><b>Mundial 2026</b><span> · Grupo ${esc(p[0])}</span></p><p class="cuando">Jornada ${p[1]}</p>${eq(p[2])}${eq(p[3])}</li>`).join('') + aviso;
 }
 
 /* Champions: tabla de la fase liga calculada con los marcadores */

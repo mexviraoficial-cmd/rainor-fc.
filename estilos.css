@@ -449,3 +449,46 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
   nav#menu .drop-m a.aqui:not(.redes a){background:none}
   nav#menu .drop-m a.aqui b{color:#8e9cff}
 }
+/* =====================================================================
+   DESTACADOS ESTILO ESPORTS (dic 2026): tarjeta grande con cuenta
+   regresiva al centro, franja de próximos partidos con banderas,
+   tarjeta de avisos y lista de campeones con copa y número.
+   ===================================================================== */
+.pase .s>img{top:0;height:100%;object-position:50% 45%}
+.pase .s::after{background:linear-gradient(to top,#04050a 0%,#04050ae0 24%,#04050a33 58%,#04050aa6 100%)}
+.pase .s>div{position:absolute;left:0;right:0;bottom:0;padding:0 20px clamp(56px,5vw,72px);display:flex;flex-direction:column;align-items:center}
+.pase .s .a{margin:6px auto 16px}
+.anim .vivo .s div>*{transition-duration:.45s}
+.pase .rp{padding:0}
+.reloj--portada{justify-content:center;gap:clamp(16px,2.2vw,30px);margin:0 0 18px}
+.reloj--portada div{min-width:0;padding:0;background:none}
+.reloj--portada b{font-size:clamp(32px,3.2vw,46px)}
+.reloj--portada span{font-size:14px;color:#c9ccd6;text-transform:none;letter-spacing:0}
+.pase .fecha-p{margin:0 0 18px;color:#fff;font-size:15px}
+.pase .s .b{min-height:46px;padding:0 24px;border-radius:6px}
+/* Franja de partidos */
+.sigue{grid-template-columns:repeat(4,minmax(0,1fr));background:#04050a}
+.sigue>*{padding:18px 20px 20px;border-left:1px solid #ffffff12}
+.sigue>.pt{background:radial-gradient(130% 120% at 50% 135%,#1f3fff3d,transparent 62%),#0b0c11}
+.sigue>.pt:first-child{background:#000}
+.sigue .liga{font-size:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sigue .liga b{display:inline;margin:0;font-weight:700}
+.sigue .liga span{color:var(--suave)}
+.sigue .cuando{font-size:14px;color:var(--suave);margin:2px 0 12px}
+.sigue .eq{display:flex;align-items:center;gap:12px;margin-top:10px;font-weight:700;font-size:15px;color:#fff;min-width:0}
+.sigue .eq i{flex:none;width:26px;font-style:normal;font-size:22px;line-height:1;text-align:center}
+/* Tarjeta de avisos */
+.sigue .av{display:flex;flex-direction:column;justify-content:center;background:radial-gradient(120% 130% at 100% 125%,#1f3fff80,transparent 62%),#0b0c11;border-left:1px solid #ffffff12}
+.sigue .av .a{font-size:clamp(17px,1.4vw,22px);text-transform:uppercase;line-height:1.05}
+.sigue .av .a em{display:block;font-style:normal;color:#5b74ff}
+.sigue .av p{color:#c9ccd6;font-size:14px;margin:8px 0 12px}
+.sigue .av .ap{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border:1px solid #ffffff55;border-radius:8px;font-weight:600;font-size:14px;color:#fff;text-decoration:none;transition:background .2s,border-color .2s}
+.sigue .av .ap:hover{background:#ffffff14;border-color:#fff}
+/* Lista de campeones: nombre en blanco, copa y número a la derecha */
+.lista button{font-weight:700;font-size:clamp(17px,1.35vw,20px);color:#fff}
+.lista .t{display:inline-flex;align-items:center;gap:8px;color:var(--suave);font-size:16px}
+.lista .t svg{color:#8e9cff}
+@media(max-width:720px){.sigue>*{padding:16px}.sigue .av{grid-column:1/-1}.pase .s>div{padding-bottom:56px}}
+.lista .t{min-width:3.4em;justify-content:flex-end;font-variant-numeric:tabular-nums}
+@media(max-width:720px){.sigue{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.sigue .liga{white-space:normal}}
