@@ -74,8 +74,12 @@ if (campeones?.length) {
   reales.forEach(c => cuenta[c.jugador] = (cuenta[c.jugador] || 0) + 1);
   const cifra = { torneos: campeones.length, participaciones: campeones.reduce((s, c) => s + (+c.jugadores || 0), 0), distintos: Object.keys(cuenta).length };
   $$('[data-cuenta]').forEach(b => { const k = b.dataset.cuenta; b.dataset.fin = cifra[k] ?? +k; b.textContent = (anim ? 0 : +b.dataset.fin).toLocaleString('es-MX') + (b.dataset.suf || ''); });
-  const top = Object.entries(cuenta).sort((a, b) => b[1] - a[1] || reales.findLastIndex(c => c.jugador === b[0]) - reales.findLastIndex(c => c.jugador === a[0])).slice(0, 5), max = top[0]?.[1] || 1;
-  $('[data-fama]').innerHTML = top.map(([j, v], i) => `<li><span>${i + 1}</span><div class="nb">${esc(j)}<i style="--w:${Math.max(8, v / max * 100)}%;--d:${i * .1}s"></i></div><b>${v}</b></li>`).join('');
+  /* Salón de la fama: los 5 primeros y un botón para ver a todos los campeones */
+  const top = Object.entries(cuenta).sort((a, b) => b[1] - a[1] || reales.findLastIndex(c => c.jugador === b[0]) - reales.findLastIndex(c => c.jugador === a[0])), max = top[0]?.[1] || 1;
+  const cuales = j => reales.filter(c => c.jugador === j).map(c => c.torneo);
+  $('[data-fama]').innerHTML = top.map(([j, v], i) => `<li${i >= 5 ? ' class="extra"' : ''}><span>${i + 1}</span><div class="nb"><span>${esc(j)} <small>Torneo${cuales(j).length > 1 ? 's' : ''} ${y(cuales(j))}</small></span><i style="--w:${Math.max(8, v / max * 100)}%;--d:${Math.min(i, 5) * .1}s"></i></div><b>${v}</b></li>`).join('');
+  const fama = $('.fama'), mas = $('[data-mas]');
+  if (top.length > 5) { mas.hidden = false; mas.querySelector('span').textContent = `Ver los ${top.length} campeones`; mas.onclick = () => { const ab = !fama.classList.contains('todos'); fama.classList.toggle('todos', ab); mas.setAttribute('aria-expanded', ab); mas.querySelector('span').textContent = ab ? 'Ver menos' : `Ver los ${top.length} campeones`; if (!ab) fama.scrollIntoView({ behavior: calma.matches ? 'auto' : 'smooth', block: 'nearest' }); }; }
 }
 
 $$('[data-cuenta]').forEach(b => { if (b.dataset.fin) return; b.dataset.fin = +b.dataset.cuenta || 0; b.textContent = (anim ? 0 : +b.dataset.fin) + (b.dataset.suf || ''); });
