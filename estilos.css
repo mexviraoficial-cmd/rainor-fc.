@@ -132,12 +132,13 @@ header .sig{justify-self:end}header .b{justify-self:end;min-height:46px;padding:
 .fondo-v::after{content:"";position:absolute;inset:0;background:radial-gradient(45% 55% at 50% 50%,#05060899,#05060822 100%)}
 .anim .fondo-v i{animation:deriva 14s ease-in-out infinite alternate}.anim .fondo-v i:nth-child(2){animation-duration:11s;animation-direction:alternate-reverse}.anim .fondo-v i:nth-child(3){animation-duration:16s}.anim .fondo-v i:nth-child(4){animation-duration:12s;animation-direction:alternate-reverse}.anim .fondo-v i:nth-child(5){animation-duration:18s}
 .cab-video .baj{color:#e4e6eb}
-.fondo-v .lado{position:absolute;top:0;height:100%;width:34%;object-fit:cover;mix-blend-mode:lighten;opacity:.95;transition:transform 1.2s var(--ease)}
-.fondo-v .izq-l{left:0;object-position:35% 60%;-webkit-mask:linear-gradient(90deg,#000 45%,transparent);mask:linear-gradient(90deg,#000 45%,transparent)}
-.fondo-v .der-l{right:0;object-position:50% 60%;-webkit-mask:linear-gradient(270deg,#000 45%,transparent);mask:linear-gradient(270deg,#000 45%,transparent)}
+.fondo-v .lado{position:absolute;top:0;height:100%;width:36%;object-fit:cover;opacity:1;transition:transform 1.2s var(--ease)}
+.fondo-v .izq-l{left:0;object-position:12% 50%;-webkit-mask:linear-gradient(90deg,#000 45%,transparent);mask:linear-gradient(90deg,#000 45%,transparent)}
+.fondo-v .der-l{right:0;object-position:84% 50%;-webkit-mask:linear-gradient(270deg,#000 45%,transparent);mask:linear-gradient(270deg,#000 45%,transparent)}
 .cab-video:hover .izq-l{transform:translateX(-10px) scale(1.04)}.cab-video:hover .der-l{transform:translateX(10px) scale(1.04)}
 .anim .fondo-v .lado{animation:flota 6s ease-in-out infinite alternate}.anim .fondo-v .der-l{animation-delay:-3s}
 @keyframes flota{from{translate:0 -6px}to{translate:0 8px}}
+.fondo-v .cred{position:absolute;right:10px;bottom:8px;z-index:1;padding:3px 8px;border-radius:6px;background:#000a;color:#d7d9df;font-size:11px;white-space:nowrap}
 .cab-link{position:absolute;inset:0;z-index:2;border-radius:inherit}.cab-link:focus-visible{outline-offset:-4px}
 .cab-video{cursor:pointer;transition:transform .4s var(--ease),box-shadow .4s}.cab-video:hover{transform:translateY(-3px);box-shadow:0 24px 60px -24px #5865f2aa}
 .cab-b{margin-top:26px;gap:10px;pointer-events:none}.cab-video:hover .cab-b{background:var(--azul);color:#fff}.cab-video:hover .cab-b::after{transform:translateX(120%)}
