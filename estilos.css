@@ -546,3 +546,11 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
 @media(max-width:720px){.red-c>.rc-img{object-position:80% 50%}}
 .red-c:has(.rc-img)::after{opacity:.3}
 .red-c:has(.rc-img)>:not(img){position:relative;z-index:1}
+/* Imágenes de internet (EA y Wikimedia): encuadre para no encimar su texto con el nuestro */
+.tile[href="#grupos"]>img{object-position:22% 50%}
+.tile[href="#eventos"]>img{object-position:85% 50%}
+.tile[href="#noticias"]>img{object-position:88% 50%}
+.tile[href="#comunidad"]>img{object-position:50% 72%}
+.red-c>.rc-img{object-position:85% 50%}
+.creditos{font-size:12px;color:var(--suave);line-height:1.5;margin-top:16px}
+.creditos a{text-decoration:underline;text-underline-offset:2px}
