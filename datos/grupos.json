@@ -1,14 +1,14 @@
 {
-  "A": { "jugadores": ["", "", "", ""], "marcadores": ["", "", "", "", "", ""] },
-  "B": { "jugadores": ["", "", "", ""], "marcadores": ["", "", "", "", "", ""] },
-  "C": { "jugadores": ["", "", "", ""], "marcadores": ["", "", "", "", "", ""] },
-  "D": { "jugadores": ["", "", "", ""], "marcadores": ["", "", "", "", "", ""] },
-  "E": { "jugadores": ["", "", "", ""], "marcadores": ["", "", "", "", "", ""] },
-  "F": { "jugadores": ["", "", "", ""], "marcadores": ["", "", "", "", "", ""] },
-  "G": { "jugadores": ["", "", "", ""], "marcadores": ["", "", "", "", "", ""] },
-  "H": { "jugadores": ["", "", "", ""], "marcadores": ["", "", "", "", "", ""] },
-  "I": { "jugadores": ["", "", "", ""], "marcadores": ["", "", "", "", "", ""] },
-  "J": { "jugadores": ["", "", "", ""], "marcadores": ["", "", "", "", "", ""] },
-  "K": { "jugadores": ["", "", "", ""], "marcadores": ["", "", "", "", "", ""] },
-  "L": { "jugadores": ["", "", "", ""], "marcadores": ["", "", "", "", "", ""] }
+  "A": { "jugadores": ["🇲🇽 México", "🇨🇦 Canadá", "🇺🇸 Estados Unidos", "🇿🇦 Sudáfrica"], "marcadores": ["", "", "", "", "", ""] },
+  "B": { "jugadores": ["🇨🇭 Suiza", "🇧🇦 Bosnia y Herzegovina", "🇶🇦 Catar", "🇰🇷 Corea del Sur"], "marcadores": ["", "", "", "", "", ""] },
+  "C": { "jugadores": ["🇧🇷 Brasil", "🇲🇦 Marruecos", "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Escocia", "🇭🇹 Haití"], "marcadores": ["", "", "", "", "", ""] },
+  "D": { "jugadores": ["🇦🇺 Australia", "🇵🇾 Paraguay", "🇹🇷 Turquía", "🇨🇴 Colombia"], "marcadores": ["", "", "", "", "", ""] },
+  "E": { "jugadores": ["🇩🇪 Alemania", "🇪🇸 España", "🇵🇹 Portugal", "🇳🇱 Países Bajos"], "marcadores": ["", "", "", "", "", ""] },
+  "F": { "jugadores": ["🇫🇷 Francia", "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra", "🇧🇪 Bélgica", "🇭🇷 Croacia"], "marcadores": ["", "", "", "", "", ""] },
+  "G": { "jugadores": ["🇸🇪 Suecia", "🇦🇹 Austria", "🇳🇴 Noruega", "🇨🇿 República Checa"], "marcadores": ["", "", "", "", "", ""] },
+  "H": { "jugadores": ["🇦🇷 Argentina", "🇪🇨 Ecuador", "🇺🇾 Uruguay", "🇩🇿 Argelia"], "marcadores": ["", "", "", "", "", ""] },
+  "I": { "jugadores": ["🇨🇻 Cabo Verde", "🇨🇮 Costa de Marfil", "🇪🇬 Egipto", "🇬🇭 Ghana"], "marcadores": ["", "", "", "", "", ""] },
+  "J": { "jugadores": ["🇨🇩 RD del Congo", "🇸🇳 Senegal", "🇹🇳 Túnez", "🇸🇦 Arabia Saudita"], "marcadores": ["", "", "", "", "", ""] },
+  "K": { "jugadores": ["🇮🇶 Irak", "🇮🇷 Irán", "🇯🇵 Japón", "🇯🇴 Jordania"], "marcadores": ["", "", "", "", "", ""] },
+  "L": { "jugadores": ["🇺🇿 Uzbekistán", "🇨🇼 Curazao", "🇵🇦 Panamá", "🇳🇿 Nueva Zelanda"], "marcadores": ["", "", "", "", "", ""] }
 }

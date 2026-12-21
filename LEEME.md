@@ -1,10 +1,8 @@
 # Rainor FC
 
-- `index.html`: portada principal (diseño esports, archivos en `portada/`).
-- `anterior.html`: sitio anterior con grupos, tabla, campeones completos y dudas.
-Las dos leen los mismos archivos de `datos`.
-
 Todo lo que cambia cada semana está en la carpeta `datos`. No necesitas tocar el diseño.
+
+Si alguien cambia `estilos.css` o `sitio.js`, también debe cambiar el número que va después de `?v=` en `index.html`, para que los navegadores carguen la versión nueva.
 En GitHub: abre el archivo, presiona el lápiz, cambia solo lo que va entre comillas y presiona **Commit changes**.
 
 ## datos/torneos.json
@@ -13,7 +11,7 @@ En GitHub: abre el archivo, presiona el lápiz, cambia solo lo que va entre comi
 - Puedes poner varios torneos. El que ya empezó se quita solo de "Próximo".
 
 ## datos/grupos.json
-- `jugadores`: los 4 nombres de jugador del grupo.
+- `jugadores`: los 4 equipos (o jugadores) del grupo. Puedes poner la bandera en emoji antes del nombre, como `"🇲🇽 México"`.
 - `marcadores`: goles de cada partido, como `"2-1"`. Vacío significa sin jugar.
 - El orden siempre es: 1 vs 2, 3 vs 4, 1 vs 3, 2 vs 4, 1 vs 4, 2 vs 3.
 - El apartado de partidos muestra los que faltan por jugar.
@@ -26,4 +24,24 @@ La portada, la lista de campeones y los torneos recientes se actualizan solos.
 ## datos/videos.json
 La página muestra los primeros 4. `id` es lo que va después de `/shorts/` o de `watch?v=` en el enlace de YouTube.
 
+## datos/eventos.json
+Eventos del juego FC Mobile. Cada uno lleva:
+- `titulo`, `tipo` (por ejemplo "TOTY" o "Evento navideño") y `resumen` (una o dos frases).
+- `inicio` y `fin`: hora del centro de México, así: `"2027-01-15T12:00"`. Pueden ir vacías.
+- `cuando`: texto libre si no hay fecha exacta, como `"Enero de 2027, fecha por confirmar"`.
+- `enlace`: la noticia oficial de EA.
+La página marca solos los eventos "En curso" y "Próximamente", y quita los que ya terminaron.
+
+## datos/noticias.json
+- `fecha`: así: `"2026-12-17"`. Si la dejas vacía, la noticia va al final.
+- `categoria`: "FC Mobile", "Rainor FC" o "Comunidad". Los filtros salen de aquí.
+- `titulo`, `resumen` y `enlace` (una página o un apartado como `"#campeones"`).
+- `imagen` (opcional): corona, equipo, red, duelo, celular, pase o reto.
+- `imagen_url` (opcional): dirección de una imagen de internet, como la de la noticia oficial. Pon también `credito` con de quién es. Si no carga, se usa `imagen`.
+La noticia más reciente sale en grande. Las primeras también pasan por la cinta de "Lo último".
+
 No subas aquí tu Excel de gastos: este repositorio es público.
+
+## Bloques estilo esports del Inicio
+Están en la carpeta `portada` (`estilo.css`, `app.js` y GSAP en `vendor`). Leen los mismos archivos de `datos`, así que no hay nada extra que actualizar.
+Las fotos de los campeones dicen "Foto [PENDIENTE]": cuando tengas fotos reales, avísame para ponerlas.

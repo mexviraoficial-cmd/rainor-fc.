@@ -3,55 +3,99 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pon = (s, t) => $$(s).forEach(e => e.textContent = t);
 const y = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a.at(-1) : String(a[0]);
-const foto = (n, s) => `<img src="img/${n}.webp" srcset="img/${n}-900.webp 900w,img/${n}.webp 1600w" sizes="${s}" width="1600" height="1050" loading="lazy" alt="">`;
-const calma = matchMedia('(prefers-reduced-motion:reduce)');
+const foto = (n, s, alt = '') => `<img src="img/${n}.webp" srcset="img/${n}-900.webp 900w,img/${n}.webp 1600w" sizes="${s}" width="1600" height="1050" loading="lazy" alt="${esc(alt)}">`;
+const FOTOS = ['corona', 'equipo', 'red', 'duelo', 'celular', 'pase', 'reto'];
+const calma = matchMedia('(prefers-reduced-motion:reduce)'), anim = document.documentElement.classList.contains('anim');
+const fino = matchMedia('(hover:hover) and (pointer:fine)');
+/* Fechas: se escriben en hora del centro de México */
+const hora = f => f ? new Date(f + (f.length === 10 ? 'T00:00' : '') + ':00-06:00') : null;
+const dia = d => d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }).replace('.', '');
+const diaH = d => `${dia(d)}, ${d.toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' }).replace(/\.$/, '')}`;
+const falta = ms => { const m = Math.max(0, Math.ceil(ms / 60000)); return m >= 1440 ? `${Math.floor(m / 1440)} d ${Math.floor(m % 1440 / 60)} h` : m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; };
 
-/* Menú */
+/* Menú, encabezado, barra de avance y botón para subir */
 const cab = $('header'), abre = $('#abre'), menu = v => { cab.classList.toggle('abierto', v); abre.setAttribute('aria-expanded', v); };
 abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEach(a => a.onclick = () => menu(false)); addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
-
-/* Portada: se desliza con el dedo, el mouse, los puntos o las flechas del teclado */
 {
-  const riel = $('.riel'), n = $$('.s').length, pts = $$('.puntos button'); let act = 0, x0 = null, l0 = 0, movio = false;
-  const ir = i => riel.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * riel.clientWidth, behavior: calma.matches ? 'auto' : 'smooth' });
-  const mira = () => { act = Math.round(riel.scrollLeft / riel.clientWidth); pts.forEach((b, i) => b.setAttribute('aria-current', i === act)); };
-  riel.addEventListener('scroll', mira, { passive: true }); mira(); pts.forEach((b, i) => b.onclick = () => ir(i));
+  const barra = $('.progreso'), arriba = $('.arriba'); let pend = false;
+  const pinta = () => { pend = false; const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - innerHeight); barra.style.transform = `scaleX(${p})`; cab.classList.toggle('solido', scrollY > 20); arriba.classList.toggle('ver', scrollY > innerHeight * 1.2); };
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(pinta); } }, { passive: true }); pinta();
+}
+
+/* Cada bloque del menú abre su apartado como una página aparte, desde arriba */
+{
+  const panes = $$('.panel'), navs = $$('nav#menu a[href^="#"]');
+  const abrir = (id, destino) => {
+    const p = panes.find(x => x.id === id) || panes[0];
+    panes.forEach(x => { const ok = x === p; if (ok && x.hidden) { x.classList.remove('entra'); void x.offsetWidth; x.classList.add('entra'); } x.hidden = !ok; });
+    const hash = p.id === 'portada' ? 'inicio' : p.id;
+    navs.forEach(a => { const ok = a.getAttribute('href') === '#' + hash; a.classList.toggle('aqui', ok); ok ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+    if (destino && destino !== p) requestAnimationFrame(() => destino.scrollIntoView({ behavior: calma.matches ? 'auto' : 'smooth', block: 'start' }));
+    else scrollTo({ top: 0, behavior: 'instant' });
+    history.replaceState(null, '', hash === 'inicio' ? location.pathname : '#' + hash);
+  };
+  /* Busca en qué apartado está lo que se pidió */
+  const ve = h => { if (!h || h === 'inicio' || h === 'contenido') return ['portada', null]; const el = document.getElementById(h); const p = el?.closest('.panel'); return p ? [p.id, el] : null; };
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; if (a.classList.contains('arriba')) { e.preventDefault(); scrollTo({ top: 0, behavior: calma.matches ? 'auto' : 'smooth' }); return; } const r = ve(a.getAttribute('href').slice(1)); if (!r) return; e.preventDefault(); menu(false); abrir(r[0], r[1]); });
+  const r = ve(location.hash.slice(1)) || ['portada', null]; abrir(r[0], r[1]);
+}
+
+/* Portada: se desliza con el dedo, el mouse, los puntos o las flechas, y avanza sola */
+{
+  const riel = $('.riel'), sl = $$('.s'), n = sl.length, pts = $$('.puntos button'), pase = $('.pase'); let act = 0, x0 = null, l0 = 0, movio = false;
+  const ir = i => riel.scrollTo({ left: ((i % n) + n) % n * riel.clientWidth, behavior: calma.matches ? 'auto' : 'smooth' });
+  const mira = () => { const a = Math.round(riel.scrollLeft / riel.clientWidth); if (a === act && sl[a].classList.contains('act')) return; act = a; pts.forEach((b, i) => b.setAttribute('aria-current', i === act)); sl.forEach((s, i) => s.classList.toggle('act', i === act)); };
+  riel.addEventListener('scroll', mira, { passive: true }); act = -1; mira(); riel.classList.add('vivo');
+  pts.forEach((b, i) => { b.onclick = () => ir(i); b.querySelector('i').addEventListener('animationend', () => { if (b.getAttribute('aria-current') === 'true') ir(act + 1); }); });
+  /* Se detiene cuando la portada no se ve o la pestaña está oculta */
+  new IntersectionObserver(e => pase.classList.toggle('quieto', !e[0].isIntersecting)).observe(pase);
+  document.addEventListener('visibilitychange', () => pase.classList.toggle('quieto', document.hidden));
   riel.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && e.target === riel) { e.preventDefault(); ir(act + d); } };
   riel.onpointerdown = e => { if (e.pointerType !== 'mouse' || e.button) return; x0 = e.clientX; l0 = riel.scrollLeft; movio = false; };
   addEventListener('pointermove', e => { if (x0 === null) return; const d = e.clientX - x0; if (!movio && Math.abs(d) > 6) { movio = true; riel.classList.add('jala'); } if (movio) riel.scrollLeft = l0 - d; });
-  addEventListener('pointerup', e => { if (x0 === null) return; const d = e.clientX - x0, i = Math.round(l0 / riel.clientWidth); x0 = null; if (!movio) return; ir(Math.abs(d) > 60 ? i - Math.sign(d) : i); setTimeout(() => riel.classList.remove('jala'), calma.matches ? 0 : 600); });
+  addEventListener('pointerup', e => { if (x0 === null) return; const d = e.clientX - x0, i = Math.round(l0 / riel.clientWidth); x0 = null; if (!movio) return; ir(Math.abs(d) > 60 ? Math.max(0, Math.min(n - 1, i - Math.sign(d))) : i); setTimeout(() => riel.classList.remove('jala'), calma.matches ? 0 : 600); });
   riel.addEventListener('click', e => { if (movio) { e.preventDefault(); movio = false; } }, true); riel.addEventListener('dragstart', e => e.preventDefault());
 }
 
 /* Datos: si un archivo tiene un error, lo demás sigue funcionando */
-const lee = n => fetch('datos/' + n + '.json').then(r => r.json()).catch(e => (console.error('Revisa datos/' + n + '.json:', e.message), null));
-const [torneos, grupos, campeones, videos] = await Promise.all(['torneos', 'grupos', 'campeones', 'videos'].map(lee));
-const IMG = ['corona', 'equipo', 'red', 'duelo', 'celular'];
+const lee = n => fetch('datos/' + n + '.json', { cache: 'no-cache' }).then(r => r.json()).catch(e => (console.error('Revisa datos/' + n + '.json:', e.message), null));
+const [torneos, grupos, campeones, videos, eventos, noticias] = await Promise.all(['torneos', 'grupos', 'campeones', 'videos', 'eventos', 'noticias'].map(lee));
 
-/* Campeones */
+/* Campeones, cifras y salón de la fama */
 if (campeones?.length) {
   const C = [...campeones].reverse(), d = $('#ficha'); let n = 0;
   pon('[data-campeon]', C[0].jugador); pon('[data-resumen]', `${C.length} torneos jugados`);
   $('[data-lista]').innerHTML = C.map((c, i) => `<li><button type="button" data-i="${i}"><span>${esc(c.jugador)}</span><span>Torneo ${c.torneo}</span></button></li>`).join('');
-  $('[data-tri]').innerHTML = C.slice(0, 3).map((c, i) => `<button type="button" class="k" data-i="${i}">${foto(IMG[i], '(max-width:720px) 130vw,65vw')}<p>Torneo ${c.torneo}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></button>`).join('');
-  const llena = () => { const c = C[n], o = campeones.filter(x => x.jugador === c.jugador && x !== c).map(x => x.torneo); d.querySelector('.fi').innerHTML = foto(IMG[n % IMG.length], '520px'); $('#ft').textContent = 'Torneo ' + c.torneo; d.querySelector('dl').innerHTML = [['Campeón', c.jugador], ['Jugadores', c.jugadores], ['Premio', c.premio || '1 pase estelar'], ['También ganó', o.length && 'Torneo ' + y(o)]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join(''); d.querySelector('[data-f="-1"]').disabled = n === C.length - 1; d.querySelector('[data-f="1"]').disabled = n === 0; };
+  $('[data-tri]').innerHTML = C.slice(0, 3).map((c, i) => `<button type="button" class="k tilt" data-i="${i}">${foto(FOTOS[i], '(max-width:720px) 130vw,33vw')}<p>Torneo ${c.torneo}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></button>`).join('');
+  const llena = () => { const c = C[n], o = campeones.filter(x => x.jugador === c.jugador && x !== c).map(x => x.torneo); d.querySelector('.fi').innerHTML = foto(FOTOS[n % 5], '520px'); $('#ft').textContent = 'Torneo ' + c.torneo; d.querySelector('dl').innerHTML = [['Campeón', c.jugador], ['Jugadores', c.jugadores], ['Premio', c.premio || '1 pase estelar'], ['También ganó', o.length && 'Torneo ' + y(o)]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join(''); d.querySelector('[data-f="-1"]').disabled = n === C.length - 1; d.querySelector('[data-f="1"]').disabled = n === 0; };
   $$('[data-i]').forEach(b => b.onclick = () => { n = +b.dataset.i; llena(); d.showModal(); });
   d.onclick = e => { const f = e.target.closest('[data-f]')?.dataset.f; if (e.target === d || f === '0') d.close(); else if (f) { n = Math.max(0, Math.min(C.length - 1, n - f)); llena(); } };
+  const reales = campeones.filter(c => c.jugador && !/por confirmar/i.test(c.jugador)), cuenta = {};
+  reales.forEach(c => cuenta[c.jugador] = (cuenta[c.jugador] || 0) + 1);
+  const cifra = { torneos: campeones.length, participaciones: campeones.reduce((s, c) => s + (+c.jugadores || 0), 0), distintos: Object.keys(cuenta).length };
+  $$('[data-cuenta]').forEach(b => { const k = b.dataset.cuenta; b.dataset.fin = cifra[k] ?? +k; b.textContent = (anim ? 0 : +b.dataset.fin).toLocaleString('es-MX') + (b.dataset.suf || ''); });
+  /* Salón de la fama: los 5 primeros y un botón para ver a todos los campeones */
+  const top = Object.entries(cuenta).sort((a, b) => b[1] - a[1] || reales.findLastIndex(c => c.jugador === b[0]) - reales.findLastIndex(c => c.jugador === a[0])), max = top[0]?.[1] || 1;
+  const cuales = j => reales.filter(c => c.jugador === j).map(c => c.torneo);
+  $('[data-fama]').innerHTML = top.map(([j, v], i) => `<li${i >= 5 ? ' class="extra"' : ''}><span>${i + 1}</span><div class="nb"><span>${esc(j)} <small>Torneo${cuales(j).length > 1 ? 's' : ''} ${y(cuales(j))}</small></span><i style="--w:${Math.max(8, v / max * 100)}%;--d:${Math.min(i, 5) * .1}s"></i></div><b>${v}</b></li>`).join('');
+  const fama = $('.fama'), mas = $('[data-mas]');
+  if (top.length > 5) { mas.hidden = false; mas.querySelector('span').textContent = `Ver los ${top.length} campeones`; mas.onclick = () => { const ab = !fama.classList.contains('todos'); fama.classList.toggle('todos', ab); mas.setAttribute('aria-expanded', ab); mas.querySelector('span').textContent = ab ? 'Ver menos' : `Ver los ${top.length} campeones`; if (!ab) fama.scrollIntoView({ behavior: calma.matches ? 'auto' : 'smooth', block: 'nearest' }); }; }
 }
 
-/* Próximo torneo: el que ya empezó se quita solo */
+$$('[data-cuenta]').forEach(b => { if (b.dataset.fin) return; b.dataset.fin = +b.dataset.cuenta || 0; b.textContent = (anim ? 0 : +b.dataset.fin) + (b.dataset.suf || ''); });
+
+/* Próximo torneo: el que ya empezó se quita solo, con cuenta regresiva */
 if (torneos) {
-  const ini = t => t.fecha ? new Date(t.fecha + ':00-06:00') : null;
-  const pinta = () => {
-    const t = torneos.filter(t => !t.fecha || ini(t) > Date.now()).sort((a, b) => (ini(a) ?? Infinity) - (ini(b) ?? Infinity))[0], f = t && ini(t);
-    pon('[data-num]', t ? t.numero : Math.max(0, ...torneos.map(t => t.numero)) + 1);
-    if (!f || isNaN(f)) { pon('[data-fecha]', 'Fecha por anunciar'); return; }
-    const m = Math.ceil((f - Date.now()) / 60000), falta = m >= 1440 ? `${Math.floor(m / 1440)} d ${Math.floor(m % 1440 / 60)} h` : `${Math.floor(m / 60)} h ${m % 60} min`;
-    pon('[data-fecha]', `${f.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })}, ${f.toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' }).replace(/\.$/, '')}. Faltan ${falta}`);
-    return t;
-  };
-  const t = pinta(); setInterval(pinta, 20000);
-  if (t) { const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Event', name: `Rainor FC, torneo ${t.numero} de FC Mobile`, startDate: t.fecha + ':00-06:00', eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', location: { '@type': 'VirtualLocation', url: 'https://discord.gg/4aphfzBJG' }, organizer: { '@type': 'Organization', name: 'Rainor FC' } }); document.head.append(s); }
+  const prox = () => torneos.filter(t => !t.fecha || hora(t.fecha) > Date.now()).sort((a, b) => (hora(a.fecha) ?? Infinity) - (hora(b.fecha) ?? Infinity));
+  const caja = $('[data-prox]'), lista = prox(), t = lista[0];
+  const tarjeta = t => { const f = hora(t.fecha), g = t.lugares % 4 ? '' : `${t.lugares / 4} grupos de 4`;
+    return `<article class="k tor"><div class="top"><span class="chip on">Próximo</span><span class="chip">${f ? diaH(f) : 'Fecha por anunciar'}</span></div><h3 class="a">Torneo ${esc(t.numero)}</h3>${f ? `<div class="reloj" data-reloj="${esc(t.fecha)}">${['Días', 'Horas', 'Min', 'Seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>` : '<p class="espera"><i><span></span></i>Fecha por anunciar. Te avisamos en Discord.</p>'}<dl>${[['Lugares', t.lugares], ['Entrada', t.entrada], ['Premio', t.premio], ['Formato', g]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl><a class="b" href="https://discord.gg/4aphfzBJG">Inscribirme en Discord</a></article>`; };
+  caja.innerHTML = (t ? tarjeta(t) : '') + (lista[1] ? lista.slice(1, 2).map(tarjeta).join('') : `<div class="k aviso"><div><h3 class="a">${t ? 'Después del ' + esc(t.numero) : 'Pronto, el siguiente'}</h3><p>Los torneos se anuncian primero en Discord. Activa las notificaciones para apartar tu lugar antes que nadie.</p></div><a class="b" href="https://discord.gg/4aphfzBJG">Activar avisos</a></div>`);
+  const relojes = $$('[data-reloj]'), late = () => relojes.forEach(r => { let s = Math.max(0, Math.floor((hora(r.dataset.reloj) - Date.now()) / 1000)); const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60]; r.querySelectorAll('b').forEach((b, i) => { const x = String(v[i]).padStart(2, '0'); if (b.textContent !== x) { b.textContent = x; if (anim) { b.classList.remove('tic'); void b.offsetWidth; b.classList.add('tic'); } } }); });
+  if (relojes.length) { late(); setInterval(late, 1000); }
+  const cabeza = () => { const t = prox()[0], f = t && hora(t.fecha); pon('[data-num]', t ? t.numero : Math.max(0, ...torneos.map(t => t.numero)) + 1); pon('[data-fecha]', f && !isNaN(f) ? `${diaH(f)}. Faltan ${falta(f - Date.now())}` : 'Fecha por anunciar'); };
+  cabeza(); setInterval(cabeza, 20000);
+  if (t?.fecha) { const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Event', name: `Rainor FC, torneo ${t.numero} de FC Mobile`, startDate: t.fecha + ':00-06:00', eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', location: { '@type': 'VirtualLocation', url: 'https://discord.gg/4aphfzBJG' }, organizer: { '@type': 'Organization', name: 'Rainor FC' } }); document.head.append(s); }
 }
 
 /* Grupos: la tabla sale de los marcadores */
@@ -61,19 +105,68 @@ if (grupos) {
   const PARES = [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2]], L = Object.keys(grupos), res = m => /^\s*(\d+)\s*-\s*(\d+)\s*$/.exec(m || ''), nom = (l, i) => grupos[l].jugadores[i] || `Lugar ${l}${i + 1}`;
   $('[data-letras]').innerHTML = L.map(l => `<button type="button" aria-label="Grupo ${l}">${l}</button>`).join('');
   const bl = $$('[data-letras] button'), pinta = l => {
-    const t = [0, 1, 2, 3].map(i => ({ n: nom(l, i), i, pj: 0, gf: 0, gc: 0, p: 0 }));
-    const r = PARES.map(([a, b], k) => { const m = res(grupos[l].marcadores[k]); if (!m) return 0; const x = +m[1], z = +m[2], A = t[a], B = t[b]; A.pj++; B.pj++; A.gf += x; A.gc += z; B.gf += z; B.gc += x; if (x > z) A.p += 3; else if (z > x) B.p += 3; else { A.p++; B.p++; } return x + '-' + z; });
+    const t = [0, 1, 2, 3].map(i => ({ n: nom(l, i), i, pj: 0, g: 0, e: 0, d: 0, gf: 0, gc: 0, p: 0 }));
+    const r = PARES.map(([a, b], k) => { const m = res(grupos[l].marcadores[k]); if (!m) return 0; const x = +m[1], z = +m[2], A = t[a], B = t[b]; A.pj++; B.pj++; A.gf += x; A.gc += z; B.gf += z; B.gc += x; if (x > z) { A.p += 3; A.g++; B.d++; } else if (z > x) { B.p += 3; B.g++; A.d++; } else { A.p++; B.p++; A.e++; B.e++; } return x + '-' + z; });
     t.sort((a, b) => b.p - a.p || (b.gf - b.gc) - (a.gf - a.gc) || b.gf - a.gf || a.i - b.i);
     pon('[data-gt]', 'Grupo ' + l);
-    $('[data-tabla]').innerHTML = t.map((j, i) => { const d = j.gf - j.gc; return `<tr><td>${i + 1}</td><td>${esc(j.n)}</td><td>${j.pj}</td><td>${d > 0 ? '+' : ''}${d}</td><td>${j.p}</td></tr>`; }).join('');
+    $('[data-tabla]').innerHTML = t.map((j, i) => { const d = j.gf - j.gc; return `<tr><td>${i + 1}</td><td>${esc(j.n)}</td><td>${j.pj}</td><td>${j.g}</td><td>${j.e}</td><td>${j.d}</td><td>${j.gf}</td><td>${j.gc}</td><td>${d > 0 ? '+' : ''}${d}</td><td class="pts">${j.p}</td></tr>`; }).join('');
     $('[data-partidos]').innerHTML = PARES.map(([a, b], k) => `<li><span>${esc(nom(l, a))}</span><b${r[k] ? ' class="ya"' : ''}>${r[k] || 'vs'}</b><span>${esc(nom(l, b))}</span></li>`).join('');
     bl.forEach((b, i) => b.setAttribute('aria-pressed', L[i] === l));
   };
   bl.forEach((b, i) => b.onclick = () => pinta(L[i])); pinta(L[0]);
-  /* Los 3 partidos que siguen */
   const pend = []; PARES.forEach(([a, b], k) => L.forEach(l => { if (!res(grupos[l].marcadores[k])) pend.push([l, Math.floor(k / 2) + 1, nom(l, a), nom(l, b)]); }));
   $('[data-sigue]').innerHTML = pend.slice(0, 3).map(p => `<li><p>Grupo ${esc(p[0])}, jornada ${p[1]}</p><b>${esc(p[2])}</b><b>${esc(p[3])}</b></li>`).join('') + aviso;
 }
+
+/* Eventos de FC Mobile: activos, próximos y los que terminaron en el último mes */
+const ahora = Date.now(), vivos = [], DIA = 864e5;
+if (eventos) {
+  const fuente = u => /ea\.com/.test(u) ? 'Ver en EA' : 'Ver fuente';
+  const E = eventos.map(e => { const i = hora(e.inicio), f = hora(e.fin), fin = e.estado === 'terminado' || (f && f <= ahora); return { ...e, i, f, fin, ya: !fin && i && i <= ahora }; })
+    .filter(e => !e.fin || (ahora - (e.f || e.i || 0)) < 45 * DIA);
+  const act = E.filter(e => !e.fin).sort((a, b) => (b.ya - a.ya) || ((a.i ?? Infinity) - (b.i ?? Infinity))), pas = E.filter(e => e.fin).sort((a, b) => (b.f || b.i) - (a.f || a.i));
+  const tarjeta = e => {
+    if (e.ya) vivos.push(e);
+    const cuando = e.cuando || (e.i && e.f ? `${dia(e.i)} al ${dia(e.f)}` : e.i ? `Desde el ${dia(e.i)}` : 'Fecha por confirmar');
+    const estado = e.fin ? '<span class="chip">Terminado</span>' : e.ya ? '<span class="chip on">En curso</span>' : '<span class="chip">Próximamente</span>';
+    const cu = e.fin ? (e.f ? `Terminó el ${dia(e.f)}` : '') : e.ya ? (e.f ? `Termina en ${falta(e.f - ahora)}` : 'Activo ahora') : e.i ? `Empieza en ${falta(e.i - ahora)}` : '';
+    const p = e.ya && e.f ? Math.round((ahora - e.i) / (e.f - e.i) * 100) : e.fin ? 100 : 0;
+    const loc = FOTOS.includes(e.imagen) ? e.imagen : 'corona', fondo = e.imagen_url ? `<img class="ev-f" src="${esc(e.imagen_url)}" data-local="${loc}" referrerpolicy="no-referrer" alt="" loading="lazy"><small class="cred-e">Imagen: ${esc(e.credito || 'EA')}</small>` : `<img class="ev-f" src="img/${loc}-900.webp" alt="" loading="lazy">`;
+    return `<article class="k ev${e.ya ? ' ya' : ''}${e.fin ? ' paso' : ''}">${fondo}<div class="top">${estado}<span class="tipo">${esc(e.tipo || '')}</span></div><h3 class="a">${esc(e.titulo)}</h3><p>${esc(e.resumen || '')}</p>${cu ? `<p class="cu">${esc(cu)}</p>` : ''}${p ? `<div class="barra" role="img" aria-label="Avance del evento: ${p}%"><i style="--p:${p}%"></i></div>` : ''}<div class="pie"><span>${esc(cuando)}</span>${e.enlace ? `<a href="${esc(e.enlace)}">${fuente(e.enlace)}</a>` : ''}</div></article>`;
+  };
+  $('[data-eventos]').innerHTML = act.map(tarjeta).join('') || '<p class="nota">No hay eventos activos por ahora.</p>';
+  if (pas.length) $('[data-eventos]').insertAdjacentHTML('afterend', `<h3 class="a sub">Terminaron en el último mes</h3><div class="evs pasados">${pas.map(tarjeta).join('')}</div>`);
+  $$('.ev-f[data-local]').forEach(im => im.addEventListener('error', () => { im.src = `img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); im.nextElementSibling?.remove(); }, { once: true }));
+}
+
+/* Noticias, con filtro por categoría */
+if (noticias?.length) {
+  const N = [...noticias], cats = ['Todas', ...new Set(N.map(n => n.categoria).filter(Boolean))];
+  N.sort((a, b) => (hora(b.fecha) ?? 0) - (hora(a.fecha) ?? 0));
+  $('[data-noticias]').innerHTML = N.map((n, i) => { const ext = /^https?:/.test(n.enlace || ''); return `<a class="k nt${i === 0 ? ' dest' : ''}" data-cat="${esc(n.categoria || '')}" href="${esc(n.enlace || '#noticias')}"${ext ? ' rel="noopener"' : ''}><div class="im">${n.imagen_url ? `<img src="${esc(n.imagen_url)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-local="${FOTOS.includes(n.imagen) ? n.imagen : FOTOS[i % FOTOS.length]}">${n.credito ? `<small class="cred">Imagen: ${esc(n.credito)}</small>` : ''}` : foto(FOTOS.includes(n.imagen) ? n.imagen : FOTOS[i % FOTOS.length], i === 0 ? '(max-width:1000px) 100vw,66vw' : '(max-width:1000px) 50vw,33vw')}</div><div class="tx"><div class="me"><span class="chip">${esc(n.categoria || 'Noticia')}</span>${n.fecha ? `<time datetime="${esc(n.fecha)}">${dia(hora(n.fecha))}</time>` : ''}</div><h3>${esc(n.titulo)}</h3><p>${esc(n.resumen || '')}</p><span class="ir">${ext ? 'Leer más' : 'Ver'}</span></div></a>`; }).join('');
+  $('[data-noticias]').style.setProperty('--fil', Math.max(1, N.length - 1));
+  /* Si una imagen de internet no carga, se usa la del sitio */
+  $$('.nt [data-local]').forEach(im => im.addEventListener('error', () => { const n = im.dataset.local; im.removeAttribute('data-local'); im.referrerPolicy = ''; im.src = `img/${n}-900.webp`; im.nextElementSibling?.classList.contains('cred') && im.nextElementSibling.remove(); }, { once: true }));
+  const fb = $('[data-filtros]'); fb.innerHTML = cats.map((c, i) => `<button type="button" aria-pressed="${i === 0}">${esc(c)}</button>`).join('');
+  fb.onclick = e => { const b = e.target.closest('button'); if (!b) return; const c = b.textContent; fb.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const tarjetas = $$('.nt'); tarjetas.forEach(t => t.classList.add('sale'));
+    setTimeout(() => { let k = 0; tarjetas.forEach(t => { const ok = c === 'Todas' || t.dataset.cat === c; t.hidden = !ok; t.classList.toggle('dest', ok && k++ === 0); }); $('[data-noticias]').style.setProperty('--fil', Math.max(1, k - 1)); requestAnimationFrame(() => tarjetas.forEach((t, i) => setTimeout(() => t.classList.remove('sale'), i * 60))); }, anim ? 250 : 0); };
+  N.slice(0, 4).forEach(n => vivos.push({ titulo: n.titulo, enlace: '#noticias', etiqueta: n.categoria }));
+}
+
+/* Cinta de lo último */
+{
+  const items = [...vivos.filter(e => e.ya).map(e => ({ t: e.titulo, h: '#eventos', b: 'En curso' })), ...vivos.filter(e => !e.ya && e.etiqueta).map(e => ({ t: e.titulo, h: e.enlace, b: e.etiqueta }))];
+  const num = $('[data-num]')?.textContent; items.unshift({ t: `Torneo ${num}: ${$('[data-fecha]')?.textContent || ''}`, h: '#torneos', b: 'Rainor FC' });
+  const r = $('[data-cinta]'), html = items.map(i => `<a href="${esc(i.h)}"><span><b>${esc(i.b)}</b>${esc(i.t)}</span></a>`).join('');
+  r.innerHTML = html + (anim ? `<span aria-hidden="true" style="display:contents">${html.replaceAll('<a ', '<a tabindex="-1" ')}</span>` : '');
+  if (anim) { r.style.setProperty('--t', Math.max(30, items.length * 9) + 's'); r.classList.add('corre'); }
+}
+
+/* Imágenes de internet del bloque de Comunidad: si no cargan, se usan las del sitio */
+$$('.lado[data-local]').forEach(im => { const f = () => { im.src = `img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); $('.fondo-v .cred')?.remove(); }; if (im.complete && !im.naturalWidth) f(); else im.addEventListener('error', f, { once: true }); });
+
+$$('.cab-img .fd-img[data-local]').forEach(im => { const f = () => { im.src = `img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); im.nextElementSibling?.remove(); }; if (im.complete && !im.naturalWidth) f(); else im.addEventListener('error', f, { once: true }); });
 
 /* Videos: el reproductor se carga solo al tocarlo */
 if (videos) {
@@ -83,4 +176,21 @@ if (videos) {
   if (self === top) $$('[data-videos] a').forEach(a => a.onclick = e => { if (e.ctrlKey || e.metaKey) return; e.preventDefault(); const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(a.dataset.id) + '?autoplay=1&playsinline=1'; f.title = a.textContent; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; caja.replaceChildren(f); d.showModal(); });
   d.querySelector('button').onclick = () => d.close(); d.onclose = () => caja.replaceChildren(); d.onclick = e => { if (e.target === d) d.close(); };
 }
+
+/* Tarjetas que se inclinan y brillan con el mouse */
+if (anim && fino.matches) $$('.tilt').forEach(el => {
+  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; el.classList.add('mueve'); el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%'); el.style.setProperty('--ry', (x - .5) * 7 + 'deg'); el.style.setProperty('--rx', (.5 - y) * 7 + 'deg'); el.style.setProperty('--ty', '-4px'); });
+  el.addEventListener('pointerleave', () => { el.classList.remove('mueve'); ['--rx', '--ry', '--ty'].forEach(p => el.style.removeProperty(p)); });
+});
+
+/* Animación al bajar: cada bloque aparece cuando entra a la pantalla */
+if (anim && 'IntersectionObserver' in window) {
+  /* Bloques que se activan una vez: líneas, barras y números */
+  const una = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; una.unobserve(el); el.classList.add('vista');
+    el.querySelectorAll?.('[data-cuenta]').forEach(b => { const fin = +b.dataset.fin, suf = b.dataset.suf || '', t0 = performance.now(), paso = t => { const k = Math.min(1, (t - t0) / 1600); b.textContent = Math.round(fin * (1 - (1 - k) ** 4)).toLocaleString('es-MX') + suf; if (k < 1) requestAnimationFrame(paso); }; b.textContent = '0' + suf; requestAnimationFrame(paso); });
+    if (el.matches('[data-resumen]')) { const fin = parseInt(el.textContent) || 0, t0 = performance.now(), paso = t => { const k = Math.min(1, (t - t0) / 1200); el.textContent = `${Math.round(fin * (1 - (1 - k) ** 3))} torneos jugados`; if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); } }), { rootMargin: '0px 0px -12% 0px' });
+  $$('.cab,.pasos,.ev,.fama,.cifras,[data-resumen]').forEach(el => una.observe(el));
+  const io = new IntersectionObserver(es => { let k = 0; es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el); el.style.setProperty('--d', Math.min(k++, 6) * .08 + 's'); el.classList.add('vis'); el.addEventListener('transitionend', ev => { if (ev.target === el && ev.propertyName === 'transform') { el.classList.remove('rev', 'vis', 'zoom'); el.style.removeProperty('--d'); } }); }); }, { rootMargin: '0px 0px -8% 0px' });
+  $$('.cifras>div,.cab,.prox>*,.pasos li,.sub,.tri>.k,.banda,.letras,.par>.k,.nota,.ev,.filtros,.nt,.com>a,.fama,.vids>a,details,.lista li,footer>div>*').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) return; el.classList.add('rev'); if (el.matches('.nt,.ev,.com>a,.tri>.k')) el.classList.add('zoom'); io.observe(el); });
+} else $$('.pasos,.ev,.fama,.cab').forEach(el => el.classList.add('vista'));
 })();

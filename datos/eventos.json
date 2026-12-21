@@ -1,0 +1,88 @@
+[
+  {
+    "titulo": "Winter Wonders",
+    "tipo": "Evento navideño",
+    "inicio": "2026-12-17T00:00",
+    "fin": "",
+    "cuando": "Cuatro semanas desde el 17 de diciembre",
+    "resumen": "Calendario con regalos diarios, modo Gauntlet en estadios nevados con hasta 30 000 gemas y un mercado de invierno donde puedes elegir un jugador de 121 OVR.",
+    "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-winter-wonders",
+    "imagen": "red"
+  },
+  {
+    "titulo": "Jugador 120 OVR gratis",
+    "tipo": "Regalo de Navidad",
+    "inicio": "2026-12-25T00:00",
+    "fin": "2026-12-25T23:59",
+    "cuando": "",
+    "resumen": "Entra al juego el 25 de diciembre y reclámalo en el calendario de Winter Wonders.",
+    "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-winter-wonders",
+    "imagen": "pase"
+  },
+  {
+    "titulo": "Votación del Equipo del Año",
+    "tipo": "TOTY",
+    "inicio": "2026-12-14T12:00",
+    "fin": "2027-01-08T11:59",
+    "cuando": "",
+    "resumen": "Elige a tu once ideal en la web o dentro de FC Mobile. Los 11 ganadores llegan al juego como jugadores UTOTY.",
+    "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-toty-voting",
+    "imagen": "corona",
+    "imagen_url": "https://drop-assets.ea.com/images/2oYVuzlRkB4K93rPr0EEmp/0e62c426dc85cb371e10d78121e76135/FCMobile_Website_Art.jpg?im=AspectCrop=(16,9),xPosition=0.5,yPosition=0.5",
+    "credito": "EA SPORTS FC"
+  },
+  {
+    "titulo": "Team of the Year",
+    "tipo": "Evento principal",
+    "inicio": "",
+    "fin": "",
+    "cuando": "Enero de 2027, fecha por confirmar",
+    "resumen": "El evento más grande del año, con los mejores jugadores de la temporada elegidos por la comunidad.",
+    "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-toty-voting",
+    "imagen": "corona"
+  },
+  {
+    "titulo": "UCL Dream V",
+    "tipo": "Champions League",
+    "inicio": "2026-12-03T00:00",
+    "fin": "",
+    "cuando": "Ronda 2: partidos del 19 y 20 de enero",
+    "resumen": "Arma un equipo de cinco futbolistas reales en cada jornada de la Champions; sus actuaciones te dan puntos, subes en la clasificación mundial y cambias fichas por premios.",
+    "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-ucl-dream-v",
+    "imagen": "red",
+    "imagen_url": "https://drop-assets.ea.com/images/1UmRwFYCLi1Xmft6fTZDuL/f4df7b0f6ba65ec1b98d71685bbb7ec5/UCL_Dream_V_-_Featured_Image.png?im=AspectCrop=(16,9),xPosition=0.5,yPosition=0.5",
+    "credito": "EA SPORTS FC"
+  },
+  {
+    "titulo": "Barclaysmen de la Premier League",
+    "tipo": "Desafío",
+    "inicio": "2026-12-04T00:00",
+    "fin": "2026-12-17T23:59",
+    "cuando": "",
+    "resumen": "Seis rondas para ganar a seis leyendas de la Premier, como Okocha, Sturridge y Tim Howard, y mejorar una hasta 122 o 123 OVR.",
+    "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-premier-league-barclaysmen-challenge",
+    "imagen": "equipo"
+  },
+  {
+    "titulo": "Black Friday",
+    "tipo": "Ofertas",
+    "inicio": "2026-11-24T00:00",
+    "fin": "",
+    "estado": "terminado",
+    "cuando": "Empezó el 24 de noviembre",
+    "resumen": "Evento de ofertas de fin de noviembre en la tienda del juego.",
+    "enlace": "https://www.fifamobileguide.com/events-schedule",
+    "imagen": "celular"
+  },
+  {
+    "titulo": "Rivals",
+    "tipo": "Evento de temporada",
+    "inicio": "2026-11-19T00:00",
+    "fin": "",
+    "estado": "terminado",
+    "cuando": "Empezó el 19 de noviembre",
+    "resumen": "Evento dedicado a las grandes rivalidades del futbol, junto con Stellar: Sagitario.",
+    "enlace": "https://www.fifamobileguide.com/events-schedule",
+    "imagen": "duelo"
+  }
+]
