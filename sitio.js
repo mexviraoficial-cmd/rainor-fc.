@@ -131,10 +131,12 @@ if (eventos) {
     const estado = e.fin ? '<span class="chip">Terminado</span>' : e.ya ? '<span class="chip on">En curso</span>' : '<span class="chip">Próximamente</span>';
     const cu = e.fin ? (e.f ? `Terminó el ${dia(e.f)}` : '') : e.ya ? (e.f ? `Termina en ${falta(e.f - ahora)}` : 'Activo ahora') : e.i ? `Empieza en ${falta(e.i - ahora)}` : '';
     const p = e.ya && e.f ? Math.round((ahora - e.i) / (e.f - e.i) * 100) : e.fin ? 100 : 0;
-    return `<article class="k ev${e.ya ? ' ya' : ''}${e.fin ? ' paso' : ''}"><div class="top">${estado}<span class="tipo">${esc(e.tipo || '')}</span></div><h3 class="a">${esc(e.titulo)}</h3><p>${esc(e.resumen || '')}</p>${cu ? `<p class="cu">${esc(cu)}</p>` : ''}${p ? `<div class="barra" role="img" aria-label="Avance del evento: ${p}%"><i style="--p:${p}%"></i></div>` : ''}<div class="pie"><span>${esc(cuando)}</span>${e.enlace ? `<a href="${esc(e.enlace)}">${fuente(e.enlace)}</a>` : ''}</div></article>`;
+    const loc = FOTOS.includes(e.imagen) ? e.imagen : 'corona', fondo = e.imagen_url ? `<img class="ev-f" src="${esc(e.imagen_url)}" data-local="${loc}" referrerpolicy="no-referrer" alt="" loading="lazy"><small class="cred-e">Imagen: ${esc(e.credito || 'EA')}</small>` : `<img class="ev-f" src="img/${loc}-900.webp" alt="" loading="lazy">`;
+    return `<article class="k ev${e.ya ? ' ya' : ''}${e.fin ? ' paso' : ''}">${fondo}<div class="top">${estado}<span class="tipo">${esc(e.tipo || '')}</span></div><h3 class="a">${esc(e.titulo)}</h3><p>${esc(e.resumen || '')}</p>${cu ? `<p class="cu">${esc(cu)}</p>` : ''}${p ? `<div class="barra" role="img" aria-label="Avance del evento: ${p}%"><i style="--p:${p}%"></i></div>` : ''}<div class="pie"><span>${esc(cuando)}</span>${e.enlace ? `<a href="${esc(e.enlace)}">${fuente(e.enlace)}</a>` : ''}</div></article>`;
   };
   $('[data-eventos]').innerHTML = act.map(tarjeta).join('') || '<p class="nota">No hay eventos activos por ahora.</p>';
   if (pas.length) $('[data-eventos]').insertAdjacentHTML('afterend', `<h3 class="a sub">Terminaron en el último mes</h3><div class="evs pasados">${pas.map(tarjeta).join('')}</div>`);
+  $$('.ev-f[data-local]').forEach(im => im.addEventListener('error', () => { im.src = `img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); im.nextElementSibling?.remove(); }, { once: true }));
 }
 
 /* Noticias, con filtro por categoría */
@@ -144,7 +146,7 @@ if (noticias?.length) {
   $('[data-noticias]').innerHTML = N.map((n, i) => { const ext = /^https?:/.test(n.enlace || ''); return `<a class="k nt${i === 0 ? ' dest' : ''}" data-cat="${esc(n.categoria || '')}" href="${esc(n.enlace || '#noticias')}"${ext ? ' rel="noopener"' : ''}><div class="im">${n.imagen_url ? `<img src="${esc(n.imagen_url)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-local="${FOTOS.includes(n.imagen) ? n.imagen : FOTOS[i % FOTOS.length]}">${n.credito ? `<small class="cred">Imagen: ${esc(n.credito)}</small>` : ''}` : foto(FOTOS.includes(n.imagen) ? n.imagen : FOTOS[i % FOTOS.length], i === 0 ? '(max-width:1000px) 100vw,66vw' : '(max-width:1000px) 50vw,33vw')}</div><div class="tx"><div class="me"><span class="chip">${esc(n.categoria || 'Noticia')}</span>${n.fecha ? `<time datetime="${esc(n.fecha)}">${dia(hora(n.fecha))}</time>` : ''}</div><h3>${esc(n.titulo)}</h3><p>${esc(n.resumen || '')}</p><span class="ir">${ext ? 'Leer más' : 'Ver'}</span></div></a>`; }).join('');
   $('[data-noticias]').style.setProperty('--fil', Math.max(1, N.length - 1));
   /* Si una imagen de internet no carga, se usa la del sitio */
-  $$('[data-local]').forEach(im => im.addEventListener('error', () => { const n = im.dataset.local; im.removeAttribute('data-local'); im.referrerPolicy = ''; im.src = `img/${n}-900.webp`; im.nextElementSibling?.classList.contains('cred') && im.nextElementSibling.remove(); }, { once: true }));
+  $$('.nt [data-local]').forEach(im => im.addEventListener('error', () => { const n = im.dataset.local; im.removeAttribute('data-local'); im.referrerPolicy = ''; im.src = `img/${n}-900.webp`; im.nextElementSibling?.classList.contains('cred') && im.nextElementSibling.remove(); }, { once: true }));
   const fb = $('[data-filtros]'); fb.innerHTML = cats.map((c, i) => `<button type="button" aria-pressed="${i === 0}">${esc(c)}</button>`).join('');
   fb.onclick = e => { const b = e.target.closest('button'); if (!b) return; const c = b.textContent; fb.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
     const tarjetas = $$('.nt'); tarjetas.forEach(t => t.classList.add('sale'));
