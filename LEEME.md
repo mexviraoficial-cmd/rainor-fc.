@@ -22,4 +22,19 @@ La portada, la lista de campeones y los torneos recientes se actualizan solos.
 ## datos/videos.json
 La página muestra los primeros 4. `id` es lo que va después de `/shorts/` o de `watch?v=` en el enlace de YouTube.
 
+## datos/eventos.json
+Eventos del juego FC Mobile. Cada uno lleva:
+- `titulo`, `tipo` (por ejemplo "TOTY" o "Evento navideño") y `resumen` (una o dos frases).
+- `inicio` y `fin`: hora del centro de México, así: `"2027-01-15T12:00"`. Pueden ir vacías.
+- `cuando`: texto libre si no hay fecha exacta, como `"Enero de 2027, fecha por confirmar"`.
+- `enlace`: la noticia oficial de EA.
+La página marca solos los eventos "En curso" y "Próximamente", y quita los que ya terminaron.
+
+## datos/noticias.json
+- `fecha`: así: `"2026-12-17"`. Si la dejas vacía, la noticia va al final.
+- `categoria`: "FC Mobile", "Rainor FC" o "Comunidad". Los filtros salen de aquí.
+- `titulo`, `resumen` y `enlace` (una página o un apartado como `"#campeones"`).
+- `imagen` (opcional): corona, equipo, red, duelo, celular, pase o reto.
+La noticia más reciente sale en grande. Las primeras también pasan por la cinta de "Lo último".
+
 No subas aquí tu Excel de gastos: este repositorio es público.

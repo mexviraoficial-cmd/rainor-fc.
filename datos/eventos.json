@@ -1,0 +1,38 @@
+[
+  {
+    "titulo": "Winter Wonders",
+    "tipo": "Evento navideño",
+    "inicio": "2026-12-17T00:00",
+    "fin": "",
+    "cuando": "Cuatro semanas desde el 17 de diciembre",
+    "resumen": "Calendario con regalos diarios, modo Gauntlet en estadios nevados con hasta 30 000 gemas y un mercado de invierno donde puedes elegir un jugador de 121 OVR.",
+    "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-winter-wonders"
+  },
+  {
+    "titulo": "Jugador 120 OVR gratis",
+    "tipo": "Regalo de Navidad",
+    "inicio": "2026-12-25T00:00",
+    "fin": "2026-12-25T23:59",
+    "cuando": "",
+    "resumen": "Entra al juego el 25 de diciembre y reclámalo en el calendario de Winter Wonders.",
+    "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-winter-wonders"
+  },
+  {
+    "titulo": "Votación del Equipo del Año",
+    "tipo": "TOTY",
+    "inicio": "2026-12-14T12:00",
+    "fin": "2027-01-08T11:59",
+    "cuando": "",
+    "resumen": "Elige a tu once ideal en la web o dentro de FC Mobile. Los 11 ganadores llegan al juego como jugadores UTOTY.",
+    "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-toty-voting"
+  },
+  {
+    "titulo": "Team of the Year",
+    "tipo": "Evento principal",
+    "inicio": "",
+    "fin": "",
+    "cuando": "Enero de 2027, fecha por confirmar",
+    "resumen": "El evento más grande del año, con los mejores jugadores de la temporada elegidos por la comunidad.",
+    "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-toty-voting"
+  }
+]
