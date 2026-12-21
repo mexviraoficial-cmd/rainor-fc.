@@ -220,29 +220,33 @@ $$('.lado[data-local]').forEach(im => { const f = () => { im.src = `img/${im.dat
 
 $$('.cab-img .fd-img[data-local]').forEach(im => { const f = () => { im.src = `img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); im.nextElementSibling?.remove(); }; if (im.complete && !im.naturalWidth) f(); else im.addEventListener('error', f, { once: true }); });
 
-/* Videos: el reproductor se carga solo al tocarlo */
+/* Videos de YouTube: al tocarlos abren el short en YouTube */
 if (videos) {
   const V = ['celular', 'duelo', 'red', 'corona'];
-  $('[data-videos]').innerHTML = videos.slice(0, 4).map((x, i) => { const id = encodeURIComponent(x.id); return `<a href="https://www.youtube.com/shorts/${id}" data-id="${esc(x.id)}"><span class="k"><img src="https://i.ytimg.com/vi/${id}/oar2.jpg" width="1080" height="1920" loading="lazy" alt="" decoding="async" onerror="this.src='img/${V[i]}-480.webp';this.onerror=null"><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span></span>${esc(x.titulo)}</a>`; }).join('');
-  const d = $('#video'), caja = d.querySelector('div');
-  if (self === top) $$('[data-videos] a').forEach(a => a.onclick = e => { if (e.ctrlKey || e.metaKey) return; e.preventDefault(); const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(a.dataset.id) + '?autoplay=1&playsinline=1'; f.title = a.textContent; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; caja.replaceChildren(f); d.showModal(); });
-  d.querySelector('button').onclick = () => d.close(); d.onclose = () => caja.replaceChildren(); d.onclick = e => { if (e.target === d) d.close(); };
+  $('[data-videos]').innerHTML = videos.slice(0, 4).map((x, i) => { const id = encodeURIComponent(x.id); return `<a href="https://www.youtube.com/shorts/${id}" target="_blank" rel="noopener"><span class="k"><span class="brillo" aria-hidden="true"></span><img src="https://i.ytimg.com/vi/${id}/oar2.jpg" width="1080" height="1920" loading="lazy" alt="" decoding="async" onerror="this.src='img/${V[i]}-480.webp';this.onerror=null"><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span></span>${esc(x.titulo)}</a>`; }).join('');
 }
 
-/* Videos de TikTok e Instagram: reproductor oficial de cada red; se carga hasta que llegas a él */
+/* Videos de TikTok e Instagram: tarjeta con portada propia; al tocarla abre el video en la red */
+const PLAY = '<span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>';
+const FONDOS = ['celular', 'corona', 'duelo', 'equipo', 'red', 'reto'];
+/* Tarjetas de video: se inclinan un poco siguiendo el mouse (solo con mouse y si no pediste menos movimiento) */
+const inclina = raiz => { if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  raiz.querySelectorAll('.vids .k').forEach(k => {
+    k.addEventListener('pointermove', e => { const r = k.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      k.style.transform = `perspective(900px) translateY(-6px) rotateX(${((.5 - y) * 8).toFixed(2)}deg) rotateY(${((x - .5) * 8).toFixed(2)}deg)`;
+      k.style.setProperty('--bx', (x * r.width).toFixed(0) + 'px'); k.style.setProperty('--by', (y * r.height).toFixed(0) + 'px'); });
+    k.addEventListener('pointerleave', () => { k.style.transform = ''; });
+  }); };
+inclina(document.getElementById('videos') || document);
 lee('videos-redes').then(r => {
   const caja = $('[data-videos-redes]'); if (!r || !caja) return;
-  const red = (nombre, icono, perfil, txt, lista, fuente, enlace, cls) => lista?.length ? `<div class="vred"><h3 class="vred-t"><svg width="26" height="26" aria-hidden="true"><use href="#i-${icono}"/></svg>${nombre}</h3><a class="vred-a" href="${perfil}">${txt} <span aria-hidden="true">→</span></a></div><div class="vids vids--em ${cls}">${lista.slice(0, 4).map(x => `<div class="vem"><span class="marco"><iframe ${cls === 'vids--tt' ? 'data-src' : 'src'}="${fuente(x)}" title="${esc(x.titulo)} (${nombre})" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen${cls === 'vids--ig' ? ' scrolling="no"' : ''} referrerpolicy="strict-origin-when-cross-origin"></iframe></span><a href="${enlace(x)}">${esc(x.titulo)}</a></div>`).join('')}</div>` : '';
+  const tarjeta = (x, i, red, enlace) => { const f = FONDOS.includes(x.fondo) ? x.fondo : FONDOS[i % FONDOS.length], lineas = (x.portada || []).slice(0, 3), largo = Math.max(4, ...lineas.map(l => l.length));
+    return `<a href="${enlace}" target="_blank" rel="noopener"><span class="k vk vk--${red}"><span class="brillo" aria-hidden="true"></span><img src="img/${f}-480.webp" srcset="img/${f}-480.webp 480w,img/${f}-900.webp 900w,img/${f}-1200.webp 1200w" sizes="(max-width:720px) 90vw,40vw" width="480" height="315" loading="lazy" decoding="async" alt="" style="object-position:${/^\d{1,3}%$/.test(x.pos || '') ? x.pos : '50%'} 50%"><span class="vk-red" aria-hidden="true"><svg width="20" height="20"><use href="#i-${red}"/></svg></span><span class="vk-txt" aria-hidden="true" style="--t:${Math.min(13, 84 / (largo * .9)).toFixed(2)}cqw">${x.chip ? `<small>${esc(x.chip)}</small>` : ''}${lineas.map(l => `<b>${esc(l)}</b>`).join('')}</span>${PLAY}</span>${esc(x.titulo)}</a>`; };
+  const fila = (nombre, red, perfil, txt, lista, enlace) => lista.length ? `<div class="vred"><h3 class="vred-t"><svg width="26" height="26" aria-hidden="true"><use href="#i-${red}"/></svg>${nombre}</h3><a class="vred-a" href="${perfil}" target="_blank" rel="noopener">${txt} <span aria-hidden="true">→</span></a></div><div class="vids">${lista.slice(0, 4).map((x, i) => tarjeta(x, i, red, enlace(x))).join('')}</div>` : '';
   caja.innerHTML =
-    red('TikTok', 'tiktok', 'https://www.tiktok.com/@rainorhols4360', 'Ver perfil', (r.tiktok || []).filter(x => /^\d+$/.test(x.id)),
-      x => `https://www.tiktok.com/player/v1/${x.id}?music_info=0&description=0&rel=0`, x => `https://www.tiktok.com/@rainorhols4360/video/${x.id}`, 'vids--tt') +
-    red('Instagram', 'instagram', 'https://www.instagram.com/fcrainor', 'Ver perfil', (r.instagram || []).filter(x => /^[\w-]+$/.test(x.codigo)),
-      x => `https://www.instagram.com/reel/${x.codigo}/embed/`, x => `https://www.instagram.com/reel/${x.codigo}/`, 'vids--ig');
-  /* TikTok frena si se piden varios reproductores a la vez: se cargan uno tras otro al llegar a la fila */
-  const fila = caja.querySelector('.vids--tt');
-  if (fila) new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect();
-    [...fila.querySelectorAll('iframe[data-src]')].forEach((f, i) => setTimeout(() => { f.src = f.dataset.src; f.removeAttribute('data-src'); }, i * 1800));
-  }, { rootMargin: '300px' }).observe(fila);
+    fila('TikTok', 'tiktok', 'https://www.tiktok.com/@rainorhols4360', 'Ver perfil', (r.tiktok || []).filter(x => /^\d+$/.test(x.id)), x => `https://www.tiktok.com/@rainorhols4360/video/${x.id}`) +
+    fila('Instagram', 'instagram', 'https://www.instagram.com/fcrainor', 'Ver perfil', (r.instagram || []).filter(x => /^[\w-]+$/.test(x.codigo)), x => `https://www.instagram.com/reel/${x.codigo}/`);
+  inclina(caja);
 });
 
 /* Animación al bajar: cada bloque aparece cuando entra a la pantalla */

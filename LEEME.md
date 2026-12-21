@@ -62,8 +62,8 @@ Los pósters de campeones (`ilustracion` en datos/campeones.json), el mosaico de
 
 ## Videos de TikTok e Instagram
 
-La sección Videos muestra 4 videos de YouTube (`datos/videos.json`) y, debajo, 4 de TikTok y 4 de Instagram (`datos/videos-redes.json`).
+La sección Videos muestra 4 videos de YouTube (`datos/videos.json`) y, debajo, 4 de TikTok y 4 de Instagram (`datos/videos-redes.json`). Al tocar cualquiera se abre el video en su red, así la página no carga reproductores.
 Para cambiar uno, copia el enlace del video:
 - TikTok: `tiktok.com/@rainorhols4360/video/7720476880339471624` → pon el número largo en `"id"`.
 - Instagram: `instagram.com/reel/DgeCLIdtebi/` → pon el código en `"codigo"`.
-Escribe el título en `"titulo"`. Se ven los primeros 4 de cada lista, con el reproductor oficial de cada red.
+Escribe el título en `"titulo"`. La portada se arma sola: `"portada"` son las líneas grandes (la última sale en azul), `"chip"` el texto chico, `"fondo"` la imagen (celular, corona, duelo, equipo, red o reto) y `"pos"` qué parte de la imagen se ve.

@@ -588,8 +588,22 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
 .vred-t svg{width:26px;height:26px;flex:none}
 .vred-a{font-weight:700;font-size:15px;color:#8e9cff;white-space:nowrap}
 @media(hover:hover){.vred-a:hover{color:#fff}}
-.vids.vids--em{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(min(300px,80vw),1fr);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:#2a2d38 transparent}
-.vem{scroll-snap-align:start;min-width:0;container-type:inline-size}
-.vem .marco{display:block;position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#04050a;margin-bottom:12px}
-.vids--ig .vem .marco{aspect-ratio:auto;height:calc(125cqw + 162px)}
-.vem iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+
+/* Tarjetas de video: portada propia para TikTok e Instagram y un poco de movimiento al pasar el mouse */
+.vids .k{transition:transform .3s var(--ease)}
+.vids .brillo{position:absolute;z-index:1;left:0;top:0;width:90%;aspect-ratio:1;margin:-45% 0 0 -45%;border-radius:50%;background:radial-gradient(circle,#ffffff2e,transparent 62%);transform:translate(var(--bx,50%),var(--by,30%));opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
+@media(hover:hover) and (pointer:fine){.vids a:hover .brillo{opacity:1}.vids a:hover .k:not([style*=perspective]){transform:translateY(-6px)}}
+.vids a:active .k{transform:scale(.97)}
+.vk{container-type:inline-size}
+.vk>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vids .vk::after{background:linear-gradient(to top,#050608f2 0%,#050608b3 38%,#05060833 70%,#05060855 100%)}
+.vk--tiktok::before,.vk--instagram::before{content:"";position:absolute;inset:0;z-index:1;mix-blend-mode:screen;opacity:.5;pointer-events:none}
+.vk--tiktok::before{background:linear-gradient(150deg,#25f4ee55,transparent 45%,#fe2c5555)}
+.vk--instagram::before{background:linear-gradient(150deg,#feda7544,#d6297755 50%,#4f5bd566)}
+.vk-red{position:absolute;z-index:2;left:12px;top:12px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#050608cc;border:1px solid #ffffff26;color:#fff}
+.vk-red svg{width:20px;height:20px}
+.vk-txt{position:absolute;z-index:2;left:7%;right:7%;bottom:74px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.vk-txt small{font-family:Archivo,sans-serif;font-size:max(10px,4.2cqw);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--azul,#1f3fff);padding:4px 8px;border-radius:4px;margin-bottom:8px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vk-txt b{display:block;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:850;text-transform:uppercase;font-size:var(--t,11cqw);line-height:.92;letter-spacing:-.01em;color:#fff;text-shadow:0 2px 18px #000c}
+.vk-txt b:last-child{color:#6f88ff}
+@media(max-width:720px){.vk-txt{bottom:58px}.vk-red{width:32px;height:32px;left:8px;top:8px}.vk-red svg{width:16px;height:16px}}
