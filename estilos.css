@@ -53,6 +53,21 @@ header .sig{justify-self:end}header .b{justify-self:end;min-height:46px;padding:
 .azul{background:linear-gradient(var(--azul),#0a1470 48%,var(--negro) 92%)}.azul>img{mix-blend-mode:lighten;object-position:50% 50%;top:-3%;height:84%}.azul::after,.tri .k::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#05060800,#050608 78%)}
 .dos{grid-column:span 2;background:radial-gradient(70% 90% at 78% 70%,#14249a,#080d38 55%,#05060c)}.dos>img{mix-blend-mode:lighten}
 
+/* Arte del premio: Star Pass, boleto y fichas */
+.pr>.premio-arte{position:absolute;inset:0 0 30% 0;z-index:0;pointer-events:none}
+.premio-arte img{position:absolute;filter:drop-shadow(0 16px 24px #000a)}
+.premio-arte .pp{width:44%;left:28%;top:5%;z-index:2}
+.premio-arte .pb{width:24%;left:6%;top:16%;transform:rotate(-14deg);z-index:1}
+.premio-arte .pf{width:60%;left:20%;bottom:2%;z-index:1;opacity:.95}
+.anim .premio-arte .pp{animation:flota 4s ease-in-out infinite alternate}
+.anim .premio-arte .pb{animation:flota 5s ease-in-out -2s infinite alternate}
+.anim .premio-arte .pf{animation:flota 6s ease-in-out -1s infinite alternate}
+.pr:hover .premio-arte .pp{scale:1.06;transition:scale .5s var(--ease)}.premio-arte .pp{transition:scale .5s var(--ease)}
+.premio-arte+.a,.premio-arte~*{position:relative;z-index:1}
+@media(max-width:720px){.pr>.premio-arte{inset:0 0 42% 0}.premio-arte .pp{width:38%;left:31%}.premio-arte .pf{width:56%;left:22%}}
+
+.pr.centro{align-items:center;text-align:center}
+
 /* Brillo que sigue al cursor y tarjetas que se inclinan */
 .tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .5s var(--ease)}.tilt.mueve{transition:transform .12s linear}
 .tilt::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),#ffffff1c,transparent 45%);opacity:0;transition:opacity .3s}.tilt:hover::before{opacity:1}
