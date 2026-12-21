@@ -149,8 +149,6 @@ html{overflow-x:clip}
   .esp .fila__btns{justify-content:flex-end}
 }
 /* Imagen que sigue al mouse (va fuera de .esp, al final del body) */
-.e-sigue{position:fixed;left:0;top:0;width:clamp(220px,22vw,340px);aspect-ratio:3/2;pointer-events:none;z-index:40;opacity:0;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 82%,88% 100%,0 100%)}
-.e-sigue img{width:100%;height:100%;object-fit:cover}
 
 /* ---------- 5. Carrusel de videos ---------- */
 .esp .e-pista{font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.8125rem;color:var(--suave);white-space:nowrap}

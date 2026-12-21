@@ -203,16 +203,6 @@ if (mouse) {
     b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .3); y((e.clientY - r.top - r.height / 2) * .4); });
     b.addEventListener('pointerleave', () => G.to(b, { x: 0, y: 0, duration: .8, ease: 'elastic.out(1,.4)' }));
   });
-  /* Imagen que sigue al mouse sobre las filas de torneos */
-  const s = $('[data-e-sigue]'), img = $('img', s);
-  G.set(s, { xPercent: -50, yPercent: -50, scale: .6 });
-  const sx = G.quickTo(s, 'x', { duration: .6, ease: 'power3.out' }), sy = G.quickTo(s, 'y', { duration: .6, ease: 'power3.out' });
-  let px = 0;
-  $$('.esp .fila').forEach(f => {
-    f.addEventListener('pointerenter', e => { img.src = `img/${f.dataset.img}-900.webp`; G.set(s, { x: e.clientX + 180, y: e.clientY }); G.to(s, { opacity: 1, scale: 1, duration: .45, ease: 'expo.out' }); });
-    f.addEventListener('pointerleave', () => G.to(s, { opacity: 0, scale: .6, duration: .35, ease: 'power2.in' }));
-    f.addEventListener('pointermove', e => { sx(e.clientX + 180); sy(e.clientY); G.to(s, { rotation: G.utils.clamp(-10, 10, (e.clientX - px) * .6), duration: .5 }); px = e.clientX; });
-  });
 }
 ST.refresh();
 
