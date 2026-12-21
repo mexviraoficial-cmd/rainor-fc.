@@ -418,3 +418,34 @@ html.anim .rev.zoom{transform:translateY(16px) scale(.98)}
 @media(max-width:720px){.formato{grid-template-columns:1fr 1fr}.formato li,.formato li:nth-child(-n+2){grid-column:auto}.formato li:last-child:nth-child(odd){grid-column:1/-1}}
 /* Reducir movimiento: nada se anima */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* =====================================================================
+   MENÚ SENCILLO (dic 2026): texto blanco en negritas sobre la barra,
+   sin bloques. Al pasar el cursor se pone azul claro; la sección
+   abierta lleva una línea azul debajo.
+   ===================================================================== */
+nav#menu a:not(.redes a),nav#menu .drop-b{background:none;border:0;border-radius:0;box-shadow:none;transform:none;color:#fff;font-weight:700;font-size:16px;letter-spacing:.01em;transition:color .2s var(--ease)}
+nav#menu a:not(.redes a):hover,nav#menu .drop-b:hover{background:none;border:0;color:#fff;transform:none}
+nav#menu a:not(.redes a):focus-visible,nav#menu .drop-b:focus-visible{color:#8e9cff}
+@media(hover:hover){nav#menu a:not(.redes a):hover,nav#menu .drop-b:hover{color:#8e9cff}}
+nav#menu a:not(.redes a):active{transform:none}
+nav#menu a.aqui:not(.redes a),nav#menu a.aqui:not(.redes a):hover,nav#menu .drop-b.aqui{background:none;border:0;box-shadow:none;color:#fff}
+nav#menu .drop-m a:not(.redes a){font-size:15px}
+nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
+@media(min-width:1241px){
+  nav#menu{gap:clamp(18px,1.9vw,30px);align-items:center}
+  nav#menu>a:not(.redes a),nav#menu .drop-b{padding:12px 0}
+  nav#menu>a:not(.redes a)::after,nav#menu .drop-b::after{content:"";display:block;position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--azul);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+  nav#menu .drop-b{position:relative}
+  nav#menu>a.aqui:not(.redes a)::after,nav#menu .drop-b.aqui::after{transform:scaleX(1)}
+}
+/* Celular y tablet: lista simple, una opción por renglón */
+@media(max-width:1240px){
+  header.abierto nav{display:flex;flex-direction:column;gap:0;padding-top:4px}
+  nav#menu>a:not(.redes a),nav#menu .drop-b{padding:16px 0;font-size:20px;border-bottom:1px solid var(--linea);width:100%}
+  nav#menu>a.aqui:not(.redes a),nav#menu .drop-b.aqui{color:#8e9cff}
+  nav#menu .drop-b{justify-content:space-between}
+  .drop-m{grid-template-columns:1fr;gap:0;margin-top:0}
+  nav#menu .drop-m a:not(.redes a){background:none;border:0;border-bottom:1px solid var(--linea);border-radius:0;padding:14px 0 14px 16px}
+  nav#menu .drop-m a.aqui:not(.redes a){background:none}
+  nav#menu .drop-m a.aqui b{color:#8e9cff}
+}
