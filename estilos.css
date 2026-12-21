@@ -492,3 +492,34 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
 .lista .t{min-width:3.4em;justify-content:flex-end;font-variant-numeric:tabular-nums}
 @media(max-width:720px){.sigue{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.sigue .liga{white-space:normal}}
+/* =====================================================================
+   MOSAICO DE INICIO (dic 2026): una imagen por apartado, poco texto.
+   Toda la tarjeta es el enlace; lleva a la descripción completa.
+   ===================================================================== */
+.explora{margin-top:var(--aire)}
+.mosaico{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(220px,19vw,300px);grid-auto-flow:dense;gap:var(--g)}
+.tile{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;border-radius:12px;background:var(--carta);border:1px solid var(--linea);color:#fff;transition:border-color .25s var(--ease)}
+.tile>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .35s var(--ease)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,#050608 0%,#050608b8 30%,#05060800 62%)}
+.tile-tx{display:flex;flex-direction:column;gap:8px;padding:clamp(16px,1.7vw,24px)}
+.tile-eti{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8e9cff}
+.tile-t{font-stretch:125%;font-weight:850;text-transform:uppercase;line-height:.95;font-size:clamp(20px,2.1vw,32px)}
+.t-grande .tile-t{font-size:clamp(30px,3.8vw,56px)}
+.tile-ir{position:absolute;top:16px;right:16px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#05060880;border:1px solid #ffffff40;transition:background .25s var(--ease),border-color .25s var(--ease)}
+.tile:hover,.tile:focus-visible{border-color:#3a3d49}
+.tile:hover>img,.tile:focus-visible>img{transform:scale(1.04)}
+.tile:hover .tile-ir,.tile:focus-visible .tile-ir{background:var(--azul);border-color:var(--azul)}
+.tile:focus-visible{outline:2px solid #8e9cff;outline-offset:3px}
+.t-grande{grid-column:span 2;grid-row:span 2}.t-alta{grid-row:span 2}.t-ancha{grid-column:span 4}
+.t-ancha>img{object-position:50% 40%}
+@media(max-width:1024px){.mosaico{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(190px,30vw,280px)}.t-ancha{grid-column:span 2}}
+@media(max-width:560px){.mosaico{grid-auto-rows:170px}.tile-ir{width:34px;height:34px;top:12px;right:12px}.tile-eti{font-size:11px;letter-spacing:.1em}.tile-t{font-size:clamp(17px,5vw,22px)}.t-grande .tile-t{font-size:clamp(28px,9vw,40px)}}
+/* Patrocinadores: franja lenta que se pausa con el cursor (solo aparece si hay patrocinadores) */
+.patro{overflow:hidden;border-block:1px solid var(--linea);padding:24px 0;margin-top:var(--aire)}
+.patro-riel{display:flex;gap:64px;width:max-content;align-items:center;animation:patro 40s linear infinite}
+.patro:hover .patro-riel{animation-play-state:paused}
+.patro-riel a{color:var(--suave);font-weight:700;font-size:18px;white-space:nowrap}
+.patro-riel img{height:40px;width:auto;opacity:.8;transition:opacity .2s}.patro-riel a:hover img{opacity:1}
+@keyframes patro{to{transform:translateX(-50%)}}
+@media(max-width:560px){.tile-t{font-size:clamp(15px,4.5vw,20px);overflow-wrap:anywhere}}
+.tile[href="#noticias"]>img{object-position:0 50%}

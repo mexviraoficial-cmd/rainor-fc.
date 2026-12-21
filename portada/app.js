@@ -65,7 +65,7 @@ const fechaTxt = t => {
   const falta = m >= 1440 ? `${Math.floor(m / 1440)} d ${Math.floor(m % 1440 / 60)} h` : `${Math.floor(m / 60)} h ${m % 60} min`;
   return `${f.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })} · ${f.toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' })} · faltan ${falta}`;
 };
-{
+if ($('[data-e-proximo]')) {
   const t = proximo(), num = t ? t.numero : Math.max(0, ...(campeones || []).map(c => c.torneo)) + 1;
   $('[data-e-proximo]').innerHTML = `<li class="fila fila--prox" data-img="duelo">
     <span class="fila__num"><span><small>Torneo</small><span data-e-cuenta>${num}</span></span></span>
@@ -80,7 +80,7 @@ const fechaTxt = t => {
 }
 
 /* Resultados: últimos 4 torneos (solo datos reales: número, campeón y jugadores) */
-if (campeones?.length) {
+if (campeones?.length && $('[data-e-resultados]')) {
   $('[data-e-resultados]').innerHTML = [...campeones].reverse().slice(0, 4).map((c, i) => `<li class="fila" data-img="${FOTOS[(i + 1) % FOTOS.length]}">
     <span class="fila__num"><span><small>Torneo</small><span data-e-cuenta>${c.torneo}</span></span></span>
     <div><p class="fila__titulo">${esc(c.jugador)}</p><p class="fila__meta">Campeón · ${esc(c.jugadores)} jugadores</p></div>

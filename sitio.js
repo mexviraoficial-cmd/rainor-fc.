@@ -235,3 +235,13 @@ if (anim && 'IntersectionObserver' in window) {
   $$('.cifras>div,.cab,.prox>*,.pasos li,.sub,.tri>.k,.banda,.letras,.par>.k,.nota,.ev,.filtros,.nt,.com>a,.fama,.vids>a,details,.lista li,footer>div>*').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) return; el.classList.add('rev'); if (el.matches('.nt,.ev,.com>a,.tri>.k')) el.classList.add('zoom'); io.observe(el); });
 } else $$('.pasos,.ev,.fama,.cab').forEach(el => el.classList.add('vista'));
 })();
+
+/* Patrocinadores: la franja aparece sola cuando datos/patrocinadores.json tiene alguno */
+fetch('datos/patrocinadores.json').then(r => r.ok ? r.json() : null).then(d => {
+  const l = ((d && d.patrocinadores) || []).filter(x => x && x.nombre), caja = document.querySelector('[data-patro]');
+  if (!caja || !l.length) return;
+  const e = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const uno = l.map(x => `<a href="${e(x.enlace || '#')}" target="_blank" rel="noopener">${x.logo ? `<img src="${e(x.logo)}" alt="${e(x.nombre)}" height="40" loading="lazy">` : e(x.nombre)}</a>`).join('');
+  caja.querySelector('[data-patro-riel]').innerHTML = uno + uno.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ');
+  caja.hidden = false;
+}).catch(() => {});
