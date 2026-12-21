@@ -20,10 +20,22 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
   const barra = $('.progreso'), arriba = $('.arriba'); let pend = false;
   const pinta = () => { pend = false; const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - innerHeight); barra.style.transform = `scaleX(${p})`; cab.classList.toggle('solido', scrollY > 20); arriba.classList.toggle('ver', scrollY > innerHeight * 1.2); };
   addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(pinta); } }, { passive: true }); pinta();
-  /* El menú marca la sección en la que estás */
-  const links = new Map($$('nav a').map(a => [a.getAttribute('href').slice(1), a]));
-  const vis = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach((a, id) => a.classList.toggle('aqui', id === e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-  links.forEach((a, id) => { const s = document.getElementById(id); if (s) vis.observe(s); });
+}
+
+/* Apartados en bloques: al presionar uno se muestra solo ese */
+{
+  const panes = $$('.panel'), tabs = $$('[data-tab]'), ids = panes.map(p => p.id), paneles = $('.paneles'), navs = $$('nav#menu a[href^="#"]');
+  const abrir = (id, baja) => {
+    panes.forEach(p => { const ok = p.id === id; if (ok && p.hidden) { p.classList.remove('entra'); void p.offsetWidth; p.classList.add('entra'); } p.hidden = !ok; });
+    tabs.forEach(t => { const ok = t.dataset.tab === id; t.setAttribute('aria-selected', ok); t.tabIndex = ok ? 0 : -1; if (ok) t.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'auto' }); });
+    navs.forEach(a => a.classList.toggle('aqui', a.getAttribute('href') === '#' + id));
+    if (baja) { const tope = $('header').offsetHeight + $('.pestanas').offsetHeight + 8; scrollTo({ top: paneles.getBoundingClientRect().top + scrollY - tope, behavior: calma.matches ? 'auto' : 'smooth' }); }
+    history.replaceState(null, '', '#' + id);
+  };
+  tabs.forEach((t, i) => { t.onclick = () => abrir(t.dataset.tab, true); t.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); abrir(n.dataset.tab, false); }; });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href').slice(1); if (!ids.includes(id)) return; e.preventDefault(); menu(false); abrir(id, true); });
+  const h = location.hash.slice(1); abrir(ids.includes(h) ? h : 'torneos', false);
+  if (ids.includes(h)) requestAnimationFrame(() => abrir(h, true));
 }
 
 /* Portada: se desliza con el dedo, el mouse, los puntos o las flechas, y avanza sola */
