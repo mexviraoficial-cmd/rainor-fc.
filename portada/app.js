@@ -87,14 +87,15 @@ if (campeones?.length) {
     <div class="fila__btns"></div></li>`).join('');
 }
 
-/* Videos del canal en carrusel */
+/* Videos del canal en carrusel: portada vertical completa del short */
 if (videos?.length) {
-  $('[data-e-carrusel]').innerHTML = videos.map((v, i) => `<li class="vid">
-    <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" draggable="false">
-      <span class="vid__img"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" draggable="false" alt="" onerror="this.remove()">
-        <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 1l14 8-14 8z" fill="#fff"/></svg></span></span>
+  $('[data-e-carrusel]').innerHTML = videos.map((v, i) => { const id = encodeURIComponent(v.id); return `<li class="vid">
+    <a href="https://www.youtube.com/shorts/${id}" target="_blank" rel="noopener" draggable="false" aria-label="Ver: ${esc(v.titulo)}">
+      <span class="vid__img"><img src="https://i.ytimg.com/vi/${id}/oar2.jpg" width="1080" height="1920" loading="lazy" decoding="async" draggable="false" alt="" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'}else this.remove()">
+        <span class="vid__tag" aria-hidden="true">Short</span>
+        <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span></span>
       <p class="vid__t"><span class="vid__n">${String(i + 1).padStart(2, '0')}</span>${esc(v.titulo)}</p>
-    </a></li>`).join('');
+    </a></li>`; }).join('');
 }
 
 /* ---------- 3. INTERACCIÓN ---------- */

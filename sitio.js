@@ -208,7 +208,7 @@ $$('.cab-img .fd-img[data-local]').forEach(im => { const f = () => { im.src = `i
 /* Videos: el reproductor se carga solo al tocarlo */
 if (videos) {
   const V = ['celular', 'duelo', 'red', 'corona'];
-  $('[data-videos]').innerHTML = videos.slice(0, 4).map((x, i) => `<a href="https://www.youtube.com/shorts/${encodeURIComponent(x.id)}" data-id="${esc(x.id)}"><span class="k">${foto(V[i], '(max-width:1000px) 50vw,25vw')}</span>${esc(x.titulo)}</a>`).join('');
+  $('[data-videos]').innerHTML = videos.slice(0, 4).map((x, i) => { const id = encodeURIComponent(x.id); return `<a href="https://www.youtube.com/shorts/${id}" data-id="${esc(x.id)}"><span class="k"><img src="https://i.ytimg.com/vi/${id}/oar2.jpg" width="1080" height="1920" loading="lazy" alt="" onerror="this.src='img/${V[i]}-900.webp';this.onerror=null"><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span></span>${esc(x.titulo)}</a>`; }).join('');
   const d = $('#video'), caja = d.querySelector('div');
   if (self === top) $$('[data-videos] a').forEach(a => a.onclick = e => { if (e.ctrlKey || e.metaKey) return; e.preventDefault(); const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(a.dataset.id) + '?autoplay=1&playsinline=1'; f.title = a.textContent; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; caja.replaceChildren(f); d.showModal(); });
   d.querySelector('button').onclick = () => d.close(); d.onclose = () => caja.replaceChildren(); d.onclick = e => { if (e.target === d) d.close(); };
