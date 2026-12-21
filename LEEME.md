@@ -37,6 +37,7 @@ La página marca solos los eventos "En curso" y "Próximamente", y quita los que
 - `categoria`: "FC Mobile", "Rainor FC" o "Comunidad". Los filtros salen de aquí.
 - `titulo`, `resumen` y `enlace` (una página o un apartado como `"#campeones"`).
 - `imagen` (opcional): corona, equipo, red, duelo, celular, pase o reto.
+- `imagen_url` (opcional): dirección de una imagen de internet, como la de la noticia oficial. Pon también `credito` con de quién es. Si no carga, se usa `imagen`.
 La noticia más reciente sale en grande. Las primeras también pasan por la cinta de "Lo último".
 
 No subas aquí tu Excel de gastos: este repositorio es público.

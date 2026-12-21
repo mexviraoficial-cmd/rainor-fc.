@@ -5,7 +5,9 @@
     "titulo": "Llega Winter Wonders: cuatro semanas de premios navideños",
     "resumen": "EA abrió el evento de invierno con regalos diarios por iniciar sesión, un jugador de 120 OVR gratis el 25 de diciembre y el modo Gauntlet con hasta 30 000 gemas.",
     "imagen": "corona",
-    "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-winter-wonders"
+    "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-winter-wonders",
+    "imagen_url": "https://drop-assets.ea.com/images/5xQvKsUbRRyNFxwvvh31hB/9e5154d44806e8880ff20d078ab65b50/Feautured-Image-Winter-Wonders.jpg?im=AspectCrop=(16,9),xPosition=0.5,yPosition=0.5",
+    "credito": "EA SPORTS FC Mobile"
   },
   {
     "fecha": "2026-12-14",
@@ -13,7 +15,9 @@
     "titulo": "Ya puedes votar por el Equipo del Año",
     "resumen": "La votación del TOTY está abierta en la web y, por primera vez, también dentro de FC Mobile. Cierra el 8 de enero a las 11:59, hora del centro de México.",
     "imagen": "equipo",
-    "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-toty-voting"
+    "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-toty-voting",
+    "imagen_url": "https://drop-assets.ea.com/images/2oYVuzlRkB4K93rPr0EEmp/0e62c426dc85cb371e10d78121e76135/FCMobile_Website_Art.jpg?im=AspectCrop=(16,9),xPosition=0.5,yPosition=0.5",
+    "credito": "EA SPORTS FC Mobile"
   },
   {
     "fecha": "",
@@ -29,6 +33,8 @@
     "titulo": "FC Mobile 27 trae el modo Gauntlet y los Planes de juego",
     "resumen": "La actualización de temporada sumó un nuevo modo contra la máquina por rondas, planes tácticos que cambias durante el partido y una imagen renovada.",
     "imagen": "celular",
-    "enlace": "https://www.ea.com/sports/news/fc-mobile-27-update"
+    "enlace": "https://www.ea.com/sports/news/fc-mobile-27-update",
+    "imagen_url": "https://drop-assets.ea.com/images/5ZQLvWU9eCBLXE4T3b2v7F/03c5ff8b8cf8737ec985bf2e8e0223ac/PatchNotesNewBoots.png?im=AspectCrop=(16,9),xPosition=0.5,yPosition=0.5",
+    "credito": "EA SPORTS FC Mobile"
   }
 ]
