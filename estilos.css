@@ -557,3 +557,8 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
 /* Mosaico: el arte de EA trae texto propio; se muestra solo la mitad con el trofeo para no encimarlo */
 .tile[href="#grupos"]>img{width:200%;max-width:none;object-position:0 40%}
 .tile[href="#eventos"]>img{left:auto;right:0;width:200%;max-width:none;object-position:100% 50%}
+/* Comunidad: fondo más oscuro del lado del texto y encuadre sin el texto que trae el arte de EA */
+.red-c:has(.rc-img)::before{background:linear-gradient(90deg,#050608f5 0%,#050608e0 50%,#05060899 100%),linear-gradient(0deg,#050608e6,transparent 60%)}
+.red-c.dc>.rc-img{left:auto;right:0;width:200%;max-width:none;object-position:100% 50%}
+.red-c.yt>.rc-img{width:200%;max-width:none;object-position:0 50%}
+.red-c.ig>.rc-img{object-position:60% 50%}
