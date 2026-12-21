@@ -34,5 +34,43 @@
     "cuando": "Enero de 2027, fecha por confirmar",
     "resumen": "El evento más grande del año, con los mejores jugadores de la temporada elegidos por la comunidad.",
     "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-toty-voting"
+  },
+  {
+    "titulo": "UCL Dream V",
+    "tipo": "Champions League",
+    "inicio": "2026-12-03T00:00",
+    "fin": "",
+    "cuando": "Ronda 2: partidos del 19 y 20 de enero",
+    "resumen": "Arma un equipo de cinco futbolistas reales en cada jornada de la Champions; sus actuaciones te dan puntos, subes en la clasificación mundial y cambias fichas por premios.",
+    "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-ucl-dream-v"
+  },
+  {
+    "titulo": "Barclaysmen de la Premier League",
+    "tipo": "Desafío",
+    "inicio": "2026-12-04T00:00",
+    "fin": "2026-12-17T23:59",
+    "cuando": "",
+    "resumen": "Seis rondas para ganar a seis leyendas de la Premier, como Okocha, Sturridge y Tim Howard, y mejorar una hasta 122 o 123 OVR.",
+    "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-premier-league-barclaysmen-challenge"
+  },
+  {
+    "titulo": "Black Friday",
+    "tipo": "Ofertas",
+    "inicio": "2026-11-24T00:00",
+    "fin": "",
+    "estado": "terminado",
+    "cuando": "Empezó el 24 de noviembre",
+    "resumen": "Evento de ofertas de fin de noviembre en la tienda del juego.",
+    "enlace": "https://www.fifamobileguide.com/events-schedule"
+  },
+  {
+    "titulo": "Rivals",
+    "tipo": "Evento de temporada",
+    "inicio": "2026-11-19T00:00",
+    "fin": "",
+    "estado": "terminado",
+    "cuando": "Empezó el 19 de noviembre",
+    "resumen": "Evento dedicado a las grandes rivalidades del futbol, junto con Stellar: Sagitario.",
+    "enlace": "https://www.fifamobileguide.com/events-schedule"
   }
 ]

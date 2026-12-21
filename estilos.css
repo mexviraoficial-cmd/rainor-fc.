@@ -102,6 +102,9 @@ header .sig{justify-self:end}header .b{justify-self:end;min-height:46px;padding:
 .evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
 .ev{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.2vw,36px);min-height:290px;background:linear-gradient(160deg,#10142e,var(--carta) 55%)}
 .ev::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,#1f3fff44,transparent);transition:transform .8s var(--ease)}.ev:hover::after{transform:scale(1.6)}
+.ev.paso{background:var(--carta);opacity:.85}.ev.paso h3{color:#d7d9df}.ev.paso .barra i{background:#3a3d49}.ev.paso::after{display:none}
+.evs.pasados{grid-template-columns:repeat(3,minmax(0,1fr))}.ev .pie a{white-space:nowrap}.evs:not(.pasados) .ev:last-child:nth-child(odd){grid-column:1/-1;min-height:0}.evs.pasados .ev{min-height:0}.evs.pasados .ev h3{font-size:clamp(18px,1.5vw,24px)}.evs.pasados .ev p{font-size:15px}
+@media(max-width:1000px){.evs.pasados{grid-template-columns:1fr 1fr}}@media(max-width:720px){.evs.pasados{grid-template-columns:1fr}}
 .ev.ya{background:linear-gradient(160deg,#1a2a9e,#0c1252 50%,var(--carta))}
 .ev .top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.ev .tipo{color:var(--suave);font-size:14px;font-weight:600}
 .ev h3{font-size:clamp(22px,2vw,32px)}.ev p{color:#c9ccd4}.ev .cu{font-weight:650;font-size:15px}

@@ -118,19 +118,23 @@ if (grupos) {
   $('[data-sigue]').innerHTML = pend.slice(0, 3).map(p => `<li><p>Grupo ${esc(p[0])}, jornada ${p[1]}</p><b>${esc(p[2])}</b><b>${esc(p[3])}</b></li>`).join('') + aviso;
 }
 
-/* Eventos de FC Mobile: se ordenan solos y los que ya terminaron se quitan */
-const ahora = Date.now(), vivos = [];
+/* Eventos de FC Mobile: activos, próximos y los que terminaron en el último mes */
+const ahora = Date.now(), vivos = [], DIA = 864e5;
 if (eventos) {
-  const E = eventos.map(e => ({ ...e, i: hora(e.inicio), f: hora(e.fin) })).filter(e => !e.f || e.f > ahora)
-    .map(e => ({ ...e, ya: e.i && e.i <= ahora })).sort((a, b) => (b.ya - a.ya) || ((a.i ?? Infinity) - (b.i ?? Infinity)));
-  $('[data-eventos]').innerHTML = E.map(e => {
+  const fuente = u => /ea\.com/.test(u) ? 'Ver en EA' : 'Ver fuente';
+  const E = eventos.map(e => { const i = hora(e.inicio), f = hora(e.fin), fin = e.estado === 'terminado' || (f && f <= ahora); return { ...e, i, f, fin, ya: !fin && i && i <= ahora }; })
+    .filter(e => !e.fin || (ahora - (e.f || e.i || 0)) < 45 * DIA);
+  const act = E.filter(e => !e.fin).sort((a, b) => (b.ya - a.ya) || ((a.i ?? Infinity) - (b.i ?? Infinity))), pas = E.filter(e => e.fin).sort((a, b) => (b.f || b.i) - (a.f || a.i));
+  const tarjeta = e => {
     if (e.ya) vivos.push(e);
     const cuando = e.cuando || (e.i && e.f ? `${dia(e.i)} al ${dia(e.f)}` : e.i ? `Desde el ${dia(e.i)}` : 'Fecha por confirmar');
-    const estado = e.ya ? '<span class="chip on">En curso</span>' : '<span class="chip">Próximamente</span>';
-    const cu = e.ya ? (e.f ? `Termina en ${falta(e.f - ahora)}` : 'Activo ahora') : e.i ? `Empieza en ${falta(e.i - ahora)}` : '';
-    const p = e.ya && e.f ? Math.round((ahora - e.i) / (e.f - e.i) * 100) : 0;
-    return `<article class="k ev${e.ya ? ' ya' : ''}"><div class="top">${estado}<span class="tipo">${esc(e.tipo || '')}</span></div><h3 class="a">${esc(e.titulo)}</h3><p>${esc(e.resumen || '')}</p>${cu ? `<p class="cu">${esc(cu)}</p>` : ''}${p ? `<div class="barra" role="img" aria-label="Avance del evento: ${p}%"><i style="--p:${p}%"></i></div>` : ''}<div class="pie"><span>${esc(cuando)}</span>${e.enlace ? `<a href="${esc(e.enlace)}">Ver en EA</a>` : ''}</div></article>`;
-  }).join('') || '<p class="nota">No hay eventos anunciados por ahora.</p>';
+    const estado = e.fin ? '<span class="chip">Terminado</span>' : e.ya ? '<span class="chip on">En curso</span>' : '<span class="chip">Próximamente</span>';
+    const cu = e.fin ? (e.f ? `Terminó el ${dia(e.f)}` : '') : e.ya ? (e.f ? `Termina en ${falta(e.f - ahora)}` : 'Activo ahora') : e.i ? `Empieza en ${falta(e.i - ahora)}` : '';
+    const p = e.ya && e.f ? Math.round((ahora - e.i) / (e.f - e.i) * 100) : e.fin ? 100 : 0;
+    return `<article class="k ev${e.ya ? ' ya' : ''}${e.fin ? ' paso' : ''}"><div class="top">${estado}<span class="tipo">${esc(e.tipo || '')}</span></div><h3 class="a">${esc(e.titulo)}</h3><p>${esc(e.resumen || '')}</p>${cu ? `<p class="cu">${esc(cu)}</p>` : ''}${p ? `<div class="barra" role="img" aria-label="Avance del evento: ${p}%"><i style="--p:${p}%"></i></div>` : ''}<div class="pie"><span>${esc(cuando)}</span>${e.enlace ? `<a href="${esc(e.enlace)}">${fuente(e.enlace)}</a>` : ''}</div></article>`;
+  };
+  $('[data-eventos]').innerHTML = act.map(tarjeta).join('') || '<p class="nota">No hay eventos activos por ahora.</p>';
+  if (pas.length) $('[data-eventos]').insertAdjacentHTML('afterend', `<h3 class="a sub">Terminaron en el último mes</h3><div class="evs pasados">${pas.map(tarjeta).join('')}</div>`);
 }
 
 /* Noticias, con filtro por categoría */
