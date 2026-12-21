@@ -99,20 +99,23 @@ if (videos?.length) {
 }
 
 /* ---------- 3. INTERACCIÓN ---------- */
-/* Carrusel: se arrastra con el mouse (el dedo usa el scroll nativo) y con flechas */
+/* Carrusel: se arrastra con el mouse con inercia suave (el dedo usa el scroll nativo) y con flechas */
 {
-  const c = $('[data-e-carrusel]'); let x0 = null, l0 = 0, movio = false;
-  c.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; x0 = e.clientX; l0 = c.scrollLeft; movio = false; });
+  const c = $('[data-e-carrusel]'); let x0 = null, l0 = 0, movio = false, vel = 0, lx = 0, lt = 0, raf = 0;
+  const paso = () => $('.vid', c)?.getBoundingClientRect().width + parseFloat(getComputedStyle(c).columnGap || 16) || 300;
+  const acomoda = () => { const p = paso(); c.scrollTo({ left: Math.round(c.scrollLeft / p) * p, behavior: calma ? 'auto' : 'smooth' }); setTimeout(() => c.classList.remove('arrastra'), calma ? 0 : 450); };
+  const inercia = () => { vel *= .94; c.scrollLeft -= vel; if (Math.abs(vel) > .4) raf = requestAnimationFrame(inercia); else acomoda(); };
+  c.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; cancelAnimationFrame(raf); x0 = lx = e.clientX; lt = performance.now(); l0 = c.scrollLeft; vel = 0; movio = false; });
   addEventListener('pointermove', e => {
-    if (x0 === null) return; const d = e.clientX - x0;
+    if (x0 === null) return; const d = e.clientX - x0, t = performance.now();
     if (!movio && Math.abs(d) > 5) { movio = true; c.classList.add('arrastra'); }
-    if (movio) c.scrollLeft = l0 - d;
+    if (movio) { c.scrollLeft = l0 - d; vel = vel * .6 + (e.clientX - lx) / Math.max(1, t - lt) * 16 * .4; lx = e.clientX; lt = t; }
   });
-  addEventListener('pointerup', () => { if (x0 === null) return; x0 = null; c.classList.remove('arrastra'); if (movio) setTimeout(() => movio = false, 0); });
+  addEventListener('pointerup', () => { if (x0 === null) return; x0 = null; if (!movio) return; if (calma || Math.abs(vel) < 1) acomoda(); else raf = requestAnimationFrame(inercia); setTimeout(() => movio = false, 0); });
   c.addEventListener('click', e => { if (movio) e.preventDefault(); }, true);
   c.addEventListener('keydown', e => {
     const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
-    e.preventDefault(); c.scrollBy({ left: d * ($('.vid', c)?.offsetWidth || 300), behavior: calma ? 'auto' : 'smooth' });
+    e.preventDefault(); c.scrollBy({ left: d * paso(), behavior: calma ? 'auto' : 'smooth' });
   });
 }
 
@@ -180,15 +183,6 @@ $$('[data-e-cuenta]').forEach(e => {
 /* Llamado final: el texto gigante se desliza y el botón entra con rebote */
 G.fromTo('.e-cta__h', { xPercent: 6 }, { xPercent: -4, ease: 'none', scrollTrigger: { trigger: '.e-cta', start: 'top bottom', end: 'bottom top', scrub: true } });
 G.fromTo('.e-cta .btn', { scale: .85, opacity: 0 }, { scale: 1, opacity: 1, duration: 1, ease: 'elastic.out(1,.5)', scrollTrigger: { trigger: '.e-cta .btn', start: 'top 95%' } });
-
-/* Carrusel: los videos se inclinan según la velocidad al arrastrar o deslizar */
-{
-  const c = $('[data-e-carrusel]'), vids = $$('.vid', c); let l = c.scrollLeft, t;
-  if (vids.length) {
-    const sk = G.quickTo(vids, 'skewX', { duration: .4, ease: 'power3.out' });
-    c.addEventListener('scroll', () => { const v = c.scrollLeft - l; l = c.scrollLeft; sk(G.utils.clamp(-10, 10, -v * .5)); clearTimeout(t); t = setTimeout(() => sk(0), 90); }, { passive: true });
-  }
-}
 
 if (mouse) {
   /* Tarjetas de campeones: se inclinan en 3D siguiendo el mouse */

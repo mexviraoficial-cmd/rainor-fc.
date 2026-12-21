@@ -154,8 +154,8 @@ html{overflow-x:clip}
 .esp .e-pista{font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.8125rem;color:var(--suave);white-space:nowrap}
 .esp .e-pista span{display:inline-block;color:var(--azul-t);animation:e-empuja 1.8s var(--ease) infinite}
 @keyframes e-empuja{50%{transform:translateX(8px)}}
-.esp .e-carrusel{display:flex;gap:clamp(12px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--m));padding:0 var(--m) 18px;scroll-padding:0 var(--m);scrollbar-width:thin;scrollbar-color:var(--azul) var(--sup);cursor:grab;overscroll-behavior-x:contain}
-.esp .e-carrusel.arrastra{cursor:grabbing;scroll-snap-type:none}
+.esp .e-carrusel{display:flex;gap:clamp(12px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;margin:0 calc(-1 * var(--m));padding:0 var(--m) 18px;scroll-padding:0 var(--m);scrollbar-width:thin;scrollbar-color:var(--azul) var(--sup);cursor:grab;overscroll-behavior-x:contain}
+.esp .e-carrusel.arrastra{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
 .esp .e-carrusel.arrastra a{pointer-events:none}
 .esp .vid{flex:none;width:clamp(240px,72vw,360px);scroll-snap-align:start}
 .esp .vid a{display:block;color:#fff}
