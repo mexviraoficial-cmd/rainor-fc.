@@ -1,5 +1,9 @@
 # Rainor FC
 
+- `index.html`: portada principal (diseño esports, archivos en `portada/`).
+- `anterior.html`: sitio anterior con grupos, tabla, campeones completos y dudas.
+Las dos leen los mismos archivos de `datos`.
+
 Todo lo que cambia cada semana está en la carpeta `datos`. No necesitas tocar el diseño.
 En GitHub: abre el archivo, presiona el lápiz, cambia solo lo que va entre comillas y presiona **Commit changes**.
 

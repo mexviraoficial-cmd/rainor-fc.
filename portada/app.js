@@ -46,7 +46,7 @@ if (campeones?.length) {
   $('[data-roster]').innerHTML = top.map((c, i) => {
     const titulos = campeones.filter(x => x.jugador === c.jugador).length;
     return `<li class="card">
-      <a href="index.html#campeones" aria-label="${esc(c.jugador)}, campeón del torneo ${c.torneo}${titulos > 1 ? `, ${titulos} títulos` : ''}">
+      <a href="anterior.html#campeones" aria-label="${esc(c.jugador)}, campeón del torneo ${c.torneo}${titulos > 1 ? `, ${titulos} títulos` : ''}">
         ${foto(FOTOS[i], i === 0 ? '(max-width:719px) 100vw, 50vw' : '(max-width:719px) 50vw, 25vw')}
         <span class="card__num">T${c.torneo}</span>
         <span class="card__pend">Foto [PENDIENTE]</span>
