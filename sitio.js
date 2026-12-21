@@ -47,7 +47,8 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
   const D = $$('.drop'), cierra = () => D.forEach(d => { d.classList.remove('abierto'); d.querySelector('.drop-b').setAttribute('aria-expanded', 'false'); });
   D.forEach(d => { const b = d.querySelector('.drop-b');
     b.onclick = e => { e.stopPropagation(); const ab = !d.classList.contains('abierto'); cierra(); d.classList.toggle('abierto', ab); b.setAttribute('aria-expanded', ab); };
-    d.querySelectorAll('.drop-m a').forEach(a => a.addEventListener('click', cierra)); });
+    d.querySelectorAll('.drop-m a').forEach(a => a.addEventListener('click', () => { cierra(); d.classList.add('listo'); a.blur(); }));
+    d.addEventListener('pointerleave', () => d.classList.remove('listo')); });
   document.addEventListener('click', e => { if (!e.target.closest('.drop')) cierra(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') cierra(); });
 }

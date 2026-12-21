@@ -79,7 +79,7 @@ header .sig{justify-self:end}header .b{justify-self:end;min-height:46px;padding:
 .drop-m{position:absolute;left:0;top:calc(100% + 10px);z-index:20;min-width:270px;padding:8px;border-radius:14px;background:#0d0f16f7;border:1px solid var(--linea);box-shadow:0 24px 50px -20px #000;display:grid;gap:4px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .25s var(--ease),visibility .2s}
 .drop-m::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
 .drop.abierto .drop-m{opacity:1;visibility:visible;transform:none}
-@media(hover:hover) and (min-width:1241px){.drop:hover .drop-m,.drop:focus-within .drop-m{opacity:1;visibility:visible;transform:none}.drop:hover .chev{transform:rotate(180deg)}}
+@media(hover:hover) and (min-width:1241px){.drop:not(.listo):hover .drop-m,.drop:not(.listo):has(:focus-visible) .drop-m{opacity:1;visibility:visible;transform:none}.drop:not(.listo):hover .chev{transform:rotate(180deg)}}
 nav#menu .drop-m a:not(.redes a){display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:10px;background:transparent;border:0;white-space:normal;transform:none;box-shadow:none}
 nav#menu .drop-m a:not(.redes a):hover{background:#1a1d2a}
 nav#menu .drop-m a.aqui:not(.redes a){background:var(--azul)}
