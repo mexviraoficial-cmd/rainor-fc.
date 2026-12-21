@@ -95,3 +95,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ---
 banderas.woff2: "Twemoji Country Flags" (paquete country-flag-emoji-polyfill, licencia MIT). Gráficos de banderas de Twemoji, de Twitter, Inc. y colaboradores, con licencia CC-BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+---
+gaming-700.woff2 y gaming-700-ext.woff2: "Chakra Petch" de Cadson Demak, licencia SIL Open Font License 1.1 (https://openfontlicense.org).

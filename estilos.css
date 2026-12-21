@@ -1,4 +1,6 @@
 /* Dos colores: negro y azul. El blanco es solo para texto y botones. */
+@font-face{font-family:Gaming;src:url(fuentes/gaming-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:Gaming;src:url(fuentes/gaming-700-ext.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF}
 @font-face{font-family:Banderas;src:url(fuentes/banderas.woff2) format("woff2");unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;font-display:swap}
 @font-face{font-family:Archivo;src:url(fuentes/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{color-scheme:dark;--negro:#050608;--carta:#101116;--linea:#22242c;--texto:#fff;--suave:#a0a3ad;--azul:#1f3fff;--claro:#8e9cff;--r:14px;--g:20px;--m:clamp(16px,2.2vw,40px);--aire:clamp(88px,10vw,160px);--ease:cubic-bezier(.2,.7,.2,1)}
@@ -365,3 +367,7 @@ html.anim .rev.zoom{transform:scale(.94)}html.anim .rev.zoom.vis{transform:none}
 @media(hover:none){.tilt{transform:none!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.tilt{transform:none!important}}
 
+
+/* Letra gaming en los títulos de los videos */
+.vids a{font-family:Gaming,Archivo,sans-serif;font-weight:700;font-size:18px;letter-spacing:.01em;line-height:1.2}
+.vids .vplay{left:auto;top:auto;right:12px;bottom:12px;margin:0;width:46px;height:46px}.vids .vplay svg{width:18px;height:18px}
