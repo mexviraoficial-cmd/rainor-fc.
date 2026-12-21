@@ -100,6 +100,19 @@ header .sig{justify-self:end}header .b{justify-self:end;min-height:46px;padding:
 .par li{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:8px;min-height:50px;font-weight:600;border-bottom:1px solid var(--linea)}.par li:last-child{border:0}.par li b{text-align:center;color:var(--suave);font-weight:600}.par li b.ya{color:#fff}.par li span{overflow-wrap:anywhere}.par li span:last-child{text-align:right}.nota{text-align:center;color:var(--suave);font-size:15px;margin-top:18px}
 
 .desliza{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#3a3d49 transparent}.desliza table{min-width:520px}.ley{margin-top:14px;font-size:12px;color:var(--suave)}td:nth-child(9){color:var(--suave)}
+/* Imágenes de fondo en Grupos */
+.cab-img{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r);padding:clamp(56px,7vw,110px) 20px;background:#04050a}
+.cab-img .fd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.9}
+.cab-img::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 90% at 50% 50%,#050608dd,#05060855),linear-gradient(0deg,#050608aa,transparent 60%)}
+.anim .cab-img .fd-img{animation:acerca 20s ease-in-out infinite alternate}@keyframes acerca{from{transform:scale(1)}to{transform:scale(1.1)}}
+.cab-img .cred-g{position:absolute;right:10px;bottom:8px;padding:3px 8px;border-radius:6px;background:#000a;color:#d7d9df;font-size:11px;white-space:nowrap}
+.con-fondo{isolation:isolate}.con-fondo>*:not(.fd-img){position:relative;z-index:1}
+.con-fondo .fd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.35;transition:opacity .5s,transform 1s var(--ease)}
+.con-fondo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#101116f5 35%,#101116bb 70%,#10111666)}
+.con-fondo:hover .fd-img{opacity:.5;transform:scale(1.04)}
+.con-fondo .desliza td:nth-child(2),.con-fondo .desliza th:nth-child(2){background:transparent}
+@media(max-width:720px){.con-fondo .desliza td:nth-child(2),.con-fondo .desliza th:nth-child(2){background:#101116}}
+
 /* Eventos */
 .evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
 .ev{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.2vw,36px);min-height:290px;background:linear-gradient(160deg,#10142e,var(--carta) 55%)}

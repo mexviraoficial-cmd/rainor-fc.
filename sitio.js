@@ -166,6 +166,8 @@ if (noticias?.length) {
 /* Imágenes de internet del bloque de Comunidad: si no cargan, se usan las del sitio */
 $$('.lado[data-local]').forEach(im => { const f = () => { im.src = `img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); $('.fondo-v .cred')?.remove(); }; if (im.complete && !im.naturalWidth) f(); else im.addEventListener('error', f, { once: true }); });
 
+$$('.cab-img .fd-img[data-local]').forEach(im => { const f = () => { im.src = `img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); im.nextElementSibling?.remove(); }; if (im.complete && !im.naturalWidth) f(); else im.addEventListener('error', f, { once: true }); });
+
 /* Videos: el reproductor se carga solo al tocarlo */
 if (videos) {
   const V = ['celular', 'duelo', 'red', 'corona'];
