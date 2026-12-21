@@ -120,6 +120,25 @@ header .sig{justify-self:end}header .b{justify-self:end;min-height:46px;padding:
 .nt .cred{white-space:nowrap;position:absolute;right:8px;bottom:8px;padding:3px 8px;border-radius:6px;background:#000a;color:#d7d9df;font-size:11px}
 
 /* Comunidad */
+/* Video de fondo en Comunidad */
+.cab-video{position:relative;overflow:hidden;border-radius:var(--r);padding:clamp(64px,8vw,130px) 20px;background:#04050a;isolation:isolate}
+.fondo-v{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#04050a center/cover no-repeat}
+.fondo-v iframe{position:absolute;left:0;top:50%;width:100%;aspect-ratio:9/16;height:auto;transform:translateY(-50%);border:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.fondo-v.lista iframe{opacity:1}
+.fondo-v::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 90% at 50% 50%,#050608aa,#050608ee),linear-gradient(#1f3fff33,#05060866)}
+.cab-video .baj{color:#d7d9df}
+
+/* Fondos animados con el color de cada red */
+.red-c{isolation:isolate}.red-c>*{position:relative;z-index:1}
+.red-c::after{content:"";position:absolute;inset:-30%;z-index:0;opacity:.45;transition:opacity .4s;pointer-events:none;filter:blur(28px)}
+.red-c:hover::after{opacity:.8}
+.dc::after{background:radial-gradient(35% 35% at 30% 70%,#5865f2,transparent 70%),radial-gradient(30% 30% at 75% 30%,#1f3fff,transparent 70%)}
+.tk::after{background:radial-gradient(30% 30% at 30% 35%,#25f4ee,transparent 70%),radial-gradient(30% 30% at 70% 70%,#fe2c55,transparent 70%)}
+.yt::after{background:radial-gradient(38% 38% at 65% 60%,#ff0033,transparent 70%),radial-gradient(25% 25% at 25% 30%,#ff5a36,transparent 70%)}
+.ig::after{background:radial-gradient(30% 30% at 25% 75%,#feda75,transparent 70%),radial-gradient(32% 32% at 50% 50%,#dd2a7b,transparent 70%),radial-gradient(30% 30% at 78% 25%,#515bd4,transparent 70%)}
+.anim .red-c::after{animation:deriva 12s ease-in-out infinite alternate}.anim .tk::after{animation-duration:9s;animation-direction:alternate-reverse}.anim .yt::after{animation-duration:14s}.anim .ig::after{animation-duration:11s;animation-direction:alternate-reverse}
+@keyframes deriva{0%{transform:translate(-8%,6%) rotate(0deg) scale(1)}50%{transform:translate(6%,-6%) rotate(25deg) scale(1.15)}100%{transform:translate(10%,8%) rotate(-15deg) scale(.95)}}
+
 .com{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:var(--g)}
 .red-c{display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.2vw,32px);min-height:300px;background:var(--carta);transition:background .3s}.red-c:hover{background:#151827}
 .red-c.dc{background:radial-gradient(120% 100% at 0 100%,#1f3fff,#0d1660 55%,#0a0d24)}

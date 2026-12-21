@@ -159,6 +159,10 @@ if (videos) {
   $('[data-videos]').innerHTML = videos.slice(0, 4).map((x, i) => `<a href="https://www.youtube.com/shorts/${encodeURIComponent(x.id)}" data-id="${esc(x.id)}"><span class="k">${foto(V[i], '(max-width:1000px) 50vw,25vw')}</span>${esc(x.titulo)}</a>`).join('');
   const d = $('#video'), caja = d.querySelector('div');
   if (self === top) $$('[data-videos] a').forEach(a => a.onclick = e => { if (e.ctrlKey || e.metaKey) return; e.preventDefault(); const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(a.dataset.id) + '?autoplay=1&playsinline=1'; f.title = a.textContent; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; caja.replaceChildren(f); d.showModal(); });
+  /* Video de fondo en Comunidad: el marcado con "fondo": true, o el primero. Se carga solo al abrir esa sección */
+  const fv = $('[data-fondo]'), vf = videos.find(x => x.fondo) || videos[0];
+  if (fv && vf) { const id = encodeURIComponent(vf.id); fv.style.backgroundImage = `url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
+    if (anim) new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&modestbranding=1`; f.title = 'Video de fondo'; f.tabIndex = -1; f.allow = 'autoplay; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.onload = () => setTimeout(() => fv.classList.add('lista'), 800); fv.append(f); }).observe(fv); }
   d.querySelector('button').onclick = () => d.close(); d.onclose = () => caja.replaceChildren(); d.onclick = e => { if (e.target === d) d.close(); };
 }
 
