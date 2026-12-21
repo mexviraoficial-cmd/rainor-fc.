@@ -1,0 +1,15 @@
+{
+  "_nota": "Videos de TikTok e Instagram que salen en la sección Videos. Se muestran con el reproductor oficial de cada red. TikTok: el número largo del enlace (tiktok.com/@rainorhols4360/video/NÚMERO). Instagram: el código del enlace (instagram.com/reel/CÓDIGO/). Se ven los primeros 4 de cada lista.",
+  "tiktok": [
+    {"id": "7720476880339471624", "titulo": "Jugadores que sí y que no recomiendo: Winter Wonders"},
+    {"id": "7711585674436168978", "titulo": "Full viejos, oh cielos"},
+    {"id": "7710077908525583634", "titulo": "Full fieles a su club, oh cielos"},
+    {"id": "7706715373885738241", "titulo": "Bro, haz un full traidores"}
+  ],
+  "instagram": [
+    {"codigo": "DgeCLIdtebi", "titulo": "Jugadores que sí y que no recomiendo: semana 3 de Rivals"},
+    {"codigo": "DgNXeVFipCx", "titulo": "Jugadores que sí recomiendo: semana 2 de Rivals"},
+    {"codigo": "DgBrPniC6MG", "titulo": "Bro, haz un full jóvenes promesas"},
+    {"codigo": "Df_F60Gihx3", "titulo": "Full jugadores que incumplieron las reglas"}
+  ]
+}

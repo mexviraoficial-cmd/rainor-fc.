@@ -59,3 +59,11 @@ La franja de patrocinadores no se ve mientras la lista esté vacía. Para mostra
 ## Imágenes creadas con IA (Higgsfield)
 Los pósters de campeones (`ilustracion` en datos/campeones.json), el mosaico de Inicio, los banners de Mundial y Champions,
 4 eventos y las tarjetas de Comunidad se cargan desde Higgsfield. Si alguna no carga, el sitio muestra una foto local.
+
+## Videos de TikTok e Instagram
+
+La sección Videos muestra 4 videos de YouTube (`datos/videos.json`) y, debajo, 4 de TikTok y 4 de Instagram (`datos/videos-redes.json`).
+Para cambiar uno, copia el enlace del video:
+- TikTok: `tiktok.com/@rainorhols4360/video/7720476880339471624` → pon el número largo en `"id"`.
+- Instagram: `instagram.com/reel/DgeCLIdtebi/` → pon el código en `"codigo"`.
+Escribe el título en `"titulo"`. Se ven los primeros 4 de cada lista, con el reproductor oficial de cada red.
