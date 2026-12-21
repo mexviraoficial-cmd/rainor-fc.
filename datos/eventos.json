@@ -7,7 +7,9 @@
     "cuando": "Cuatro semanas desde el 17 de diciembre",
     "resumen": "Calendario con regalos diarios, modo Gauntlet en estadios nevados con hasta 30 000 gemas y un mercado de invierno donde puedes elegir un jugador de 121 OVR.",
     "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-winter-wonders",
-    "imagen": "red"
+    "imagen": "red",
+    "imagen_url": "img/noticias/winter-wonders.webp",
+    "credito": "EA SPORTS FC"
   },
   {
     "titulo": "Jugador 120 OVR gratis",
@@ -61,7 +63,9 @@
     "cuando": "",
     "resumen": "Seis rondas para ganar a seis leyendas de la Premier, como Okocha, Sturridge y Tim Howard, y mejorar una hasta 122 o 123 OVR.",
     "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-premier-league-barclaysmen-challenge",
-    "imagen": "equipo"
+    "imagen": "equipo",
+    "imagen_url": "img/noticias/barclaysmen.webp",
+    "credito": "EA SPORTS FC"
   },
   {
     "titulo": "Black Friday",

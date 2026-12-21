@@ -5,7 +5,9 @@
     "titulo": "Llega Winter Wonders a FC Mobile",
     "resumen": "Cuatro semanas de evento navideño con regalos diarios, el modo Reto en estadios nevados y un jugador de 120 OVR gratis el 25 de diciembre.",
     "imagen": "red",
-    "enlace": "https://www.ea.com/es-mx/games/ea-sports-fc/fc-mobile/news/fcm27-winter-wonders"
+    "enlace": "https://www.ea.com/es-mx/games/ea-sports-fc/fc-mobile/news/fcm27-winter-wonders",
+    "imagen_url": "img/noticias/winter-wonders.webp",
+    "credito": "EA SPORTS FC"
   },
   {
     "fecha": "2026-12-14",
@@ -23,7 +25,9 @@
     "titulo": "Regresan los Barclaysmen de la Premier League",
     "resumen": "Del 4 al 17 de diciembre, seis rondas para conseguir leyendas de la Premier como Okocha, Sturridge y Tim Howard.",
     "imagen": "equipo",
-    "enlace": "https://www.ea.com/es-mx/games/ea-sports-fc/fc-mobile/news/fcm27-premier-league-barclaysmen-challenge"
+    "enlace": "https://www.ea.com/es-mx/games/ea-sports-fc/fc-mobile/news/fcm27-premier-league-barclaysmen-challenge",
+    "imagen_url": "img/noticias/barclaysmen.webp",
+    "credito": "EA SPORTS FC"
   },
   {
     "fecha": "2026-12-03",
@@ -41,7 +45,9 @@
     "titulo": "Llegan los puntos de subida de ranking élite y el Manual",
     "resumen": "Ahora puedes llevar jugadores de ranking 5 a 6 para ganar +1 de GLB y un punto de habilidad, y el Manual te recomienda qué hacer en el juego.",
     "imagen": "pase",
-    "enlace": "https://www.ea.com/es-mx/games/ea-sports-fc/fc-mobile/news/fcm27-elite-rank-up-point-handbook"
+    "enlace": "https://www.ea.com/es-mx/games/ea-sports-fc/fc-mobile/news/fcm27-elite-rank-up-point-handbook",
+    "imagen_url": "img/noticias/ranking-elite.webp",
+    "credito": "EA SPORTS FC"
   },
   {
     "fecha": "2026-09-24",
@@ -49,7 +55,9 @@
     "titulo": "Actualización de FC Mobile 27: notas del parche",
     "resumen": "Todo lo que cambió con la llegada de la nueva temporada: modos, jugabilidad, interfaz y correcciones.",
     "imagen": "celular",
-    "enlace": "https://www.ea.com/es-mx/games/ea-sports-fc/fc-mobile/news/fc-mobile-27-update"
+    "enlace": "https://www.ea.com/es-mx/games/ea-sports-fc/fc-mobile/news/fc-mobile-27-update",
+    "imagen_url": "img/noticias/parche-fc27.webp",
+    "credito": "EA SPORTS FC"
   },
   {
     "fecha": "2026-09-23",
