@@ -19,7 +19,9 @@
     "cuando": "",
     "resumen": "Entra al juego el 25 de diciembre y reclámalo en el calendario de Winter Wonders.",
     "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-winter-wonders",
-    "imagen": "pase"
+    "imagen": "pase",
+    "imagen_url": "https://drop-assets.ea.com/images/7HZfqkEaRkuJq5qTakTKW2/4424e1a0b2829d6cbd0a5f224bb7059d/fcm-anniversary-feat-img-16x9.jpg?im=Resize=(960)",
+    "credito": "EA SPORTS FC"
   },
   {
     "titulo": "Votación del Equipo del Año",
@@ -41,7 +43,9 @@
     "cuando": "Enero de 2027, fecha por confirmar",
     "resumen": "El evento más grande del año, con los mejores jugadores de la temporada elegidos por la comunidad.",
     "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-toty-voting",
-    "imagen": "corona"
+    "imagen": "corona",
+    "imagen_url": "https://drop-assets.ea.com/images/2hPCjSTOqE8X6FQlHM4tug/53e60d33fc0a58d4fce250c896ed487f/FC_Mobile_-_PlayStyles_Deep_Dive_-_Thumbnail2.png?im=Resize=(960)",
+    "credito": "EA SPORTS FC"
   },
   {
     "titulo": "UCL Dream V",
@@ -76,7 +80,9 @@
     "cuando": "Empezó el 24 de noviembre",
     "resumen": "Evento de ofertas de fin de noviembre en la tienda del juego.",
     "enlace": "https://www.fifamobileguide.com/events-schedule",
-    "imagen": "celular"
+    "imagen": "celular",
+    "imagen_url": "https://drop-assets.ea.com/images/63G1AqfTJMHSwd9XVv36wg/c40d0d4e70fd8ad2db49d2a4943f7798/GR7_GameplayDeepDive_16x9.png?im=Resize=(960)",
+    "credito": "EA SPORTS FC"
   },
   {
     "titulo": "Rivals",
@@ -87,6 +93,8 @@
     "cuando": "Empezó el 19 de noviembre",
     "resumen": "Evento dedicado a las grandes rivalidades del futbol, junto con Stellar: Sagitario.",
     "enlace": "https://www.fifamobileguide.com/events-schedule",
-    "imagen": "duelo"
+    "imagen": "duelo",
+    "imagen_url": "https://drop-assets.ea.com/images/1mfePtuzlEgtpVdSuj7aus/6a75bc182de76b2444d2289cf0f639c5/1_Gauntlet_MatchTarget_EN_1920_1080.png?im=Resize=(960)",
+    "credito": "EA SPORTS FC"
   }
 ]

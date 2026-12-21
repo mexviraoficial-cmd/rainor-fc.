@@ -3,7 +3,9 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pon = (s, t) => $$(s).forEach(e => e.textContent = t);
 const y = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a.at(-1) : String(a[0]);
-const foto = (n, s, alt = '') => `<img src="img/${n}.webp" srcset="img/${n}-900.webp 900w,img/${n}.webp 1600w" sizes="${s}" width="1600" height="1050" loading="lazy" alt="${esc(alt)}">`;
+const foto = (n, s, alt = '') => `<img src="img/${n}-900.webp" srcset="img/${n}-480.webp 480w,img/${n}-900.webp 900w,img/${n}.webp 1600w" sizes="${s}" width="1600" height="1050" loading="lazy" decoding="async" alt="${esc(alt)}">`;
+/* Imágenes propias de noticias/eventos: versión chica para celular */
+const chica = u => /^img\/noticias\/[\w-]+\.webp$/.test(u) ? ` srcset="${u.replace('.webp', '-480.webp')} 480w,${u} 960w" sizes="(max-width:720px) 100vw,(max-width:1240px) 50vw,25vw"` : '';
 const FOTOS = ['corona', 'equipo', 'red', 'duelo', 'celular', 'pase', 'reto'];
 const calma = matchMedia('(prefers-reduced-motion:reduce)'), anim = document.documentElement.classList.contains('anim');
 const fino = matchMedia('(hover:hover) and (pointer:fine)');
@@ -78,11 +80,11 @@ let [torneos, grupos, campeones, videos, eventos, noticias, ucl] = await Promise
 if (campeones?.length) {
   const C = [...campeones].reverse(), d = $('#ficha'); let n = 0;
   pon('[data-campeon]', C[0].jugador); pon('[data-resumen]', `${C.length} torneos jugados`);
-  $('[data-lista]').innerHTML = C.map((c, i) => `<li><button type="button" data-i="${i}"><span>${esc(c.jugador)}</span><span>Torneo ${c.torneo}</span></button></li>`).join('');
+  $('[data-lista]').innerHTML = C.map((c, i) => `<li><button type="button" data-i="${i}" aria-label="${esc(c.jugador)}, torneo ${c.torneo}"><span>${esc(c.jugador)}</span><span class="t"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3a5 5 0 0 1-4.2 4.9A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1a5 5 0 0 1-2.8-3A5 5 0 0 1 4 8V5h3V3zm-1 4v1a3 3 0 0 0 1.2 2.4C7.1 10 7 9.5 7 9V7H6zm11 0v2c0 .5-.1 1-.2 1.4A3 3 0 0 0 18 8V7h-1z"/></svg>${c.torneo}</span></button></li>`).join('');
   $('[data-tri]').innerHTML = C.slice(0, 3).map((c, i) => c.ilustracion
-    ? `<button type="button" class="k tilt ilu" data-i="${i}"><img class="ilu-img" src="${esc(c.ilustracion)}" alt="" loading="lazy" onerror="this.src='img/${FOTOS[i]}-900.webp';this.onerror=null;this.closest('.ilu').classList.add('sin')"><span class="ilu-tag">Ilustración creada con IA</span><div class="ilu-tx"><p>Torneo ${c.torneo}${c.apodo ? ` · ${esc(c.apodo)}` : ''}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></div></button>`
+    ? `<button type="button" class="k tilt ilu" data-i="${i}"><img class="ilu-img" src="${esc(c.ilustracion)}" width="900" height="1200" alt="" loading="lazy" decoding="async" onerror="this.src='img/${FOTOS[i]}-900.webp';this.onerror=null;this.closest('.ilu').classList.add('sin')"><span class="ilu-tag">Ilustración creada con IA</span><div class="ilu-tx"><p>Torneo ${c.torneo}${c.apodo ? ` · ${esc(c.apodo)}` : ''}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></div></button>`
     : `<button type="button" class="k tilt" data-i="${i}">${foto(FOTOS[i], '(max-width:720px) 130vw,33vw')}<p>Torneo ${c.torneo}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></button>`).join('');
-  const llena = () => { const c = C[n], o = campeones.filter(x => x.jugador === c.jugador && x !== c).map(x => x.torneo); d.querySelector('.fi').innerHTML = foto(FOTOS[n % 5], '520px'); $('#ft').textContent = 'Torneo ' + c.torneo; d.querySelector('dl').innerHTML = [['Campeón', c.jugador], ['Jugadores', c.jugadores], ['Premio', c.premio || '1 pase estelar'], ['También ganó', o.length && 'Torneo ' + y(o)]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join(''); d.querySelector('[data-f="-1"]').disabled = n === C.length - 1; d.querySelector('[data-f="1"]').disabled = n === 0; };
+  const llena = () => { const c = C[n], o = campeones.filter(x => x.jugador === c.jugador && x !== c).map(x => x.torneo); d.querySelector('.fi').innerHTML = c.ilustracion ? `<img class="fi-ilu" src="${esc(c.ilustracion)}" width="864" height="1152" decoding="async" referrerpolicy="no-referrer" alt="Póster de ${esc(c.jugador)}, creado con IA" onerror="this.onerror=null;this.src='img/${FOTOS[n % 5]}-900.webp'">` : foto(FOTOS[n % 5], '520px'); $('#ft').textContent = 'Torneo ' + c.torneo; d.querySelector('dl').innerHTML = [['Campeón', c.jugador], ['Jugadores', c.jugadores], ['Premio', c.premio || '1 pase estelar'], ['También ganó', o.length && 'Torneo ' + y(o)]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join(''); d.querySelector('[data-f="-1"]').disabled = n === C.length - 1; d.querySelector('[data-f="1"]').disabled = n === 0; };
   $$('[data-i]').forEach(b => b.onclick = () => { n = +b.dataset.i; llena(); d.showModal(); });
   d.onclick = e => { const f = e.target.closest('[data-f]')?.dataset.f; if (e.target === d || f === '0') d.close(); else if (f) { n = Math.max(0, Math.min(C.length - 1, n - f)); llena(); } };
   const reales = campeones.filter(c => c.jugador && !/por confirmar/i.test(c.jugador)), cuenta = {};
@@ -92,7 +94,8 @@ if (campeones?.length) {
   /* Salón de la fama: los 5 primeros y un botón para ver a todos los campeones */
   const top = Object.entries(cuenta).sort((a, b) => b[1] - a[1] || reales.findLastIndex(c => c.jugador === b[0]) - reales.findLastIndex(c => c.jugador === a[0])), max = top[0]?.[1] || 1;
   const cuales = j => reales.filter(c => c.jugador === j).map(c => c.torneo);
-  $('[data-fama]').innerHTML = top.map(([j, v], i) => `<li${i >= 5 ? ' class="extra"' : ''}><span>${i + 1}</span><div class="nb"><span>${esc(j)} <small>Torneo${cuales(j).length > 1 ? 's' : ''} ${y(cuales(j))}</small></span><i style="--w:${Math.max(8, v / max * 100)}%;--d:${Math.min(i, 5) * .1}s"></i></div><b>${v}</b></li>`).join('');
+  const ILU = Object.fromEntries(campeones.filter(c => c.ilustracion).map(c => [c.jugador, c.ilustracion]));
+  $('[data-fama]').innerHTML = top.map(([j, v], i) => `<li${i >= 5 ? ' class="extra"' : ''}><span>${i + 1}</span>${ILU[j] ? `<img class="av" src="${esc(ILU[j])}" width="48" height="48" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" onerror="this.remove()">` : '<i class="av"></i>'}<div class="nb"><span>${esc(j)} <small>Torneo${cuales(j).length > 1 ? 's' : ''} ${y(cuales(j))}</small></span><i style="--w:${Math.max(8, v / max * 100)}%;--d:${Math.min(i, 5) * .1}s"></i></div><b>${v}</b></li>`).join('');
   const fama = $('.fama'), mas = $('[data-mas]');
   if (top.length > 5) { mas.hidden = false; mas.querySelector('span').textContent = `Ver los ${top.length} campeones`; mas.onclick = () => { const ab = !fama.classList.contains('todos'); fama.classList.toggle('todos', ab); mas.setAttribute('aria-expanded', ab); mas.querySelector('span').textContent = ab ? 'Ver menos' : `Ver los ${top.length} campeones`; if (!ab) fama.scrollIntoView({ behavior: calma.matches ? 'auto' : 'smooth', block: 'nearest' }); }; }
 }
@@ -106,6 +109,9 @@ if (torneos) {
   const tarjeta = t => { const f = hora(t.fecha), g = t.lugares % 4 ? '' : `${t.lugares / 4} grupos de 4`;
     return `<article class="k tor"><div class="top"><span class="chip on">Próximo</span><span class="chip">${f ? diaH(f) : 'Fecha por anunciar'}</span></div><h3 class="a">Torneo ${esc(t.numero)}</h3>${f ? `<div class="reloj" data-reloj="${esc(t.fecha)}">${['Días', 'Horas', 'Min', 'Seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>` : '<p class="espera"><i><span></span></i>Fecha por anunciar. Te avisamos en Discord.</p>'}<dl>${[['Lugares', t.lugares], ['Entrada', t.entrada], ['Premio', t.premio], ['Formato', g]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl><a class="b" href="https://discord.gg/4aphfzBJG">Inscribirme en Discord</a></article>`; };
   caja.innerHTML = (t ? tarjeta(t) : '') + (lista[1] ? lista.slice(1, 2).map(tarjeta).join('') : `<div class="k aviso"><div><h3 class="a">${t ? 'Después del ' + esc(t.numero) : 'Pronto, el siguiente'}</h3><p>Los torneos se anuncian primero en Discord. Activa las notificaciones para apartar tu lugar antes que nadie.</p></div><a class="b" href="https://discord.gg/4aphfzBJG">Activar avisos</a></div>`);
+  /* Portada: cuenta regresiva grande en la primera diapositiva */
+  const rp = $('[data-reloj-portada]');
+  if (rp) rp.innerHTML = t && hora(t.fecha) ? `<div class="reloj reloj--portada" data-reloj="${esc(t.fecha)}">${['días', 'horas', 'min', 'seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>` : '<p class="fecha-p">Fecha por anunciar</p>';
   const relojes = $$('[data-reloj]'), late = () => relojes.forEach(r => { let s = Math.max(0, Math.floor((hora(r.dataset.reloj) - Date.now()) / 1000)); const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60]; r.querySelectorAll('b').forEach((b, i) => { const x = String(v[i]).padStart(2, '0'); if (b.textContent !== x) { b.textContent = x; if (anim) { b.classList.remove('tic'); void b.offsetWidth; b.classList.add('tic'); } } }); });
   if (relojes.length) { late(); setInterval(late, 1000); }
   const cabeza = () => { const t = prox()[0], f = t && hora(t.fecha); pon('[data-num]', t ? t.numero : Math.max(0, ...torneos.map(t => t.numero)) + 1); pon('[data-fecha]', f && !isNaN(f) ? `${diaH(f)}. Faltan ${falta(f - Date.now())}` : 'Fecha por anunciar'); };
@@ -114,7 +120,9 @@ if (torneos) {
 }
 
 /* Grupos: la tabla sale de los marcadores */
-const aviso = '<li class="av"><h3 class="a">No te pierdas un partido</h3><p>Avisos en <a href="https://discord.gg/4aphfzBJG">Discord</a></p></li>';
+const aviso = '<li class="av"><h3 class="a">No te pierdas <em>un partido</em></h3><p>Avisos en Discord</p><a class="ap" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Activar avisos</a></li>';
+/* Equipo con su bandera a la izquierda, como los escudos en los calendarios de esports */
+const eq = n => { const m = /^([^\p{L}\s]+)\s+(.+)$/u.exec(n); return m ? `<span class="eq"><i aria-hidden="true">${m[1]}</i>${esc(m[2])}</span>` : `<span class="eq">${esc(n)}</span>`; };
 $('[data-sigue]').innerHTML = aviso;
 if (grupos) {
   const PARES = [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2]], L = Object.keys(grupos), res = m => /^\s*(\d+)\s*-\s*(\d+)\s*$/.exec(m || ''), nom = (l, i) => grupos[l].jugadores[i] || `Lugar ${l}${i + 1}`;
@@ -130,7 +138,7 @@ if (grupos) {
   };
   bl.forEach((b, i) => b.onclick = () => pinta(L[i])); pinta(L[0]);
   const pend = []; PARES.forEach(([a, b], k) => L.forEach(l => { if (!res(grupos[l].marcadores[k])) pend.push([l, Math.floor(k / 2) + 1, nom(l, a), nom(l, b)]); }));
-  $('[data-sigue]').innerHTML = pend.slice(0, 3).map(p => `<li><p>Grupo ${esc(p[0])}, jornada ${p[1]}</p><b>${esc(p[2])}</b><b>${esc(p[3])}</b></li>`).join('') + aviso;
+  $('[data-sigue]').innerHTML = pend.slice(0, 3).map(p => `<li class="pt"><p class="liga"><b>Mundial 2026</b><span> · Grupo ${esc(p[0])}</span></p><p class="cuando">Jornada ${p[1]}</p>${eq(p[2])}${eq(p[3])}</li>`).join('') + aviso;
 }
 
 /* Champions: tabla de la fase liga calculada con los marcadores */
@@ -160,7 +168,7 @@ if (eventos) {
     const estado = e.fin ? '<span class="chip">Terminado</span>' : e.ya ? '<span class="chip on">En curso</span>' : '<span class="chip">Próximamente</span>';
     const cu = e.fin ? (e.f ? `Terminó el ${dia(e.f)}` : '') : e.ya ? (e.f ? `Termina en ${falta(e.f - ahora)}` : 'Activo ahora') : e.i ? `Empieza en ${falta(e.i - ahora)}` : '';
     const p = e.ya && e.f ? Math.round((ahora - e.i) / (e.f - e.i) * 100) : e.fin ? 100 : 0;
-    const loc = FOTOS.includes(e.imagen) ? e.imagen : 'corona', fondo = e.imagen_url ? `<img class="ev-f" src="${esc(e.imagen_url)}" data-local="${loc}" referrerpolicy="no-referrer" alt="" loading="lazy"><small class="cred-e">Imagen: ${esc(e.credito || 'EA')}</small>` : `<img class="ev-f" src="img/${loc}-900.webp" alt="" loading="lazy">`;
+    const loc = FOTOS.includes(e.imagen) ? e.imagen : 'corona', fondo = e.imagen_url ? `<img class="ev-f" src="${esc(e.imagen_url)}"${chica(e.imagen_url)} data-local="${loc}" referrerpolicy="no-referrer" width="960" height="540" alt="" loading="lazy" decoding="async"><small class="cred-e">Imagen: ${esc(e.credito || 'EA')}</small>` : `<img class="ev-f" src="img/${loc}-900.webp" srcset="img/${loc}-480.webp 480w,img/${loc}-900.webp 900w" sizes="(max-width:720px) 100vw,40vw" width="900" height="591" alt="" loading="lazy" decoding="async">`;
     return `<article class="k ev${e.ya ? ' ya' : ''}${e.fin ? ' paso' : ''}">${fondo}<div class="top">${estado}<span class="tipo">${esc(e.tipo || '')}</span></div><h3 class="a">${esc(e.titulo)}</h3><p>${esc(e.resumen || '')}</p>${cu ? `<p class="cu">${esc(cu)}</p>` : ''}${p ? `<div class="barra" role="img" aria-label="Avance del evento: ${p}%"><i style="--p:${p}%"></i></div>` : ''}<div class="pie"><span>${esc(cuando)}</span>${e.enlace ? `<a href="${esc(e.enlace)}">${fuente(e.enlace)}</a>` : ''}</div></article>`;
   };
   $('[data-eventos]').innerHTML = act.map(tarjeta).join('') || '<p class="nota">No hay eventos activos por ahora.</p>';
@@ -177,7 +185,7 @@ if (noticias?.length) {
   const N = [...noticias].sort((a, b) => (hora(b.fecha) ?? 0) - (hora(a.fecha) ?? 0)), cats = ['Todas', ...new Set(N.map(n => n.categoria).filter(Boolean))], VER = 8;
   const fechaL = f => hora(f).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
   $('[data-noticias]').innerHTML = N.map((n, i) => { const ext = /^https?:/.test(n.enlace || ''), loc = FOTOS.includes(n.imagen) ? n.imagen : FOTOS[i % FOTOS.length];
-    const im = n.imagen_url ? `<img src="${esc(n.imagen_url)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-local="${loc}">` : `<img src="img/${loc}-900.webp" alt="" loading="lazy">`;
+    const im = n.imagen_url ? `<img src="${esc(n.imagen_url)}"${chica(n.imagen_url)} width="960" height="540" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-local="${loc}">` : `<img src="img/${loc}-900.webp" srcset="img/${loc}-480.webp 480w,img/${loc}-900.webp 900w" sizes="(max-width:720px) 100vw,25vw" width="900" height="591" alt="" loading="lazy" decoding="async">`;
     return `<a class="k nt" data-cat="${esc(n.categoria || '')}" href="${esc(n.enlace || '#noticias')}"${ext ? ' target="_blank" rel="noopener"' : ''}><div class="im">${im}</div><div class="tx"><span class="chip">${esc(n.categoria || 'Noticia')}</span>${n.fecha ? `<time datetime="${esc(n.fecha)}">${fechaL(n.fecha)}</time>` : ''}<h3>${esc(n.titulo)}</h3><p>${esc(n.resumen || '')}</p><span class="ir">${ext ? (/ea\.com/.test(n.enlace) ? 'Leer en EA' : 'Leer más') : 'Ver'}</span></div></a>`; }).join('');
   /* Si una imagen de internet no carga, se usa la del sitio */
   $$('.nt [data-local]').forEach(im => im.addEventListener('error', () => { const n = im.dataset.local; im.removeAttribute('data-local'); im.referrerPolicy = ''; im.src = `img/${n}-900.webp`; }, { once: true }));
@@ -211,26 +219,30 @@ $$('.cab-img .fd-img[data-local]').forEach(im => { const f = () => { im.src = `i
 /* Videos: el reproductor se carga solo al tocarlo */
 if (videos) {
   const V = ['celular', 'duelo', 'red', 'corona'];
-  $('[data-videos]').innerHTML = videos.slice(0, 4).map((x, i) => { const id = encodeURIComponent(x.id); return `<a href="https://www.youtube.com/shorts/${id}" data-id="${esc(x.id)}"><span class="k"><img src="https://i.ytimg.com/vi/${id}/oar2.jpg" width="1080" height="1920" loading="lazy" alt="" onerror="this.src='img/${V[i]}-900.webp';this.onerror=null"><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span></span>${esc(x.titulo)}</a>`; }).join('');
+  $('[data-videos]').innerHTML = videos.slice(0, 4).map((x, i) => { const id = encodeURIComponent(x.id); return `<a href="https://www.youtube.com/shorts/${id}" data-id="${esc(x.id)}"><span class="k"><img src="https://i.ytimg.com/vi/${id}/oar2.jpg" width="1080" height="1920" loading="lazy" alt="" decoding="async" onerror="this.src='img/${V[i]}-480.webp';this.onerror=null"><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span></span>${esc(x.titulo)}</a>`; }).join('');
   const d = $('#video'), caja = d.querySelector('div');
   if (self === top) $$('[data-videos] a').forEach(a => a.onclick = e => { if (e.ctrlKey || e.metaKey) return; e.preventDefault(); const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(a.dataset.id) + '?autoplay=1&playsinline=1'; f.title = a.textContent; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; caja.replaceChildren(f); d.showModal(); });
   d.querySelector('button').onclick = () => d.close(); d.onclose = () => caja.replaceChildren(); d.onclick = e => { if (e.target === d) d.close(); };
 }
 
-/* Tarjetas que se inclinan y brillan con el mouse */
-if (anim && fino.matches) $$('.tilt').forEach(el => {
-  el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; el.classList.add('mueve'); el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%'); el.style.setProperty('--ry', (x - .5) * 7 + 'deg'); el.style.setProperty('--rx', (.5 - y) * 7 + 'deg'); el.style.setProperty('--ty', '-4px'); });
-  el.addEventListener('pointerleave', () => { el.classList.remove('mueve'); ['--rx', '--ry', '--ty'].forEach(p => el.style.removeProperty(p)); });
-});
-
 /* Animación al bajar: cada bloque aparece cuando entra a la pantalla */
 if (anim && 'IntersectionObserver' in window) {
   /* Bloques que se activan una vez: líneas, barras y números */
   const una = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; una.unobserve(el); el.classList.add('vista');
-    el.querySelectorAll?.('[data-cuenta]').forEach(b => { const fin = +b.dataset.fin, suf = b.dataset.suf || '', t0 = performance.now(), paso = t => { const k = Math.min(1, (t - t0) / 1600); b.textContent = Math.round(fin * (1 - (1 - k) ** 4)).toLocaleString('es-MX') + suf; if (k < 1) requestAnimationFrame(paso); }; b.textContent = '0' + suf; requestAnimationFrame(paso); });
-    if (el.matches('[data-resumen]')) { const fin = parseInt(el.textContent) || 0, t0 = performance.now(), paso = t => { const k = Math.min(1, (t - t0) / 1200); el.textContent = `${Math.round(fin * (1 - (1 - k) ** 3))} torneos jugados`; if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); } }), { rootMargin: '0px 0px -12% 0px' });
+    el.querySelectorAll?.('[data-cuenta]').forEach(b => { const fin = +b.dataset.fin, suf = b.dataset.suf || '', t0 = performance.now(), paso = t => { const k = Math.min(1, (t - t0) / 600); b.textContent = Math.round(fin * (1 - (1 - k) ** 4)).toLocaleString('es-MX') + suf; if (k < 1) requestAnimationFrame(paso); }; b.textContent = '0' + suf; requestAnimationFrame(paso); });
+    if (el.matches('[data-resumen]')) { const fin = parseInt(el.textContent) || 0, t0 = performance.now(), paso = t => { const k = Math.min(1, (t - t0) / 500); el.textContent = `${Math.round(fin * (1 - (1 - k) ** 3))} torneos jugados`; if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); } }), { rootMargin: '0px 0px -12% 0px' });
   $$('.cab,.pasos,.ev,.fama,.cifras,[data-resumen]').forEach(el => una.observe(el));
-  const io = new IntersectionObserver(es => { let k = 0; es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el); el.style.setProperty('--d', Math.min(k++, 6) * .08 + 's'); el.classList.add('vis'); el.addEventListener('transitionend', ev => { if (ev.target === el && ev.propertyName === 'transform') { el.classList.remove('rev', 'vis', 'zoom'); el.style.removeProperty('--d'); } }); }); }, { rootMargin: '0px 0px -8% 0px' });
+  const io = new IntersectionObserver(es => { let k = 0; es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el); el.style.setProperty('--d', Math.min(k++, 6) * .06 + 's'); el.classList.add('vis'); el.addEventListener('transitionend', ev => { if (ev.target === el && ev.propertyName === 'transform') { el.classList.remove('rev', 'vis', 'zoom'); el.style.removeProperty('--d'); } }); }); }, { rootMargin: '0px 0px -8% 0px' });
   $$('.cifras>div,.cab,.prox>*,.pasos li,.sub,.tri>.k,.banda,.letras,.par>.k,.nota,.ev,.filtros,.nt,.com>a,.fama,.vids>a,details,.lista li,footer>div>*').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) return; el.classList.add('rev'); if (el.matches('.nt,.ev,.com>a,.tri>.k')) el.classList.add('zoom'); io.observe(el); });
 } else $$('.pasos,.ev,.fama,.cab').forEach(el => el.classList.add('vista'));
 })();
+
+/* Patrocinadores: la franja aparece sola cuando datos/patrocinadores.json tiene alguno */
+fetch('datos/patrocinadores.json').then(r => r.ok ? r.json() : null).then(d => {
+  const l = ((d && d.patrocinadores) || []).filter(x => x && x.nombre), caja = document.querySelector('[data-patro]');
+  if (!caja || !l.length) return;
+  const e = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const uno = l.map(x => `<a href="${e(x.enlace || '#')}" target="_blank" rel="noopener">${x.logo ? `<img src="${e(x.logo)}" alt="${e(x.nombre)}" height="40" loading="lazy">` : e(x.nombre)}</a>`).join('');
+  caja.querySelector('[data-patro-riel]').innerHTML = uno + uno.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ');
+  caja.hidden = false;
+}).catch(() => {});

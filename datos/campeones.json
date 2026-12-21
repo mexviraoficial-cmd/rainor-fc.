@@ -1,18 +1,101 @@
 [
-  {"torneo": 1, "jugador": "dzlxn", "jugadores": 48},
-  {"torneo": 2, "jugador": "Ney.10", "jugadores": 48},
-  {"torneo": 3, "jugador": "mamamilaF.C.", "jugadores": 48},
-  {"torneo": 4, "jugador": "JosuElGosu", "jugadores": 48},
-  {"torneo": 5, "jugador": "Fcdrako", "jugadores": 48},
-  {"torneo": 6, "jugador": "Rtg", "jugadores": 48},
-  {"torneo": 7, "jugador": "Aczin231x", "jugadores": 48},
-  {"torneo": 8, "jugador": "(-_-)", "jugadores": 48},
-  {"torneo": 9, "jugador": "el31cho07", "jugadores": 48},
-  {"torneo": 10, "jugador": "cary.D", "jugadores": 48},
-  {"torneo": 11, "jugador": "manti09", "jugadores": 48},
-  {"torneo": 12, "jugador": "14 〆 D O U E ツ", "jugadores": 48},
-  {"torneo": 13, "jugador": "Katsu_rx", "jugadores": 48},
-  {"torneo": 14, "jugador": "14 〆 D O U E ツ", "jugadores": 48, "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_174421_f6163705-db55-4c48-ad1c-2234ac479250.f6cb4f02caa7692629e2b74c495e3c784a7dbffb91b31ef8c0f0159d614ef49b.png", "apodo": "El capitán"},
-  {"torneo": 15, "jugador": "brayanlmbp", "jugadores": 48, "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_174424_3e929b76-bb5d-4146-8e34-e6968c8fef82.9a1221140263ebd6624bde79553bbb38c50df982e250b6ce4928ed6db685b849.png", "apodo": "El rayo"},
-  {"torneo": 16, "jugador": "Katsu_rx", "jugadores": 28, "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_174416_fedcd22f-a75c-4153-9589-f631b5fa6682.1338f692fc18122766c7780fcb162dc43c6fde057361347aa5d5e74c711f1c9e.png", "apodo": "El central"}
+  {
+    "torneo": 1,
+    "jugador": "dzlxn",
+    "jugadores": 48,
+    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213707_044a53d1-573f-474b-a193-6184a42a4552.3afefa2df8c64264ffb33f5b8d961bf44849b43c540f218e04c387dd707dd836.webp"
+  },
+  {
+    "torneo": 2,
+    "jugador": "Ney.10",
+    "jugadores": 48,
+    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213705_6ef4281a-4bb5-4987-8278-46b2fc63f1ad.2b310bd3f5726ac46fe09ab97dc5f1f15a7e26c3710eb7e03fc9bdfe1ed2921a.webp"
+  },
+  {
+    "torneo": 3,
+    "jugador": "mamamilaF.C.",
+    "jugadores": 48,
+    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213707_389d931a-ed47-4371-8d8e-2f0df62ce75d.71e876322bb7dc418ec501b411e2ac4153f0c6d024de3e98e56a62f0a9b75a3f.webp"
+  },
+  {
+    "torneo": 4,
+    "jugador": "JosuElGosu",
+    "jugadores": 48,
+    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_214053_bda465c0-3dd0-44e7-8031-3fa5579c4156.2c672bbd0866fd913754a5c442f07785f16d4fb4f9d14268b18134505dfc2cb5.webp"
+  },
+  {
+    "torneo": 5,
+    "jugador": "Fcdrako",
+    "jugadores": 48,
+    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213707_a11332f4-0c08-4654-be4a-ca889232a630.684c7202e5575bb7e611e2196b1544af0019f5c13d0bec4d0b7e8edfaf9de507.webp"
+  },
+  {
+    "torneo": 6,
+    "jugador": "Rtg",
+    "jugadores": 48,
+    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213704_ed1ea238-4efc-41c0-8fb8-88bfc715010d.5dcd68272a431e1b0e594258bd60f35e2a8bf1af1c90c338b4b00a3164088089.webp"
+  },
+  {
+    "torneo": 7,
+    "jugador": "Aczin231x",
+    "jugadores": 48,
+    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213704_7ac8c1e5-c1fc-426a-926b-743e306db2c3.6119c0e30f5603f3cafc911b9c29ac165855f63c0719f28e813dbdda3bf797c7.webp"
+  },
+  {
+    "torneo": 8,
+    "jugador": "(-_-)",
+    "jugadores": 48,
+    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213706_0de6b348-5d73-4a41-83c6-d1bf2f886f94.8781f1113f30c9bb9ddfab575a2e68a8010be760d615f26c4c9deb1bbc5a4773.webp"
+  },
+  {
+    "torneo": 9,
+    "jugador": "el31cho07",
+    "jugadores": 48,
+    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213706_2e7edf96-f2cf-4123-b317-e983c1c09929.4f3d45a4f411871d0abf2a0c00e7438294aa8cbc0668f82b009023f10162138b.webp"
+  },
+  {
+    "torneo": 10,
+    "jugador": "cary.D",
+    "jugadores": 48,
+    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_214108_0254957e-cd38-4440-867c-d257a99acb21.3640b7bb6c3657b657f591f83638c99491c7af626874690bdd3aaec96413cf60.webp"
+  },
+  {
+    "torneo": 11,
+    "jugador": "manti09",
+    "jugadores": 48,
+    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_214107_990aa1b8-c3a2-4e9f-a6b5-9b643ac647eb.cbb2351d956928dac273c60b9e737082aff5608533d4efbb8a680bab864c7177.webp"
+  },
+  {
+    "torneo": 12,
+    "jugador": "14 〆 D O U E ツ",
+    "jugadores": 48,
+    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213702_7c48e2be-a8e2-4c88-8ed7-98d3edcf99a2.2a96e2c4e06f0c4988296bfb33a60b006a96b2d0f973ea1edb582b6188516e9b.webp"
+  },
+  {
+    "torneo": 13,
+    "jugador": "Katsu_rx",
+    "jugadores": 48,
+    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213707_7d9eb3cf-dd1d-47f9-86a6-5f66861bb682.1419def12a4d54ba1f8bc0aab5a42247db55c512dc63eda1ec99831c55b73cb8.webp"
+  },
+  {
+    "torneo": 14,
+    "jugador": "14 〆 D O U E ツ",
+    "jugadores": 48,
+    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213702_7c48e2be-a8e2-4c88-8ed7-98d3edcf99a2.2a96e2c4e06f0c4988296bfb33a60b006a96b2d0f973ea1edb582b6188516e9b.webp",
+    "apodo": "El capitán"
+  },
+  {
+    "torneo": 15,
+    "jugador": "brayanlmbp",
+    "jugadores": 48,
+    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213704_95f8b972-258f-4b4a-a1b9-92d7e50cb183.506cbfba3a69666ceb5ce3b8550ce6ec387f713ae3419f961cf234fa17e75119.webp",
+    "apodo": "El rayo"
+  },
+  {
+    "torneo": 16,
+    "jugador": "Katsu_rx",
+    "jugadores": 28,
+    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213707_7d9eb3cf-dd1d-47f9-86a6-5f66861bb682.1419def12a4d54ba1f8bc0aab5a42247db55c512dc63eda1ec99831c55b73cb8.webp",
+    "apodo": "El central"
+  }
 ]
