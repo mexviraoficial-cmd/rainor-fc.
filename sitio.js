@@ -105,11 +105,11 @@ if (grupos) {
   const PARES = [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2]], L = Object.keys(grupos), res = m => /^\s*(\d+)\s*-\s*(\d+)\s*$/.exec(m || ''), nom = (l, i) => grupos[l].jugadores[i] || `Lugar ${l}${i + 1}`;
   $('[data-letras]').innerHTML = L.map(l => `<button type="button" aria-label="Grupo ${l}">${l}</button>`).join('');
   const bl = $$('[data-letras] button'), pinta = l => {
-    const t = [0, 1, 2, 3].map(i => ({ n: nom(l, i), i, pj: 0, gf: 0, gc: 0, p: 0 }));
-    const r = PARES.map(([a, b], k) => { const m = res(grupos[l].marcadores[k]); if (!m) return 0; const x = +m[1], z = +m[2], A = t[a], B = t[b]; A.pj++; B.pj++; A.gf += x; A.gc += z; B.gf += z; B.gc += x; if (x > z) A.p += 3; else if (z > x) B.p += 3; else { A.p++; B.p++; } return x + '-' + z; });
+    const t = [0, 1, 2, 3].map(i => ({ n: nom(l, i), i, pj: 0, g: 0, e: 0, d: 0, gf: 0, gc: 0, p: 0 }));
+    const r = PARES.map(([a, b], k) => { const m = res(grupos[l].marcadores[k]); if (!m) return 0; const x = +m[1], z = +m[2], A = t[a], B = t[b]; A.pj++; B.pj++; A.gf += x; A.gc += z; B.gf += z; B.gc += x; if (x > z) { A.p += 3; A.g++; B.d++; } else if (z > x) { B.p += 3; B.g++; A.d++; } else { A.p++; B.p++; A.e++; B.e++; } return x + '-' + z; });
     t.sort((a, b) => b.p - a.p || (b.gf - b.gc) - (a.gf - a.gc) || b.gf - a.gf || a.i - b.i);
     pon('[data-gt]', 'Grupo ' + l);
-    $('[data-tabla]').innerHTML = t.map((j, i) => { const d = j.gf - j.gc; return `<tr><td>${i + 1}</td><td>${esc(j.n)}</td><td>${j.pj}</td><td>${d > 0 ? '+' : ''}${d}</td><td>${j.p}</td></tr>`; }).join('');
+    $('[data-tabla]').innerHTML = t.map((j, i) => { const d = j.gf - j.gc; return `<tr><td>${i + 1}</td><td>${esc(j.n)}</td><td>${j.pj}</td><td>${j.g}</td><td>${j.e}</td><td>${j.d}</td><td>${j.gf}</td><td>${j.gc}</td><td>${d > 0 ? '+' : ''}${d}</td><td class="pts">${j.p}</td></tr>`; }).join('');
     $('[data-partidos]').innerHTML = PARES.map(([a, b], k) => `<li><span>${esc(nom(l, a))}</span><b${r[k] ? ' class="ya"' : ''}>${r[k] || 'vs'}</b><span>${esc(nom(l, b))}</span></li>`).join('');
     bl.forEach((b, i) => b.setAttribute('aria-pressed', L[i] === l));
   };
