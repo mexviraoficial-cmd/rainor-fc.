@@ -37,7 +37,7 @@ const foto = (n, sizes, extra = '') => `<img src="img/${n}-900.webp" srcset="img
 /* Roster: los 5 campeones más recientes, sin repetir. */
 if (campeones?.length) {
   const C = [...campeones].reverse();
-  $('[data-resumen]').textContent = `${C.length} torneos jugados · ${new Set(C.filter(c => c.jugador !== 'Por confirmar').map(c => c.jugador)).size} campeones distintos`;
+  $('[data-resumen]').innerHTML = `<span data-cuenta>${C.length}</span> torneos jugados · <span data-cuenta>${new Set(C.filter(c => c.jugador !== 'Por confirmar').map(c => c.jugador)).size}</span> campeones distintos`;
   const vistos = new Set(), top = [];
   for (const c of C) {
     if (c.jugador === 'Por confirmar' || vistos.has(c.jugador)) continue;
@@ -50,6 +50,7 @@ if (campeones?.length) {
         ${foto(FOTOS[i], i === 0 ? '(max-width:719px) 100vw, 50vw' : '(max-width:719px) 50vw, 25vw')}
         <span class="card__num">T${c.torneo}</span>
         <span class="card__pend">Foto [PENDIENTE]</span>
+        <span class="card__velo" aria-hidden="true"></span>
         <span class="card__info">
           <span class="card__nick">${esc(c.jugador)}</span>
           <span class="card__rol"><b>Campeón</b> · Torneo ${c.torneo} · FC Mobile${titulos > 1 ? ` · ${titulos} títulos` : ''}</span>
@@ -72,7 +73,7 @@ const fechaTxt = t => {
   const t = proximo(), num = t ? t.numero : (campeones?.length || 0) + 1;
   $$('[data-num]').forEach(e => e.textContent = num);
   $('[data-proximo]').innerHTML = `<li class="fila fila--prox" data-img="duelo">
-    <span class="fila__num"><span><small>Torneo</small>${num}</span></span>
+    <span class="fila__num"><span><small>Torneo</small><span data-cuenta>${num}</span></span></span>
     <div><p class="fila__titulo">Rainor FC · Torneo ${num}</p>
       <p class="fila__meta">FC Mobile · <b>${t?.lugares ?? 48} lugares</b> · ${esc(t?.entrada ?? 'Gratis')} · Premio: ${esc(t?.premio ?? '1 pase estelar')}</p></div>
     <p class="fila__fecha"><span class="vivo" aria-hidden="true"></span><span data-fecha>${fechaTxt(t)}</span></p>
@@ -86,7 +87,7 @@ const fechaTxt = t => {
 /* Resultados: últimos 4 torneos (solo datos reales: número, campeón y jugadores) */
 if (campeones?.length) {
   $('[data-resultados]').innerHTML = [...campeones].reverse().slice(0, 4).map((c, i) => `<li class="fila" data-img="${FOTOS[(i + 1) % FOTOS.length]}">
-    <span class="fila__num"><span><small>Torneo</small>${c.torneo}</span></span>
+    <span class="fila__num"><span><small>Torneo</small><span data-cuenta>${c.torneo}</span></span></span>
     <div><p class="fila__titulo">${esc(c.jugador)}</p><p class="fila__meta">Campeón · ${c.jugadores} jugadores</p></div>
     <p class="fila__fecha">Finalizado</p>
     <div class="fila__btns"></div></li>`).join('');
@@ -173,14 +174,59 @@ G.to('.hero__texto', { yPercent: -18, opacity: .2, ease: 'none', scrollTrigger: 
 }
 
 /* Tarjetas del roster, filas y videos entran en cascada */
-ST.batch('.card', { start: 'top 90%', once: true, onEnter: els => G.from(els, { y: 80, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .1, clearProps: 'transform' }) });
+ST.batch('.card', { start: 'top 90%', once: true, onEnter: els => {
+  const tl = G.timeline();
+  tl.from(els, { y: 80, opacity: 0, duration: 1, ease: 'expo.out', stagger: .1, clearProps: 'transform' })
+    .to(els.map(e => $('.card__velo', e)), { scaleY: 0, transformOrigin: 'bottom', duration: .9, ease: 'expo.inOut', stagger: .1 }, .15)
+    .from(els.map(e => $('img', e)), { scale: 1.35, duration: 1.6, ease: 'expo.out', stagger: .1, clearProps: 'transform' }, .4)
+    .from(els.map(e => $('.card__nick', e)), { yPercent: 120, opacity: 0, duration: 1, ease: 'expo.out', stagger: .1, clearProps: 'transform,opacity' }, .7)
+    .from(els.map(e => $('.card__num', e)), { xPercent: -140, duration: .7, ease: 'back.out(2)', stagger: .1 }, .8);
+} });
 ST.batch('.fila', { start: 'top 92%', once: true, onEnter: els => G.from(els, { x: -40, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08 }) });
 ST.batch('.vid', { start: 'top 92%', once: true, onEnter: els => G.from(els, { x: 120, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08 }) });
 
 /* CTA: el texto gigante se desliza en diagonal mientras haces scroll */
 G.fromTo('.cta__h', { xPercent: 6 }, { xPercent: -4, ease: 'none', scrollTrigger: { trigger: '.cta', start: 'top bottom', end: 'bottom top', scrub: true } });
 
+/* Barra de progreso de lectura */
+G.to('[data-progreso]', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+
+/* Texto gigante de fondo: se desplaza a lo ancho con el scroll */
+$$('[data-fondo]').forEach((t, i) => G.fromTo(t, { xPercent: i % 2 ? -30 : 0 }, { xPercent: i % 2 ? 0 : -30, ease: 'none', scrollTrigger: { trigger: t.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+
+/* Números que cuentan desde cero al aparecer */
+$$('[data-cuenta]').forEach(e => {
+  const n = +e.textContent, o = { v: 0 };
+  if (!n) return;
+  e.textContent = '0';
+  G.to(o, { v: n, duration: 1.6, ease: 'power3.out', snap: { v: 1 }, onUpdate: () => e.textContent = o.v, scrollTrigger: { trigger: e, start: 'top 95%' } });
+});
+
+/* Las etiquetas pequeñas (·—— SALÓN DE CAMPEONES) se dibujan de izquierda a derecha */
+$$('.eti').forEach(e => G.fromTo(e, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', clearProps: 'clipPath', duration: 1, ease: 'expo.inOut', scrollTrigger: { trigger: e, start: 'top 92%' } }));
+
+/* Botón final: pulso para llamar la atención cuando entra en pantalla */
+G.fromTo('.cta .btn', { scale: .85, opacity: 0 }, { scale: 1, opacity: 1, duration: 1, ease: 'elastic.out(1,.5)', scrollTrigger: { trigger: '.cta .btn', start: 'top 95%' } });
+
+/* Carrusel: los videos se inclinan según la velocidad al arrastrar o deslizar */
+{
+  const c = $('[data-carrusel]'), vids = $$('.vid', c); let l = c.scrollLeft, t;
+  const sk = G.quickTo(vids, 'skewX', { duration: .4, ease: 'power3.out' });
+  c.addEventListener('scroll', () => {
+    const v = c.scrollLeft - l; l = c.scrollLeft;
+    sk(G.utils.clamp(-10, 10, -v * .5)); clearTimeout(t); t = setTimeout(() => sk(0), 90);
+  }, { passive: true });
+}
+
 if (mouse) {
+  /* Tarjetas del roster: se inclinan en 3D siguiendo el mouse */
+  $$('.card').forEach(card => {
+    const rx = G.quickTo(card, 'rotationX', { duration: .6, ease: 'power3.out' }), ry = G.quickTo(card, 'rotationY', { duration: .6, ease: 'power3.out' });
+    G.set(card, { transformPerspective: 900 });
+    card.addEventListener('pointermove', e => { const r = card.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 8); rx(-((e.clientY - r.top) / r.height - .5) * 8); });
+    card.addEventListener('pointerleave', () => { rx(0); ry(0); });
+  });
+
   /* Botones magnéticos */
   $$('[data-iman]').forEach(b => {
     const x = G.quickTo(b, 'x', { duration: .5, ease: 'power3.out' }), y = G.quickTo(b, 'y', { duration: .5, ease: 'power3.out' });
@@ -208,10 +254,20 @@ function partirLetras() {
 }
 function introHero() {
   if (!G) { document.documentElement.classList.remove('js'); return; }
+  /* Telón azul con el logo que se va en diagonal y destapa la página */
+  const telon = document.createElement('div');
+  telon.className = 'telon'; telon.setAttribute('aria-hidden', 'true');
+  telon.innerHTML = $('.nav__marca svg').outerHTML.replace('#4f69ff', '#050608');
+  document.body.append(telon);
+  G.set(telon, { clipPath: 'polygon(0 0,100% 0,100% 100%,0 100%)' });
   const tl = G.timeline({ defaults: { ease: 'expo.out' }, onComplete: () => document.documentElement.classList.remove('js') });
-  tl.fromTo('.hero__media img', { scale: 1.18 }, { scale: 1, duration: 2.2 }, 0)
-    .fromTo('.hero__h1 .l', { y: 0, yPercent: 105 }, { y: 0, yPercent: 0, duration: 1.2, stagger: .045 }, .15)
-    .fromTo('.hero [data-sube]', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, stagger: .12 }, .55)
-    .fromTo('.cinta', { yPercent: 120, rotate: 0 }, { yPercent: 0, rotate: -3, duration: 1.1 }, .7);
+  tl.from($('svg', telon), { scale: .6, opacity: 0, duration: .5, ease: 'back.out(2)' }, 0)
+    .to(telon, { clipPath: 'polygon(0 0,100% 0,100% 0%,0 0%)', duration: 1, ease: 'expo.inOut' }, .55)
+    .call(() => telon.remove(), null, 1.6)
+    .fromTo('.hero__media img', { scale: 1.3 }, { scale: 1, duration: 2.2 }, .6)
+    .fromTo('.hero__h1 .l', { y: 0, yPercent: 105, rotate: 8 }, { y: 0, yPercent: 0, rotate: 0, duration: 1.2, stagger: .05 }, .85)
+    .fromTo('.hero [data-sube]', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, stagger: .12 }, 1.25)
+    .fromTo('.cinta', { yPercent: 160, rotate: 0 }, { yPercent: 0, rotate: -3, duration: 1.2 }, 1.35)
+    .fromTo('.nav', { yPercent: -100 }, { yPercent: 0, duration: .9, clearProps: 'transform' }, 1.3);
 }
 })();

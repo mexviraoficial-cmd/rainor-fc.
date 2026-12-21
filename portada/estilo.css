@@ -60,9 +60,13 @@ img{display:block;max-width:100%;height:auto}
 
 /* ---------- Botones: rectos con corte diagonal ---------- */
 .btn{--c:var(--corte);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;font-weight:800;font-stretch:110%;text-transform:uppercase;letter-spacing:.04em;font-size:.9375rem;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%);transition:background .25s var(--ease),color .25s var(--ease);will-change:transform}
-.btn--azul{background:var(--azul);color:#fff}.btn--azul:hover{background:#fff;color:var(--fondo)}
-.btn--blanco{background:#fff;color:var(--fondo)}.btn--blanco:hover{background:var(--fondo);color:#fff}
-.btn--linea{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}.btn--linea:hover{background:#fff;color:var(--fondo)}
+/* Hover: una barra del color contrario barre el botón de izquierda a derecha */
+.btn{isolation:isolate;overflow:hidden}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--barre);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.btn:hover::before{transform:scaleX(1);transform-origin:left}
+.btn--azul{background:var(--azul);color:#fff;--barre:#fff}.btn--azul:hover{color:var(--fondo)}
+.btn--blanco{background:#fff;color:var(--fondo);--barre:var(--fondo)}.btn--blanco:hover{color:#fff}
+.btn--linea{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff;--barre:#fff}.btn--linea:hover{color:var(--fondo)}
 .btn--chico{min-height:42px;padding:0 18px;font-size:.8125rem;--c:10px}
 .btn--grande{min-height:68px;padding:0 44px;font-size:1.0625rem}
 .btn:focus-visible{outline-offset:6px}
@@ -218,10 +222,26 @@ img{display:block;max-width:100%;height:auto}
 .pie__redes a:hover{color:var(--azul-t)}
 .pie__legal{color:var(--suave);font-size:.8125rem;max-width:52ch}
 
+/* ---------- Animaciones extra ---------- */
+/* Telón de entrada (lo crea app.js solo si hay GSAP) */
+.telon{position:fixed;inset:0;z-index:90;background:var(--azul);display:grid;place-items:center;pointer-events:none}
+.telon svg{width:clamp(64px,9vw,120px);height:auto}
+/* Barra de progreso de lectura */
+.progreso{position:fixed;left:0;top:0;z-index:60;width:100%;height:3px;background:var(--azul-t);transform:scaleX(0);transform-origin:left;pointer-events:none}
+/* Texto gigante de contorno que se mueve al hacer scroll detrás de la sección */
+.fondo-txt{position:absolute;left:0;top:clamp(40px,6vw,90px);z-index:0;white-space:nowrap;pointer-events:none;font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(5rem,20vw,22rem);line-height:.8;color:transparent;-webkit-text-stroke:1px #2a2d38;opacity:.9}
+.fondo-txt--cta{-webkit-text-stroke-color:rgba(255,255,255,.22);top:auto;bottom:-.08em}
+.sec>:not(.fondo-txt):not(.barra),.cta>:not(.fondo-txt){position:relative;z-index:1}
+/* Cortina azul que destapa cada tarjeta del roster */
+.card__velo{display:none;position:absolute;inset:0;z-index:4;background:var(--azul);transform-origin:top;pointer-events:none}
+.gsap .card__velo{display:block}
+@media (max-width:719px){.fondo-txt{font-size:32vw}}
+
 /* ---------- Menos movimiento ---------- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .js .hero__h1 .l{transform:none}.js .hero [data-sube]{opacity:1}
   .card img,.vid__img img{transform:none!important}
+  .fondo-txt,.progreso{display:none}
 }

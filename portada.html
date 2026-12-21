@@ -74,6 +74,7 @@
   <!-- 3. ROSTER: los campeones son nuestros jugadores protagonistas -->
   <section class="sec roster" id="campeones" aria-labelledby="t-campeones">
     <div class="barra" aria-hidden="true"></div>
+    <p class="fondo-txt" aria-hidden="true" data-fondo>Campeones · Campeones ·</p>
     <header class="sec__cab">
       <p class="eti">Salón de campeones</p>
       <h2 class="titulo" id="t-campeones" data-palabras>Ellos ya ganaron</h2>
@@ -95,13 +96,12 @@
     <ol class="filas" data-proximo></ol>
     <h3 class="subt" data-palabras>Resultados recientes</h3>
     <ol class="filas" data-resultados></ol>
-    <!-- Imagen que sigue al mouse al pasar por las filas (solo puntero fino) -->
-    <div class="sigue" data-sigue aria-hidden="true"><img alt="" src="img/corona-900.webp" width="900" height="590"></div>
   </section>
 
   <!-- 5. CONTENIDO: carrusel horizontal que se arrastra -->
   <section class="sec videos" id="videos" aria-labelledby="t-videos">
     <div class="barra" aria-hidden="true"></div>
+    <p class="fondo-txt" aria-hidden="true" data-fondo>Videos · Videos · Videos ·</p>
     <header class="sec__cab sec__cab--fila">
       <div>
         <p class="eti">YouTube</p>
@@ -114,6 +114,7 @@
 
   <!-- 6. CTA FINAL: un solo llamado -->
   <section class="cta" aria-labelledby="t-cta">
+    <p class="fondo-txt fondo-txt--cta" aria-hidden="true" data-fondo>Discord · Discord ·</p>
     <p class="eti eti--blanco">Inscripción gratis</p>
     <h2 class="cta__h" id="t-cta" data-palabras>Únete al Discord</h2>
     <p class="cta__p">Ahí te inscribes, encuentras rivales y te avisamos de cada torneo.</p>
@@ -131,6 +132,11 @@
   </ul>
   <p class="pie__legal">Rainor FC no está afiliado a Electronic Arts Inc. ni a sus licenciantes, ni patrocinado por ellos.</p>
 </footer>
+
+<!-- Imagen que sigue al mouse al pasar por las filas de torneos (solo puntero fino) -->
+<div class="sigue" data-sigue aria-hidden="true"><img alt="" src="img/corona-900.webp" width="900" height="590"></div>
+<!-- Barra de progreso de lectura -->
+<div class="progreso" data-progreso aria-hidden="true"></div>
 
 <script src="portada/vendor/gsap.min.js" defer></script>
 <script src="portada/vendor/ScrollTrigger.min.js" defer></script>
