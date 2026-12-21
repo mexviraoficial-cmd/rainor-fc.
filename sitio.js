@@ -232,12 +232,17 @@ if (videos) {
 /* Videos de TikTok e Instagram: reproductor oficial de cada red; se carga hasta que llegas a él */
 lee('videos-redes').then(r => {
   const caja = $('[data-videos-redes]'); if (!r || !caja) return;
-  const red = (nombre, icono, perfil, txt, lista, fuente, enlace, cls) => lista?.length ? `<div class="vred"><h3 class="vred-t"><svg width="26" height="26" aria-hidden="true"><use href="#i-${icono}"/></svg>${nombre}</h3><a class="vred-a" href="${perfil}">${txt} <span aria-hidden="true">→</span></a></div><div class="vids vids--em ${cls}">${lista.slice(0, 4).map(x => `<div class="vem"><span class="marco"><iframe src="${fuente(x)}" title="${esc(x.titulo)} (${nombre})" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></span><a href="${enlace(x)}">${esc(x.titulo)}</a></div>`).join('')}</div>` : '';
+  const red = (nombre, icono, perfil, txt, lista, fuente, enlace, cls) => lista?.length ? `<div class="vred"><h3 class="vred-t"><svg width="26" height="26" aria-hidden="true"><use href="#i-${icono}"/></svg>${nombre}</h3><a class="vred-a" href="${perfil}">${txt} <span aria-hidden="true">→</span></a></div><div class="vids vids--em ${cls}">${lista.slice(0, 4).map(x => `<div class="vem"><span class="marco"><iframe ${cls === 'vids--tt' ? 'data-src' : 'src'}="${fuente(x)}" title="${esc(x.titulo)} (${nombre})" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></span><a href="${enlace(x)}">${esc(x.titulo)}</a></div>`).join('')}</div>` : '';
   caja.innerHTML =
     red('TikTok', 'tiktok', 'https://www.tiktok.com/@rainorhols4360', 'Ver perfil', (r.tiktok || []).filter(x => /^\d+$/.test(x.id)),
       x => `https://www.tiktok.com/player/v1/${x.id}?music_info=0&description=0&rel=0`, x => `https://www.tiktok.com/@rainorhols4360/video/${x.id}`, 'vids--tt') +
     red('Instagram', 'instagram', 'https://www.instagram.com/fcrainor', 'Ver perfil', (r.instagram || []).filter(x => /^[\w-]+$/.test(x.codigo)),
       x => `https://www.instagram.com/reel/${x.codigo}/embed/`, x => `https://www.instagram.com/reel/${x.codigo}/`, 'vids--ig');
+  /* TikTok frena si se piden varios reproductores a la vez: se cargan uno tras otro al llegar a la fila */
+  const fila = caja.querySelector('.vids--tt');
+  if (fila) new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect();
+    [...fila.querySelectorAll('iframe[data-src]')].forEach((f, i) => setTimeout(() => { f.src = f.dataset.src; f.removeAttribute('data-src'); }, i * 1800));
+  }, { rootMargin: '300px' }).observe(fila);
 });
 
 /* Animación al bajar: cada bloque aparece cuando entra a la pantalla */
