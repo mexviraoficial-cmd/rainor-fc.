@@ -41,18 +41,15 @@ if (campeones?.length) {
     if (!conocido(c) || vistos.has(c.jugador)) continue;
     vistos.add(c.jugador); top.push(c); if (top.length === 5) break;
   }
-  $('[data-e-roster]').innerHTML = top.map((c, i) => {
-    const titulos = campeones.filter(x => x.jugador === c.jugador).length;
-    return `<li class="card">
-      <a href="#campeones" aria-label="${esc(c.jugador)}, campeón del torneo ${c.torneo}${titulos > 1 ? `, ${titulos} títulos` : ''}">
-        ${c.ilustracion ? retrato(c, FOTOS[i]) : foto(FOTOS[i], i === 0 ? '(max-width:719px) 100vw, 50vw' : '(max-width:719px) 50vw, 25vw')}
-        <span class="card__num">T${c.torneo}</span>
-        <span class="card__info">
-          <span class="card__nick">${esc(c.jugador)}</span>
-          <span class="card__rol"><b>Campeón</b> · Torneo ${c.torneo} · FC Mobile${titulos > 1 ? ` · ${titulos} títulos` : ''}</span>
-        </span>
-      </a></li>`;
-  }).join('');
+  /* Salón de campeones: 5 en fila, el más reciente al centro; al elegir uno pasa al frente */
+  const orden = [3, 1, 0, 2, 4].filter(i => top[i]);
+  const roster = $('[data-e-roster]');
+  const pie = c => { const t = campeones.filter(x => x.jugador === c.jugador).length;
+    return `<p class="lu-eti">Campeón · Torneo ${c.torneo}${c.apodo ? ` · ${esc(c.apodo)}` : ''}</p><p class="lu-nick">${esc(c.jugador)}</p><p class="lu-dato">${t > 1 ? `${t} títulos · ` : ''}${c.jugadores ? `${esc(c.jugadores)} jugadores` : 'FC Mobile'}</p>`; };
+  roster.innerHTML = `<div class="lu-fila">${orden.map(i => { const c = top[i];
+    return `<button type="button" class="lu" data-lu="${i}" aria-pressed="${i === 0}" aria-label="Ver a ${esc(c.jugador)}, campeón del torneo ${c.torneo}">${retrato(c, FOTOS[i])}</button>`; }).join('')}</div><div class="lu-pie" aria-live="polite">${pie(top[0])}</div>`;
+  const botones = $$('.lu', roster), caja = $('.lu-pie', roster);
+  botones.forEach(b => b.addEventListener('click', () => { botones.forEach(x => x.setAttribute('aria-pressed', x === b)); caja.innerHTML = pie(top[+b.dataset.lu]); }));
 }
 
 /* Próximo torneo, con cuenta regresiva (fechas en hora del centro de México) */

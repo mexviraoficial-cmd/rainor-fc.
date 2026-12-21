@@ -8,13 +8,12 @@
 <meta name="theme-color" content="#050608">
 <link rel="canonical" href="https://mexviraoficial-cmd.github.io/rainor-fc./">
 <link rel="icon" href="img/icono-32.png" sizes="32x32" type="image/png"><link rel="icon" href="img/icono-512.png" sizes="512x512" type="image/png"><link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="preload" as="image" media="(max-width:719px)" imagesrcset="img/equipo-m-480.webp 480w,img/equipo-m-840.webp 840w" imagesizes="100vw" fetchpriority="high">
-<link rel="preload" as="image" media="(min-width:720px)" imagesrcset="img/equipo-900.webp 900w,img/equipo-1200.webp 1200w,img/equipo.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/premio-pase.webp" fetchpriority="high">
 <link rel="preload" href="fuentes/gaming-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:title" content="Rainor FC: la comunidad de FC Mobile"><meta property="og:description" content="Torneos gratis, eventos del juego y noticias de FC Mobile en un solo lugar."><meta property="og:url" content="https://mexviraoficial-cmd.github.io/rainor-fc./"><meta property="og:image" content="https://mexviraoficial-cmd.github.io/rainor-fc./img/compartir.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="estilos.css?v=202612211710">
-<link rel="stylesheet" href="portada/estilo.css?v=202612211800">
+<link rel="stylesheet" href="estilos.css?v=202612211720">
+<link rel="stylesheet" href="portada/estilo.css?v=202612211720">
 <!-- Oculta los textos del hero que entran animados; si algo falla se quita a los 3 s -->
 <script>document.documentElement.classList.add("e-js");setTimeout(()=>document.documentElement.classList.remove("e-js"),3000)</script>
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("anim")</script>
@@ -37,22 +36,17 @@
 <!-- ===== Bloques estilo esports (portada/estilo.css + portada/app.js) ===== -->
 <div class="esp">
  <!-- HERO: imagen de borde a borde y el nombre gigante. Deja asomar la cinta azul. -->
- <section class="e-hero e-full" aria-labelledby="h1">
-  <div class="e-hero__media">
-   <!-- [PENDIENTE] Video del hero: cambia este <img> por
-        <video autoplay muted loop playsinline poster="img/equipo.webp"><source src="video/hero.mp4" type="video/mp4"></video>
-        (H.264, 1080p máx., sin audio, ≤ 4 MB) -->
-   <picture><source media="(max-width:719px)" srcset="img/equipo-m-480.webp 480w,img/equipo-m-840.webp 840w" sizes="100vw" width="840" height="1050"><img src="img/equipo-1200.webp" srcset="img/equipo-900.webp 900w,img/equipo-1200.webp 1200w,img/equipo.webp 1600w" sizes="100vw" width="1600" height="1050" fetchpriority="high" decoding="async" alt="Muñecos de futbolito en la cancha; al centro, el número 19 con playera azul junto al balón."></picture>
+ <section class="e-hero e-full e-hero--premio" aria-labelledby="h1">
+  <div class="hp-arte" aria-hidden="true">
+   <img class="hp-fichas" src="img/premio-fichas.webp" srcset="img/premio-fichas-600.webp 600w,img/premio-fichas.webp 900w" sizes="(max-width:719px) 240px,36vw" width="900" height="393" decoding="async" alt="">
+   <img class="hp-boleto" src="img/premio-boleto.webp" width="333" height="361" decoding="async" alt="">
+   <img class="hp-pase" src="img/premio-pase.webp" width="431" height="478" fetchpriority="high" decoding="async" alt="">
   </div>
-  <div class="e-hero__texto">
-   <p class="e-hero__pre" data-e-sube>La comunidad de FC Mobile</p>
-   <h1 class="e-hero__h1" id="h1" aria-label="Rainor FC"><span class="linea"><span data-e-letras>RAINOR</span></span> <span class="linea"><span data-e-letras class="e-azul">FC</span></span></h1>
-   <div class="e-hero__pie" data-e-sube>
-    <p class="e-hero__sub">Jugamos para ganar.<br>Tú juegas con nosotros.</p>
-    <div class="e-hero__btns">
-     <a class="btn btn--azul" data-iman href="https://discord.gg/4aphfzBJG">Únete al Discord</a>
-    </div>
-   </div>
+  <div class="hp-texto">
+   <p class="e-hero__pre" data-e-sube data-hp-eti>Torneo <span data-num>17</span> · Gratis · 48 lugares</p>
+   <h1 class="hp-h1" id="h1" data-e-sube>Gana un <span>Pase Estelar</span></h1>
+   <div class="hp-cuenta" data-e-sube data-hp-cuenta><p class="hp-fecha"><span class="chip">Fecha por anunciar</span> Te avisamos en Discord</p></div>
+   <a class="btn btn--azul" data-e-sube href="https://discord.gg/4aphfzBJG">Inscríbete en Discord</a>
   </div>
  </section>
  <!-- CINTA inclinada infinita -->
@@ -101,7 +95,7 @@
    <h2 class="e-titulo" id="t-roster" data-palabras>Ellos ya ganaron</h2>
    <p class="e-dato" data-e-resumen></p>
   </div>
-  <ul class="e-lista" data-e-roster></ul>
+  <div class="lineup" data-e-roster></div>
   <a class="e-enlace" href="#campeones">Ver todos los campeones <span aria-hidden="true">→</span></a>
  </section>
  <section class="e-sec" aria-labelledby="t-ultimos">
@@ -195,10 +189,10 @@
 <a class="arriba" href="#inicio" aria-label="Volver arriba"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M3 9l6-6 6 6" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
 <dialog id="ficha" aria-labelledby="ft"><div class="fi"></div><div class="fd"><h2 class="a" id="ft"></h2><dl></dl><div class="fb"><button type="button" class="b" data-f="-1">Anterior</button><button type="button" class="b" data-f="1">Siguiente</button><button type="button" class="b" data-f="0">Cerrar</button></div></div></dialog>
 <dialog id="video" aria-label="Video"><button type="button" class="b">Cerrar</button><div style="height:100%"></div></dialog>
-<script src="sitio.js?v=202612211900"></script>
+<script src="sitio.js?v=202612211720"></script>
 <!-- Imagen que sigue al mouse en las filas de torneos del Inicio -->
 <script src="portada/vendor/gsap.min.js" defer></script>
 <script src="portada/vendor/ScrollTrigger.min.js" defer></script>
-<script src="portada/app.js?v=202612211800" defer></script>
+<script src="portada/app.js?v=202612211720" defer></script>
 </body>
 </html>

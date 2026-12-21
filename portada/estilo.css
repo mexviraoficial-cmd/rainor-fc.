@@ -218,3 +218,45 @@ html{overflow-x:clip}
 }
 /* Celular: la figura 19 queda a la derecha y el lado del texto se oscurece para leer bien el título */
 @media (max-width:719px){.esp .e-hero__media::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,6,8,.72),rgba(5,6,8,.25) 55%,transparent 75%)}}
+
+/* =====================================================================
+   PORTADA CON EL PREMIO (dic 2026): el gancho es lo que se gana.
+   ===================================================================== */
+.esp .e-hero--premio{align-items:center;background:radial-gradient(46% 78% at 74% 48%,#1f3fff5c,transparent 70%),#050608}
+.e-hero--premio .hp-arte{position:absolute;inset:0;z-index:0;pointer-events:none}
+.e-hero--premio .hp-arte img{position:absolute;height:auto}
+.e-hero--premio .hp-pase{right:12%;top:6%;width:min(27%,420px);z-index:3;filter:drop-shadow(0 30px 60px #1f3fff80)}
+.e-hero--premio .hp-boleto{right:min(35%,540px);top:14%;width:min(14%,220px);transform:rotate(-12deg);z-index:2}
+.e-hero--premio .hp-fichas{right:4%;bottom:10%;width:min(36%,560px);z-index:2}
+.e-hero--premio .hp-texto{position:relative;z-index:4;width:100%;max-width:760px;padding:0 var(--em) clamp(64px,9svh,110px)}
+.e-hero--premio .e-hero__pre{color:#8e9cff}
+.hp-h1{font-stretch:125%;font-weight:850;text-transform:uppercase;line-height:.9;letter-spacing:-.01em;font-size:clamp(42px,6.2vw,100px);margin:0}
+.hp-h1 span{display:block;color:#4d6bff}
+.hp-cuenta{margin:24px 0 28px}
+.hp-cuenta .reloj--portada{justify-content:flex-start}
+.hp-fecha{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0;color:#c9ccd6;font-size:16px}
+.hp-fecha .chip{font-size:12px}
+@media (max-width:719px){
+  .esp .e-hero--premio{height:auto;min-height:0;display:block;padding-top:8px}
+  .e-hero--premio .hp-arte{position:relative;height:230px;margin-bottom:4px}
+  .e-hero--premio .hp-pase{right:auto;left:50%;top:0;width:190px;transform:translateX(-50%)}
+  .e-hero--premio .hp-boleto{right:auto;left:6%;top:34px;width:104px}
+  .e-hero--premio .hp-fichas{right:2%;bottom:0;width:230px}
+  .e-hero--premio .hp-texto{padding-bottom:84px}
+}
+
+/* =====================================================================
+   SALÓN DE CAMPEONES (dic 2026): 5 en fila; el elegido pasa al frente.
+   ===================================================================== */
+.esp .lineup{position:relative;margin-top:24px}
+.esp .lu-fila{display:flex;justify-content:center;align-items:flex-end;padding-top:6%}
+.esp .lu{position:relative;flex:0 0 22%;aspect-ratio:3/4;margin:0 -2%;padding:0;border:0;border-radius:14px;overflow:hidden;background:#0b0c11;cursor:pointer;opacity:.42;transform-origin:50% 100%;transition:opacity .3s var(--ease),transform .3s var(--ease);-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
+.esp .lu img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;display:block;filter:none}
+.esp .lu[aria-pressed=true]{opacity:1;transform:scale(1.18);z-index:3}
+.esp .lu:focus-visible{outline:2px solid #8e9cff;outline-offset:4px}
+@media (hover:hover) and (pointer:fine){.esp .lu:not([aria-pressed=true]):hover{opacity:.72}}
+.esp .lu-pie{text-align:center;margin-top:12px}
+.lu-eti{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8e9cff;margin:0}
+.lu-nick{font-family:Gaming,Archivo,sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,52px);line-height:1.05;margin:6px 0 4px;overflow-wrap:anywhere}
+.lu-dato{color:var(--suave);font-size:15px;margin:0}
+@media (max-width:719px){.esp .lu{flex-basis:23%}.esp .lu[aria-pressed=true]{transform:scale(1.22)}.esp .lu-fila{padding-top:9%}}
