@@ -1,6 +1,8 @@
 # Rainor FC
 
 Todo lo que cambia cada semana está en la carpeta `datos`. No necesitas tocar el diseño.
+
+Si alguien cambia `estilos.css` o `sitio.js`, también debe cambiar el número que va después de `?v=` en `index.html`, para que los navegadores carguen la versión nueva.
 En GitHub: abre el archivo, presiona el lápiz, cambia solo lo que va entre comillas y presiona **Commit changes**.
 
 ## datos/torneos.json
