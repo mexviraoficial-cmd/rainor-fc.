@@ -139,18 +139,22 @@ if (eventos) {
   $$('.ev-f[data-local]').forEach(im => im.addEventListener('error', () => { im.src = `img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); im.nextElementSibling?.remove(); }, { once: true }));
 }
 
-/* Noticias, con filtro por categoría */
+/* Noticias al estilo de EA: imagen arriba, etiqueta, fecha, título y resumen. Abren la nota original */
 if (noticias?.length) {
-  const N = [...noticias], cats = ['Todas', ...new Set(N.map(n => n.categoria).filter(Boolean))];
-  N.sort((a, b) => (hora(b.fecha) ?? 0) - (hora(a.fecha) ?? 0));
-  $('[data-noticias]').innerHTML = N.map((n, i) => { const ext = /^https?:/.test(n.enlace || ''); return `<a class="k nt${i === 0 ? ' dest' : ''}" data-cat="${esc(n.categoria || '')}" href="${esc(n.enlace || '#noticias')}"${ext ? ' rel="noopener"' : ''}><div class="im">${n.imagen_url ? `<img src="${esc(n.imagen_url)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-local="${FOTOS.includes(n.imagen) ? n.imagen : FOTOS[i % FOTOS.length]}">${n.credito ? `<small class="cred">Imagen: ${esc(n.credito)}</small>` : ''}` : foto(FOTOS.includes(n.imagen) ? n.imagen : FOTOS[i % FOTOS.length], i === 0 ? '(max-width:1000px) 100vw,66vw' : '(max-width:1000px) 50vw,33vw')}</div><div class="tx"><div class="me"><span class="chip">${esc(n.categoria || 'Noticia')}</span>${n.fecha ? `<time datetime="${esc(n.fecha)}">${dia(hora(n.fecha))}</time>` : ''}</div><h3>${esc(n.titulo)}</h3><p>${esc(n.resumen || '')}</p><span class="ir">${ext ? 'Leer más' : 'Ver'}</span></div></a>`; }).join('');
-  $('[data-noticias]').style.setProperty('--fil', Math.max(1, N.length - 1));
+  const N = [...noticias].sort((a, b) => (hora(b.fecha) ?? 0) - (hora(a.fecha) ?? 0)), cats = ['Todas', ...new Set(N.map(n => n.categoria).filter(Boolean))], VER = 8;
+  const fechaL = f => hora(f).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+  $('[data-noticias]').innerHTML = N.map((n, i) => { const ext = /^https?:/.test(n.enlace || ''), loc = FOTOS.includes(n.imagen) ? n.imagen : FOTOS[i % FOTOS.length];
+    const im = n.imagen_url ? `<img src="${esc(n.imagen_url)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-local="${loc}">` : `<img src="img/${loc}-900.webp" alt="" loading="lazy">`;
+    return `<a class="k nt" data-cat="${esc(n.categoria || '')}" href="${esc(n.enlace || '#noticias')}"${ext ? ' target="_blank" rel="noopener"' : ''}><div class="im">${im}</div><div class="tx"><span class="chip">${esc(n.categoria || 'Noticia')}</span>${n.fecha ? `<time datetime="${esc(n.fecha)}">${fechaL(n.fecha)}</time>` : ''}<h3>${esc(n.titulo)}</h3><p>${esc(n.resumen || '')}</p><span class="ir">${ext ? (/ea\.com/.test(n.enlace) ? 'Leer en EA' : 'Leer más') : 'Ver'}</span></div></a>`; }).join('');
   /* Si una imagen de internet no carga, se usa la del sitio */
-  $$('.nt [data-local]').forEach(im => im.addEventListener('error', () => { const n = im.dataset.local; im.removeAttribute('data-local'); im.referrerPolicy = ''; im.src = `img/${n}-900.webp`; im.nextElementSibling?.classList.contains('cred') && im.nextElementSibling.remove(); }, { once: true }));
-  const fb = $('[data-filtros]'); fb.innerHTML = cats.map((c, i) => `<button type="button" aria-pressed="${i === 0}">${esc(c)}</button>`).join('');
-  fb.onclick = e => { const b = e.target.closest('button'); if (!b) return; const c = b.textContent; fb.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    const tarjetas = $$('.nt'); tarjetas.forEach(t => t.classList.add('sale'));
-    setTimeout(() => { let k = 0; tarjetas.forEach(t => { const ok = c === 'Todas' || t.dataset.cat === c; t.hidden = !ok; t.classList.toggle('dest', ok && k++ === 0); }); $('[data-noticias]').style.setProperty('--fil', Math.max(1, k - 1)); requestAnimationFrame(() => tarjetas.forEach((t, i) => setTimeout(() => t.classList.remove('sale'), i * 60))); }, anim ? 250 : 0); };
+  $$('.nt [data-local]').forEach(im => im.addEventListener('error', () => { const n = im.dataset.local; im.removeAttribute('data-local'); im.referrerPolicy = ''; im.src = `img/${n}-900.webp`; }, { once: true }));
+  const caja = $('[data-noticias]'), mas = $('[data-mas-not]'), fb = $('[data-filtros]');
+  let cat = 'Todas', todas = false;
+  const muestra = () => { const vis = $$('.nt').filter(t => cat === 'Todas' || t.dataset.cat === cat); $$('.nt').forEach(t => t.hidden = true); vis.forEach((t, i) => t.hidden = !todas && i >= VER); mas.hidden = vis.length <= VER; mas.querySelector('span').textContent = todas ? 'Ver menos' : `Ver más noticias (${vis.length - VER})`; mas.setAttribute('aria-expanded', todas); };
+  fb.innerHTML = cats.map((c, i) => `<button type="button" aria-pressed="${i === 0}">${esc(c)}</button>`).join('');
+  fb.onclick = e => { const b = e.target.closest('button'); if (!b) return; cat = b.textContent; todas = false; fb.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); caja.classList.add('sale'); setTimeout(() => { muestra(); caja.classList.remove('sale'); }, anim ? 220 : 0); };
+  mas.onclick = () => { todas = !todas; muestra(); if (!todas) caja.scrollIntoView({ behavior: calma.matches ? 'auto' : 'smooth', block: 'start' }); };
+  muestra();
   N.slice(0, 4).forEach(n => vivos.push({ titulo: n.titulo, enlace: '#noticias', etiqueta: n.categoria }));
 }
 
