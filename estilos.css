@@ -68,6 +68,22 @@ header .sig{justify-self:end}header .b{justify-self:end;min-height:46px;padding:
 
 .pr.centro{align-items:center;text-align:center}
 
+/* Menú desplegable de Competencias */
+.drop{position:relative}
+.drop-b{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:var(--carta);border:1px solid var(--linea);color:#e4e6eb;font-weight:600;font-size:15px;white-space:nowrap;transition:background .25s,border-color .25s,color .2s,transform .2s var(--ease)}
+.drop-b:hover{background:#1a1d2a;border-color:#3a3d49;color:#fff;transform:translateY(-2px)}
+.drop-b.aqui{background:var(--azul);border-color:var(--azul);color:#fff;box-shadow:0 10px 26px -12px #1f3fffdd}
+.chev{transition:transform .3s var(--ease)}.drop.abierto .chev{transform:rotate(180deg)}
+.drop-m{position:absolute;left:0;top:calc(100% + 10px);z-index:20;min-width:270px;padding:8px;border-radius:14px;background:#0d0f16f7;border:1px solid var(--linea);box-shadow:0 24px 50px -20px #000;display:grid;gap:4px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .25s var(--ease),visibility .2s}
+.drop-m::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.drop.abierto .drop-m{opacity:1;visibility:visible;transform:none}
+@media(hover:hover) and (min-width:1241px){.drop:hover .drop-m,.drop:focus-within .drop-m{opacity:1;visibility:visible;transform:none}.drop:hover .chev{transform:rotate(180deg)}}
+nav#menu .drop-m a:not(.redes a){display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:10px;background:transparent;border:0;white-space:normal;transform:none;box-shadow:none}
+nav#menu .drop-m a:not(.redes a):hover{background:#1a1d2a}
+nav#menu .drop-m a.aqui:not(.redes a){background:var(--azul)}
+.drop-m b{font-weight:700;font-size:16px;color:#fff}.drop-m span{font-size:13px;color:var(--suave);font-weight:500}.drop-m a.aqui span{color:#dfe4ff}
+@media(max-width:1240px){.drop{grid-column:1/-1}.drop-b{width:100%;justify-content:space-between;padding:16px;font-size:18px}.drop-m{position:static;opacity:1;visibility:visible;transform:none;display:none;margin-top:8px;min-width:0;background:transparent;border:0;box-shadow:none;padding:0;grid-template-columns:1fr 1fr;gap:8px}.drop.abierto .drop-m{display:grid}nav#menu .drop-m a:not(.redes a){background:var(--carta);border:1px solid var(--linea)}}
+
 /* Brillo que sigue al cursor y tarjetas que se inclinan */
 .tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .5s var(--ease)}.tilt.mueve{transition:transform .12s linear}
 .tilt::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),#ffffff1c,transparent 45%);opacity:0;transition:opacity .3s}.tilt:hover::before{opacity:1}

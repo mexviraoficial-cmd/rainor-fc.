@@ -30,6 +30,7 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
     panes.forEach(x => { const ok = x === p; if (ok && x.hidden) { x.classList.remove('entra'); void x.offsetWidth; x.classList.add('entra'); } x.hidden = !ok; });
     const hash = p.id === 'portada' ? 'inicio' : p.id;
     navs.forEach(a => { const ok = a.getAttribute('href') === '#' + hash; a.classList.toggle('aqui', ok); ok ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+    $$('.drop').forEach(d => d.querySelector('.drop-b').classList.toggle('aqui', !!d.querySelector('a.aqui')));
     if (destino && destino !== p) requestAnimationFrame(() => destino.scrollIntoView({ behavior: calma.matches ? 'auto' : 'smooth', block: 'start' }));
     else scrollTo({ top: 0, behavior: 'instant' });
     history.replaceState(null, '', destino && destino !== p && destino.id ? '#' + destino.id : hash === 'inicio' ? location.pathname + location.search : '#' + hash);
@@ -39,6 +40,16 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; if (a.classList.contains('arriba')) { e.preventDefault(); scrollTo({ top: 0, behavior: calma.matches ? 'auto' : 'smooth' }); return; } const r = ve(a.getAttribute('href').slice(1)); if (!r) return; e.preventDefault(); menu(false); abrir(r[0], r[1]); });
   const r = ve(location.hash.slice(1)) || ['portada', null]; abrir(r[0], r[1]);
   addEventListener('hashchange', () => { const r = ve(location.hash.slice(1)); if (r) abrir(r[0], r[1]); });
+}
+
+/* Menú desplegable de Competencias (Mundial 2026 y Champions) */
+{
+  const D = $$('.drop'), cierra = () => D.forEach(d => { d.classList.remove('abierto'); d.querySelector('.drop-b').setAttribute('aria-expanded', 'false'); });
+  D.forEach(d => { const b = d.querySelector('.drop-b');
+    b.onclick = e => { e.stopPropagation(); const ab = !d.classList.contains('abierto'); cierra(); d.classList.toggle('abierto', ab); b.setAttribute('aria-expanded', ab); };
+    d.querySelectorAll('.drop-m a').forEach(a => a.addEventListener('click', cierra)); });
+  document.addEventListener('click', e => { if (!e.target.closest('.drop')) cierra(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') cierra(); });
 }
 
 /* Portada: se desliza con el dedo, el mouse, los puntos o las flechas, y avanza sola */
