@@ -22,18 +22,22 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
   addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(pinta); } }, { passive: true }); pinta();
 }
 
-/* Apartados en bloques: al presionar uno se muestra solo ese */
+/* Cada bloque del menú abre su apartado como una página aparte, desde arriba */
 {
-  const panes = $$('.panel'), ids = panes.map(p => p.id), paneles = $('.paneles'), navs = $$('nav#menu a[href^="#"]');
-  const abrir = (id, baja) => {
-    panes.forEach(p => { const ok = p.id === id; if (ok && p.hidden) { p.classList.remove('entra'); void p.offsetWidth; p.classList.add('entra'); } p.hidden = !ok; });
-    navs.forEach(a => { const ok = a.getAttribute('href') === '#' + id; a.classList.toggle('aqui', ok); ok ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
-    if (baja) { const tope = $('header').offsetHeight + 16; scrollTo({ top: paneles.getBoundingClientRect().top + scrollY - tope, behavior: calma.matches ? 'auto' : 'smooth' }); }
-    history.replaceState(null, '', '#' + id);
+  const panes = $$('.panel'), navs = $$('nav#menu a[href^="#"]');
+  const abrir = (id, destino) => {
+    const p = panes.find(x => x.id === id) || panes[0];
+    panes.forEach(x => { const ok = x === p; if (ok && x.hidden) { x.classList.remove('entra'); void x.offsetWidth; x.classList.add('entra'); } x.hidden = !ok; });
+    const hash = p.id === 'portada' ? 'inicio' : p.id;
+    navs.forEach(a => { const ok = a.getAttribute('href') === '#' + hash; a.classList.toggle('aqui', ok); ok ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+    if (destino && destino !== p) requestAnimationFrame(() => destino.scrollIntoView({ behavior: calma.matches ? 'auto' : 'smooth', block: 'start' }));
+    else scrollTo({ top: 0, behavior: 'instant' });
+    history.replaceState(null, '', hash === 'inicio' ? location.pathname : '#' + hash);
   };
-  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href').slice(1); if (!ids.includes(id)) return; e.preventDefault(); menu(false); abrir(id, true); });
-  const h = location.hash.slice(1); abrir(ids.includes(h) ? h : 'torneos', false);
-  if (ids.includes(h)) requestAnimationFrame(() => abrir(h, true));
+  /* Busca en qué apartado está lo que se pidió */
+  const ve = h => { if (!h || h === 'inicio' || h === 'contenido') return ['portada', null]; const el = document.getElementById(h); const p = el?.closest('.panel'); return p ? [p.id, el] : null; };
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; if (a.classList.contains('arriba')) { e.preventDefault(); scrollTo({ top: 0, behavior: calma.matches ? 'auto' : 'smooth' }); return; } const r = ve(a.getAttribute('href').slice(1)); if (!r) return; e.preventDefault(); menu(false); abrir(r[0], r[1]); });
+  const r = ve(location.hash.slice(1)) || ['portada', null]; abrir(r[0], r[1]);
 }
 
 /* Portada: se desliza con el dedo, el mouse, los puntos o las flechas, y avanza sola */
