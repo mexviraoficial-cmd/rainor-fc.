@@ -4,7 +4,7 @@ const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'
 const pon = (s, t) => $$(s).forEach(e => e.textContent = t);
 const y = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a.at(-1) : String(a[0]);
 const foto = (n, s) => `<img src="img/${n}.webp" srcset="img/${n}-900.webp 900w,img/${n}.webp 1600w" sizes="${s}" width="1600" height="1050" loading="lazy" alt="">`;
-const calma = matchMedia('(prefers-reduced-motion:reduce)');
+const calma = matchMedia('(prefers-reduced-motion:reduce)'), anim = document.documentElement.classList.contains('anim');
 
 /* Menú */
 const cab = $('header'), abre = $('#abre'), menu = v => { cab.classList.toggle('abierto', v); abre.setAttribute('aria-expanded', v); };
@@ -12,10 +12,10 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
 
 /* Portada: se desliza con el dedo, el mouse, los puntos o las flechas del teclado */
 {
-  const riel = $('.riel'), n = $$('.s').length, pts = $$('.puntos button'); let act = 0, x0 = null, l0 = 0, movio = false;
+  const riel = $('.riel'), sl = $$('.s'), n = sl.length, pts = $$('.puntos button'); let act = 0, x0 = null, l0 = 0, movio = false;
   const ir = i => riel.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * riel.clientWidth, behavior: calma.matches ? 'auto' : 'smooth' });
-  const mira = () => { act = Math.round(riel.scrollLeft / riel.clientWidth); pts.forEach((b, i) => b.setAttribute('aria-current', i === act)); };
-  riel.addEventListener('scroll', mira, { passive: true }); mira(); pts.forEach((b, i) => b.onclick = () => ir(i));
+  const mira = () => { act = Math.round(riel.scrollLeft / riel.clientWidth); pts.forEach((b, i) => b.setAttribute('aria-current', i === act)); sl.forEach((s, i) => s.classList.toggle('act', i === act)); };
+  riel.addEventListener('scroll', mira, { passive: true }); mira(); riel.classList.add('vivo'); pts.forEach((b, i) => b.onclick = () => ir(i));
   riel.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && e.target === riel) { e.preventDefault(); ir(act + d); } };
   riel.onpointerdown = e => { if (e.pointerType !== 'mouse' || e.button) return; x0 = e.clientX; l0 = riel.scrollLeft; movio = false; };
   addEventListener('pointermove', e => { if (x0 === null) return; const d = e.clientX - x0; if (!movio && Math.abs(d) > 6) { movio = true; riel.classList.add('jala'); } if (movio) riel.scrollLeft = l0 - d; });
@@ -32,6 +32,7 @@ const IMG = ['corona', 'equipo', 'red', 'duelo', 'celular'];
 if (campeones?.length) {
   const C = [...campeones].reverse(), d = $('#ficha'); let n = 0;
   pon('[data-campeon]', C[0].jugador); pon('[data-resumen]', `${C.length} torneos jugados`);
+  if (anim) { const r = $('[data-resumen]'); new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); const t0 = performance.now(), paso = t => { const k = Math.min(1, (t - t0) / 1200); r.textContent = `${Math.round(C.length * (1 - (1 - k) ** 3))} torneos jugados`; if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); }).observe(r); }
   $('[data-lista]').innerHTML = C.map((c, i) => `<li><button type="button" data-i="${i}"><span>${esc(c.jugador)}</span><span>Torneo ${c.torneo}</span></button></li>`).join('');
   $('[data-tri]').innerHTML = C.slice(0, 3).map((c, i) => `<button type="button" class="k" data-i="${i}">${foto(IMG[i], '(max-width:720px) 130vw,65vw')}<p>Torneo ${c.torneo}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></button>`).join('');
   const llena = () => { const c = C[n], o = campeones.filter(x => x.jugador === c.jugador && x !== c).map(x => x.torneo); d.querySelector('.fi').innerHTML = foto(IMG[n % IMG.length], '520px'); $('#ft').textContent = 'Torneo ' + c.torneo; d.querySelector('dl').innerHTML = [['Campeón', c.jugador], ['Jugadores', c.jugadores], ['Premio', c.premio || '1 pase estelar'], ['También ganó', o.length && 'Torneo ' + y(o)]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join(''); d.querySelector('[data-f="-1"]').disabled = n === C.length - 1; d.querySelector('[data-f="1"]').disabled = n === 0; };
@@ -82,5 +83,10 @@ if (videos) {
   const d = $('#video'), caja = d.querySelector('div');
   if (self === top) $$('[data-videos] a').forEach(a => a.onclick = e => { if (e.ctrlKey || e.metaKey) return; e.preventDefault(); const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(a.dataset.id) + '?autoplay=1&playsinline=1'; f.title = a.textContent; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.referrerPolicy = 'strict-origin-when-cross-origin'; caja.replaceChildren(f); d.showModal(); });
   d.querySelector('button').onclick = () => d.close(); d.onclose = () => caja.replaceChildren(); d.onclick = e => { if (e.target === d) d.close(); };
+}
+/* Animación al bajar: cada bloque aparece cuando entra a la pantalla */
+if (anim && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => { let k = 0; es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el); el.style.setProperty('--d', Math.min(k++, 6) * .08 + 's'); el.classList.add('vis'); el.addEventListener('transitionend', ev => { if (ev.propertyName === 'transform') { el.classList.remove('rev', 'vis'); el.style.removeProperty('--d'); } }, { once: false }); }); }, { rootMargin: '0px 0px -8% 0px' });
+  $$('.sec>h2,.tri>.k,.banda,.letras,.par>.k,.nota,.vids>a,details,.lista li,footer>div>*').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) return; el.classList.add('rev'); io.observe(el); });
 }
 })();
