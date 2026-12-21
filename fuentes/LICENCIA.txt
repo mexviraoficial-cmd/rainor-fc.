@@ -91,3 +91,7 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+---
+banderas.woff2: "Twemoji Country Flags" (paquete country-flag-emoji-polyfill, licencia MIT). Gráficos de banderas de Twemoji, de Twitter, Inc. y colaboradores, con licencia CC-BY 4.0: https://creativecommons.org/licenses/by/4.0/

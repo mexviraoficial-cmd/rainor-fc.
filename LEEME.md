@@ -11,7 +11,7 @@ En GitHub: abre el archivo, presiona el lápiz, cambia solo lo que va entre comi
 - Puedes poner varios torneos. El que ya empezó se quita solo de "Próximo".
 
 ## datos/grupos.json
-- `jugadores`: los 4 nombres de jugador del grupo.
+- `jugadores`: los 4 equipos (o jugadores) del grupo. Puedes poner la bandera en emoji antes del nombre, como `"🇲🇽 México"`.
 - `marcadores`: goles de cada partido, como `"2-1"`. Vacío significa sin jugar.
 - El orden siempre es: 1 vs 2, 3 vs 4, 1 vs 3, 2 vs 4, 1 vs 4, 2 vs 3.
 - El apartado de partidos muestra los que faltan por jugar.
