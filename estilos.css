@@ -123,20 +123,20 @@ header .sig{justify-self:end}header .b{justify-self:end;min-height:46px;padding:
 /* Video de fondo en Comunidad */
 .cab-video{position:relative;overflow:hidden;border-radius:var(--r);padding:clamp(64px,8vw,130px) 20px;background:#04050a;isolation:isolate}
 .fondo-v{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#06071a}
-.fondo-v i{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;filter:blur(60px);opacity:.7}
+.fondo-v i{position:absolute;width:50%;aspect-ratio:1;border-radius:50%;filter:blur(50px);opacity:1}
 .fondo-v i:nth-child(1){background:#5865f2;left:-8%;top:-30%}
-.fondo-v i:nth-child(2){background:#25f4ee;left:22%;top:40%;width:34%;opacity:.45}
-.fondo-v i:nth-child(3){background:#fe2c55;left:52%;top:-25%;width:36%;opacity:.55}
+.fondo-v i:nth-child(2){background:#25f4ee;left:22%;top:35%;width:38%;opacity:.8}
+.fondo-v i:nth-child(3){background:#fe2c55;left:50%;top:-25%;width:40%;opacity:.9}
 .fondo-v i:nth-child(4){background:#dd2a7b;right:-10%;top:30%}
 .fondo-v i:nth-child(5){background:#1f3fff;left:30%;top:-45%;width:40%}
-.fondo-v::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 80% at 50% 50%,#05060888,#050608cc)}
+.fondo-v::after{content:"";position:absolute;inset:0;background:radial-gradient(45% 55% at 50% 50%,#05060899,#05060822 100%)}
 .anim .fondo-v i{animation:deriva 14s ease-in-out infinite alternate}.anim .fondo-v i:nth-child(2){animation-duration:11s;animation-direction:alternate-reverse}.anim .fondo-v i:nth-child(3){animation-duration:16s}.anim .fondo-v i:nth-child(4){animation-duration:12s;animation-direction:alternate-reverse}.anim .fondo-v i:nth-child(5){animation-duration:18s}
 .cab-video .baj{color:#d7d9df}
 
 /* Fondos animados con el color de cada red */
 .red-c{isolation:isolate}.red-c>*{position:relative;z-index:1}
-.red-c::after{content:"";position:absolute;inset:-30%;z-index:0;opacity:.45;transition:opacity .4s;pointer-events:none;filter:blur(28px)}
-.red-c:hover::after{opacity:.8}
+.red-c::after{content:"";position:absolute;inset:-30%;z-index:0;opacity:.7;transition:opacity .4s;pointer-events:none;filter:blur(28px)}
+.red-c:hover::after{opacity:1}
 .dc::after{background:radial-gradient(35% 35% at 30% 70%,#5865f2,transparent 70%),radial-gradient(30% 30% at 75% 30%,#1f3fff,transparent 70%)}
 .tk::after{background:radial-gradient(30% 30% at 30% 35%,#25f4ee,transparent 70%),radial-gradient(30% 30% at 70% 70%,#fe2c55,transparent 70%)}
 .yt::after{background:radial-gradient(38% 38% at 65% 60%,#ff0033,transparent 70%),radial-gradient(25% 25% at 25% 30%,#ff5a36,transparent 70%)}
