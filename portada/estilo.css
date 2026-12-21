@@ -236,7 +236,7 @@ html{overflow-x:clip}
 .hp-cuenta .reloj--portada{justify-content:flex-start}
 .hp-fecha{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0;color:#c9ccd6;font-size:16px}
 .hp-fecha .chip{font-size:12px}
-@media (max-width:719px){
+@media (max-width:719px),(orientation:portrait) and (max-width:1100px){
   .esp .e-hero--premio{height:auto;min-height:0;display:block;padding-top:8px}
   .e-hero--premio .hp-arte{position:relative;height:230px;margin-bottom:4px}
   .e-hero--premio .hp-pase{right:auto;left:50%;top:0;width:190px;transform:translateX(-50%)}
@@ -262,3 +262,20 @@ html{overflow-x:clip}
 .lu-nick{font-family:Gaming,Archivo,sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,52px);line-height:1.05;margin:6px 0 4px;overflow-wrap:anywhere}
 .lu-dato{color:var(--suave);font-size:15px;margin:0}
 @media (max-width:719px){.esp .lu{flex-basis:23%}.esp .lu[aria-pressed=true]{transform:scale(1.22)}.esp .lu-fila{padding-top:9%}}
+/* Portada: el arte se mide por la altura, así cabe completo en pantallas bajas */
+.e-hero--premio .hp-arte{container-type:size}
+.e-hero--premio .hp-arte img{width:auto}
+.e-hero--premio .hp-arte .hp-pase{width:auto;height:min(72cqh,500px);top:5cqh;right:11cqw}
+.e-hero--premio .hp-arte .hp-boleto{width:auto;height:min(38cqh,264px);top:13cqh;right:calc(11cqw + min(72cqh,500px)*.72)}
+.e-hero--premio .hp-arte .hp-fichas{width:auto;height:min(24cqh,166px);bottom:15cqh;right:5cqw}
+@media (max-width:719px),(orientation:portrait) and (max-width:1100px){
+  .e-hero--premio .hp-arte .hp-pase{height:210px;top:0;right:auto}
+  .e-hero--premio .hp-arte .hp-boleto{height:112px;top:34px;right:auto}
+  .e-hero--premio .hp-arte .hp-fichas{height:100px;bottom:0;right:2%}
+}
+@media (min-width:720px) and (max-width:1100px) and (orientation:landscape){
+  .e-hero--premio .hp-texto{max-width:54%}
+  .e-hero--premio .hp-arte .hp-boleto{display:none}
+  .e-hero--premio .hp-arte .hp-pase{height:min(66cqh,48cqw);right:4cqw}
+  .e-hero--premio .hp-arte .hp-fichas{height:min(20cqh,13cqw);right:1cqw;bottom:16cqh}
+}
