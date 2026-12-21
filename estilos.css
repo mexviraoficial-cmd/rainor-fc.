@@ -173,6 +173,15 @@ header .sig{justify-self:end}header .b{justify-self:end;min-height:46px;padding:
 @media(max-width:1000px){.avisos{grid-template-columns:1fr}}
 @media(max-width:520px){.aviso-k{grid-template-columns:1fr}.aviso-k>img{height:170px}}
 
+/* Canal de WhatsApp de FC Mobile */
+.wa{display:flex;align-items:center;gap:22px;padding:22px 26px;margin-bottom:var(--g);border:1px solid #25d36655;background:linear-gradient(100deg,#0b2a1a,var(--carta) 60%);transition:transform .35s var(--ease),border-color .3s,box-shadow .35s}
+.wa:hover{transform:translateY(-3px);border-color:#25d366;box-shadow:0 18px 40px -22px #25d366aa}
+.wa-ic{flex:none;display:grid;place-items:center;width:62px;height:62px;border-radius:16px;background:#25d366;color:#fff}
+.anim .wa-ic{animation:late-v 2.2s ease-out infinite}@keyframes late-v{0%{box-shadow:0 0 0 0 #25d366aa}80%,100%{box-shadow:0 0 0 12px #25d36600}}
+.wa>div{flex:1}.wa-t{font-weight:750;font-size:19px}.wa>div p:last-child{color:var(--suave);font-size:15px;margin-top:2px}
+.wa-b{flex:none;background:#25d366;color:#04150b}.wa:hover .wa-b{background:#fff;color:#04150b}
+@media(max-width:720px){.wa{flex-wrap:wrap;gap:14px;padding:18px}.wa-b{width:100%}}
+
 /* Noticias */
 .filtros{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:var(--g)}.filtros button{padding:10px 18px;border-radius:99px;background:var(--carta);font-weight:600;font-size:15px;transition:background .2s,color .2s}.filtros button:hover{background:var(--linea)}.filtros [aria-pressed=true],.filtros button[aria-pressed=true]:hover{background:#fff;color:var(--negro)}
 .nots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);transition:opacity .22s}.nots.sale{opacity:0}
