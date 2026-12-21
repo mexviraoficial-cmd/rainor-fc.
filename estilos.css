@@ -563,3 +563,17 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
 .red-c.yt>.rc-img{width:200%;max-width:none;object-position:0 50%}
 .red-c.ig>.rc-img{object-position:60% 50%}
 .red-c.yt>.rc-img{width:280%}
+/* Retos en TikTok: portadas de los videos de retos como pantallas de celular en abanico */
+.dos .retos-f{position:absolute;z-index:0;right:clamp(20px,6%,72px);top:8%;height:76%;aspect-ratio:1.1;pointer-events:none}
+.dos .rf{position:absolute;bottom:0;height:86%;aspect-ratio:9/16;width:auto;object-fit:cover;border-radius:16px;border:2px solid #ffffff33;box-shadow:0 28px 60px -20px #000;background:#0b0c11;transition:transform .35s var(--ease)}
+.dos .rf2{left:50%;height:100%;z-index:3;transform:translateX(-50%)}
+.dos .rf1{left:0;z-index:1;transform:rotate(-8deg);transform-origin:bottom right}
+.dos .rf3{right:0;z-index:1;transform:rotate(8deg);transform-origin:bottom left}
+.dos:hover .rf2{transform:translateX(-50%) scale(1.03)}
+.dos>:not(.retos-f){position:relative;z-index:2}
+@media(max-width:720px){
+  .dos{min-height:520px}
+  .dos .retos-f{right:50%;transform:translateX(50%);top:20px;height:56%}
+  .dos:hover .rf2{transform:translateX(-50%)}
+}
+@media(max-width:720px){.dos .retos-f{height:50%}}
