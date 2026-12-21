@@ -164,6 +164,15 @@ header .sig{justify-self:end}header .b{justify-self:end;min-height:46px;padding:
 .evs.pasados .ev .ev-f{inset:0 0 auto 0;width:100%;height:clamp(150px,13vw,190px);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
 @media(max-width:720px){.evs .ev{padding-top:200px}.evs .ev>*:not(.ev-f){max-width:none}.evs .ev .ev-f{inset:0 0 auto 0;width:100%;height:190px;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}}
 
+/* Avisos de Rainor FC en Torneos */
+.avisos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
+.aviso-k{display:grid;grid-template-columns:38% 1fr;border:1px solid var(--linea);transition:transform .35s var(--ease),border-color .3s}.aviso-k:hover{transform:translateY(-4px);border-color:#3a3d49}
+.aviso-k>img{position:static;width:100%;height:100%;min-height:170px;object-fit:cover}
+.aviso-k>div{padding:20px 22px;display:flex;flex-direction:column;gap:8px}.aviso-k .me{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--suave)}.aviso-k .chip{padding:5px 11px;font-size:12px}.aviso-k h4{font-size:19px;font-weight:700;line-height:1.25;margin:0}.aviso-k p:last-child{color:var(--suave);font-size:15px}
+.avisos-c[hidden]{display:none}
+@media(max-width:1000px){.avisos{grid-template-columns:1fr}}
+@media(max-width:520px){.aviso-k{grid-template-columns:1fr}.aviso-k>img{height:170px}}
+
 /* Noticias */
 .filtros{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:var(--g)}.filtros button{padding:10px 18px;border-radius:99px;background:var(--carta);font-weight:600;font-size:15px;transition:background .2s,color .2s}.filtros button:hover{background:var(--linea)}.filtros [aria-pressed=true],.filtros button[aria-pressed=true]:hover{background:#fff;color:var(--negro)}
 .nots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);transition:opacity .22s}.nots.sale{opacity:0}

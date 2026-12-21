@@ -32,12 +32,13 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
     navs.forEach(a => { const ok = a.getAttribute('href') === '#' + hash; a.classList.toggle('aqui', ok); ok ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
     if (destino && destino !== p) requestAnimationFrame(() => destino.scrollIntoView({ behavior: calma.matches ? 'auto' : 'smooth', block: 'start' }));
     else scrollTo({ top: 0, behavior: 'instant' });
-    history.replaceState(null, '', hash === 'inicio' ? location.pathname : '#' + hash);
+    history.replaceState(null, '', destino && destino !== p && destino.id ? '#' + destino.id : hash === 'inicio' ? location.pathname + location.search : '#' + hash);
   };
   /* Busca en qué apartado está lo que se pidió */
   const ve = h => { if (!h || h === 'inicio' || h === 'contenido') return ['portada', null]; const el = document.getElementById(h); const p = el?.closest('.panel'); return p ? [p.id, el] : null; };
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; if (a.classList.contains('arriba')) { e.preventDefault(); scrollTo({ top: 0, behavior: calma.matches ? 'auto' : 'smooth' }); return; } const r = ve(a.getAttribute('href').slice(1)); if (!r) return; e.preventDefault(); menu(false); abrir(r[0], r[1]); });
   const r = ve(location.hash.slice(1)) || ['portada', null]; abrir(r[0], r[1]);
+  addEventListener('hashchange', () => { const r = ve(location.hash.slice(1)); if (r) abrir(r[0], r[1]); });
 }
 
 /* Portada: se desliza con el dedo, el mouse, los puntos o las flechas, y avanza sola */
@@ -59,7 +60,7 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
 
 /* Datos: si un archivo tiene un error, lo demás sigue funcionando */
 const lee = n => fetch('datos/' + n + '.json', { cache: 'no-cache' }).then(r => r.json()).catch(e => (console.error('Revisa datos/' + n + '.json:', e.message), null));
-const [torneos, grupos, campeones, videos, eventos, noticias] = await Promise.all(['torneos', 'grupos', 'campeones', 'videos', 'eventos', 'noticias'].map(lee));
+let [torneos, grupos, campeones, videos, eventos, noticias] = await Promise.all(['torneos', 'grupos', 'campeones', 'videos', 'eventos', 'noticias'].map(lee));
 
 /* Campeones, cifras y salón de la fama */
 if (campeones?.length) {
@@ -141,6 +142,10 @@ if (eventos) {
 
 /* Noticias al estilo de EA: imagen arriba, etiqueta, fecha, título y resumen. Abren la nota original */
 if (noticias?.length) {
+  /* Los avisos de Rainor FC van en Torneos; lo demás, en Eventos y noticias */
+  const esAviso = n => n.categoria === 'Rainor FC', AV = noticias.filter(esAviso);
+  if (AV.length) { $('[data-avisos-c]').hidden = false; $('[data-avisos]').innerHTML = AV.map((n, i) => { const loc = FOTOS.includes(n.imagen) ? n.imagen : FOTOS[i % FOTOS.length], ext = /^https?:/.test(n.enlace || ''); return `<a class="k aviso-k" href="${esc(n.enlace || '#torneos')}"${ext ? ' target="_blank" rel="noopener"' : ''}><img src="${esc(n.imagen_url || `img/${loc}-900.webp`)}" alt="" loading="lazy"><div><p class="me"><span class="chip on">Aviso</span>${n.fecha ? `<time datetime="${esc(n.fecha)}">${dia(hora(n.fecha))}</time>` : ''}</p><h4>${esc(n.titulo)}</h4><p>${esc(n.resumen || '')}</p></div></a>`; }).join(''); }
+  noticias = noticias.filter(n => !esAviso(n));
   const N = [...noticias].sort((a, b) => (hora(b.fecha) ?? 0) - (hora(a.fecha) ?? 0)), cats = ['Todas', ...new Set(N.map(n => n.categoria).filter(Boolean))], VER = 8;
   const fechaL = f => hora(f).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
   $('[data-noticias]').innerHTML = N.map((n, i) => { const ext = /^https?:/.test(n.enlace || ''), loc = FOTOS.includes(n.imagen) ? n.imagen : FOTOS[i % FOTOS.length];
@@ -157,6 +162,9 @@ if (noticias?.length) {
   muestra();
   N.slice(0, 4).forEach(n => vivos.push({ titulo: n.titulo, enlace: '#noticias', etiqueta: n.categoria }));
 }
+
+/* Si el enlace apunta a una parte dentro de un apartado (como #noticias), bajar ahí cuando ya cargaron los datos */
+{ const h = location.hash.slice(1), el = h && document.getElementById(h); if (el && !el.classList.contains('panel') && !el.closest('[hidden]')) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' })); }
 
 /* Cinta de lo último */
 {

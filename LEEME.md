@@ -34,7 +34,7 @@ La página marca solos los eventos "En curso" y "Próximamente", y quita los que
 
 ## datos/noticias.json
 - `fecha`: así: `"2026-12-17"`. Si la dejas vacía, la noticia va al final.
-- `categoria`: "FC Mobile", "Rainor FC" o "Comunidad". Los filtros salen de aquí.
+- `categoria`: "Noticias" o "Actualizaciones" para las de FC Mobile (salen en Eventos y noticias, y los filtros salen de aquí). Usa "Rainor FC" para avisos del torneo: esos salen en el apartado Torneos, en "Avisos".
 - `titulo`, `resumen` y `enlace` (una página o un apartado como `"#campeones"`).
 - `imagen` (opcional): corona, equipo, red, duelo, celular, pase o reto.
 - `imagen_url` (opcional): dirección de una imagen de internet, como la de la noticia oficial. Pon también `credito` con de quién es. Si no carga, se usa `imagen`.
