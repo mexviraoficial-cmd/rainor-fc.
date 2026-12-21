@@ -10,7 +10,6 @@ const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const G = !calma && window.gsap && window.ScrollTrigger ? window.gsap : null;
 const DISCORD = 'https://discord.gg/4aphfzBJG';
 const EN_VIVO = 'https://www.youtube.com/@rainorfcfutbol/live';
@@ -26,7 +25,11 @@ const [torneos, campeones, videos] = await Promise.all(['torneos', 'campeones', 
 
 /* ---------- 2. PINTAR ---------- */
 const FOTOS = ['duelo', 'corona', 'reto', 'pase', 'celular', 'red'];
-const foto = (n, sizes) => `<img src="img/${n}-900.webp" srcset="img/${n}-900.webp 900w,img/${n}.webp 1600w" sizes="${sizes}" width="900" height="590" loading="lazy" decoding="async" draggable="false" alt="">`;
+const foto = (n, sizes) => `<img src="img/${n}-900.webp" srcset="img/${n}-480.webp 480w,img/${n}-900.webp 900w,img/${n}.webp 1600w" sizes="${sizes}" width="900" height="590" loading="lazy" decoding="async" draggable="false" alt="">`;
+/* Ilustración del campeón (la misma de Torneos recientes); si no carga, foto del sitio */
+const retrato = (c, n) => c.ilustracion
+  ? `<img class="ilu" src="${esc(c.ilustracion)}" width="900" height="1200" loading="lazy" decoding="async" draggable="false" alt="" onerror="this.onerror=null;this.className='';this.removeAttribute('width');this.src='img/${n}-900.webp'">`
+  : foto(n, '(max-width:719px) 50vw, 25vw');
 const conocido = c => c.jugador && c.jugador !== 'Por confirmar';
 
 /* Campeones: los 5 más recientes, sin repetir */
@@ -42,10 +45,8 @@ if (campeones?.length) {
     const titulos = campeones.filter(x => x.jugador === c.jugador).length;
     return `<li class="card">
       <a href="#campeones" aria-label="${esc(c.jugador)}, campeón del torneo ${c.torneo}${titulos > 1 ? `, ${titulos} títulos` : ''}">
-        ${foto(FOTOS[i], i === 0 ? '(max-width:719px) 100vw, 50vw' : '(max-width:719px) 50vw, 25vw')}
+        ${c.ilustracion ? retrato(c, FOTOS[i]) : foto(FOTOS[i], i === 0 ? '(max-width:719px) 100vw, 50vw' : '(max-width:719px) 50vw, 25vw')}
         <span class="card__num">T${c.torneo}</span>
-        <span class="card__pend">Foto [PENDIENTE]</span>
-        <span class="card__velo" aria-hidden="true"></span>
         <span class="card__info">
           <span class="card__nick">${esc(c.jugador)}</span>
           <span class="card__rol"><b>Campeón</b> · Torneo ${c.torneo} · FC Mobile${titulos > 1 ? ` · ${titulos} títulos` : ''}</span>
@@ -128,77 +129,43 @@ document.documentElement.classList.add('e-gsap');
 /* El menú de sitio.js muestra un apartado a la vez: al volver a Inicio se recalculan posiciones */
 new MutationObserver(() => ST.refresh()).observe($('#portada'), { attributes: true, attributeFilter: ['hidden'] });
 
+/* Reglas de movimiento: 200–500 ms, ease-out, una sola vez, cascada de 60 ms como máximo,
+   solo transform y opacity. Sin parallax, sin bucles infinitos y sin efectos de cursor. */
+const D = .45, E = 'power2.out', S = .06;
+
 /* Titulares que suben palabra por palabra */
 $$('.esp [data-palabras]').forEach(h => {
   const txt = h.textContent.trim();
   h.setAttribute('aria-label', txt);
   h.innerHTML = txt.split(/\s+/).map(w => `<span class="msk" aria-hidden="true"><span>${esc(w)}</span></span>`).join(' ');
-  G.from($$('.msk>span', h), { yPercent: 115, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: h, start: 'top 88%' } });
+  G.from($$('.msk>span', h), { yPercent: 100, duration: D, ease: E, stagger: S, scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
 });
 
-/* Barra azul que barre al entrar a cada sección */
-$$('.esp .e-barra').forEach(b => G.from(b, { scaleX: 0, duration: 1.1, ease: 'expo.inOut', scrollTrigger: { trigger: b, start: 'top 92%' } }));
+/* Barra azul y etiqueta que entran al llegar a cada sección */
+$$('.esp .e-barra').forEach(b => G.from(b, { scaleX: 0, duration: D, ease: E, scrollTrigger: { trigger: b, start: 'top 92%', once: true } }));
+$$('.esp .e-eti').forEach(e => G.from(e, { opacity: 0, x: -16, duration: D, ease: E, scrollTrigger: { trigger: e, start: 'top 92%', once: true } }));
 
-/* Etiquetas pequeñas que se dibujan de izquierda a derecha */
-$$('.esp .e-eti').forEach(e => G.fromTo(e, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', clearProps: 'clipPath', duration: 1, ease: 'expo.inOut', scrollTrigger: { trigger: e, start: 'top 92%' } }));
+/* Cinta azul: queda fija (sin bucle infinito); solo el texto repetido llena el ancho */
+{ const riel = $('[data-e-cinta]'); riel.innerHTML += riel.innerHTML; }
 
-/* Hero: parallax de la imagen y el título se aleja al bajar */
-G.to('.e-hero__media img', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.e-hero', start: 'top top', end: 'bottom top', scrub: true } });
-G.to('.e-hero__texto', { yPercent: -18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.e-hero', start: '30% top', end: 'bottom top', scrub: true } });
-
-/* Cinta infinita: acelera con la velocidad del scroll y cambia de sentido */
-{
-  const riel = $('[data-e-cinta]');
-  riel.innerHTML += riel.innerHTML;
-  const loop = G.to(riel, { xPercent: -50, duration: 26, ease: 'none', repeat: -1 });
-  ST.create({ onUpdate: s => {
-    G.to(loop, { timeScale: s.direction * (1 + Math.min(Math.abs(s.getVelocity()) / 400, 6)), duration: .25, overwrite: true });
-    G.to(loop, { timeScale: s.direction, duration: 1, delay: .25, overwrite: false });
-  } });
-}
-
-/* Texto gigante de fondo que se desplaza con el scroll */
-$$('.esp [data-fondo]').forEach((t, i) => G.fromTo(t, { xPercent: i % 2 ? -30 : 0 }, { xPercent: i % 2 ? 0 : -30, ease: 'none', scrollTrigger: { trigger: t.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
-
-/* Tarjetas de campeones: cortina azul que se retira, foto que se acomoda y nickname que sube */
+/* Tarjetas de campeones: aparecen en cascada corta y la imagen se asienta */
 ST.batch('.esp .card', { start: 'top 90%', once: true, onEnter: els => {
-  G.timeline()
-    .from(els, { y: 80, opacity: 0, duration: 1, ease: 'expo.out', stagger: .1, clearProps: 'transform' })
-    .to(els.map(e => $('.card__velo', e)), { scaleY: 0, transformOrigin: 'bottom', duration: .9, ease: 'expo.inOut', stagger: .1 }, .15)
-    .from(els.map(e => $('img', e)), { scale: 1.35, duration: 1.6, ease: 'expo.out', stagger: .1, clearProps: 'transform' }, .4)
-    .from(els.map(e => $('.card__nick', e)), { yPercent: 120, opacity: 0, duration: 1, ease: 'expo.out', stagger: .1, clearProps: 'transform,opacity' }, .7)
-    .from(els.map(e => $('.card__num', e)), { xPercent: -140, duration: .7, ease: 'back.out(2)', stagger: .1 }, .8);
+  G.from(els, { y: 20, opacity: 0, duration: D, ease: E, stagger: S, clearProps: 'transform,opacity' });
+  G.from(els.map(e => $('img', e)), { scale: 1.05, duration: D, ease: E, stagger: S, clearProps: 'transform' });
 } });
-ST.batch('.esp .fila', { start: 'top 92%', once: true, onEnter: els => G.from(els, { x: -40, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08 }) });
-ST.batch('.esp .vid', { start: 'top 92%', once: true, onEnter: els => G.from(els, { x: 120, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08 }) });
+ST.batch('.esp .fila', { start: 'top 92%', once: true, onEnter: els => G.from(els, { y: 16, opacity: 0, duration: D, ease: E, stagger: S, clearProps: 'transform,opacity' }) });
+ST.batch('.esp .vid', { start: 'top 92%', once: true, onEnter: els => G.from(els, { x: 24, opacity: 0, duration: D, ease: E, stagger: S, clearProps: 'transform,opacity' }) });
 
 /* Números que cuentan desde cero */
 $$('[data-e-cuenta]').forEach(e => {
   const n = +e.textContent, o = { v: 0 };
   if (!n) return;
   e.textContent = '0';
-  G.to(o, { v: n, duration: 1.6, ease: 'power3.out', snap: { v: 1 }, onUpdate: () => e.textContent = o.v, scrollTrigger: { trigger: e, start: 'top 95%' } });
+  G.to(o, { v: n, duration: .5, ease: E, snap: { v: 1 }, onUpdate: () => e.textContent = o.v, scrollTrigger: { trigger: e, start: 'top 95%', once: true } });
 });
 
-/* Llamado final: el texto gigante se desliza y el botón entra con rebote */
-G.fromTo('.e-cta__h', { xPercent: 6 }, { xPercent: -4, ease: 'none', scrollTrigger: { trigger: '.e-cta', start: 'top bottom', end: 'bottom top', scrub: true } });
-G.fromTo('.e-cta .btn', { scale: .85, opacity: 0 }, { scale: 1, opacity: 1, duration: 1, ease: 'elastic.out(1,.5)', scrollTrigger: { trigger: '.e-cta .btn', start: 'top 95%' } });
-
-if (mouse) {
-  /* Tarjetas de campeones: se inclinan en 3D siguiendo el mouse */
-  $$('.esp .card').forEach(card => {
-    const rx = G.quickTo(card, 'rotationX', { duration: .6, ease: 'power3.out' }), ry = G.quickTo(card, 'rotationY', { duration: .6, ease: 'power3.out' });
-    G.set(card, { transformPerspective: 900 });
-    card.addEventListener('pointermove', e => { const r = card.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 8); rx(-((e.clientY - r.top) / r.height - .5) * 8); });
-    card.addEventListener('pointerleave', () => { rx(0); ry(0); });
-  });
-  /* Botones magnéticos */
-  $$('.esp [data-iman]').forEach(b => {
-    const x = G.quickTo(b, 'x', { duration: .5, ease: 'power3.out' }), y = G.quickTo(b, 'y', { duration: .5, ease: 'power3.out' });
-    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .3); y((e.clientY - r.top - r.height / 2) * .4); });
-    b.addEventListener('pointerleave', () => G.to(b, { x: 0, y: 0, duration: .8, ease: 'elastic.out(1,.4)' }));
-  });
-}
+/* Llamado final: el botón aparece */
+G.from('.e-cta .btn', { y: 16, opacity: 0, duration: D, ease: E, scrollTrigger: { trigger: '.e-cta .btn', start: 'top 95%', once: true } });
 ST.refresh();
 
 /* ---------- helpers del hero ---------- */
@@ -208,24 +175,9 @@ function partirLetras() {
 function introHero() {
   const quita = () => document.documentElement.classList.remove('e-js');
   if (!G) return quita();
-  /* Telón azul con el escudo que se va en diagonal (solo si se entra por Inicio) */
-  const enInicio = !$('#portada').hidden;
-  const tl = G.timeline({ defaults: { ease: 'expo.out' }, onComplete: quita });
-  let t0 = 0;
-  if (enInicio) {
-    const telon = document.createElement('div');
-    telon.className = 'e-telon'; telon.setAttribute('aria-hidden', 'true');
-    telon.innerHTML = '<img src="img/escudo.png" width="140" height="140" alt="">';
-    document.body.append(telon);
-    G.set(telon, { clipPath: 'polygon(0 0,100% 0,100% 100%,0 100%)' });
-    tl.from($('img', telon), { scale: .6, opacity: 0, duration: .5, ease: 'back.out(2)' }, 0)
-      .to(telon, { clipPath: 'polygon(0 0,100% 0,100% 0%,0 0%)', duration: 1, ease: 'expo.inOut' }, .55)
-      .call(() => telon.remove(), null, 1.6);
-    t0 = .6;
-  }
-  tl.fromTo('.e-hero__media img', { scale: 1.3 }, { scale: 1, duration: 2.2 }, t0)
-    .fromTo('.e-hero__h1 .l', { y: 0, yPercent: 105, rotate: 8 }, { y: 0, yPercent: 0, rotate: 0, duration: 1.2, stagger: .05 }, t0 + .25)
-    .fromTo('.e-hero [data-e-sube]', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, stagger: .12 }, t0 + .65)
-    .fromTo('.e-cinta', { yPercent: 160, rotate: 0 }, { yPercent: 0, rotate: -3, duration: 1.2 }, t0 + .75);
+  G.timeline({ defaults: { ease: 'power2.out', duration: .45 }, onComplete: quita })
+    .fromTo('.e-hero__h1 .l', { y: 0, yPercent: 100 }, { y: 0, yPercent: 0, stagger: .04 }, 0)
+    .fromTo('.e-hero [data-e-sube]', { opacity: 0, y: 16 }, { opacity: 1, y: 0, stagger: .06 }, .15)
+    .fromTo('.e-cinta', { opacity: 0, y: 16 }, { opacity: 1, y: 0 }, .25);
 }
 })();

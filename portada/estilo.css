@@ -110,7 +110,6 @@ html{overflow-x:clip}
 .esp .card__rol b{color:var(--azul-t)}
 .esp .card:first-child .card__nick{font-size:clamp(3rem,14vw,8rem)}
 .esp .card__velo{display:none;position:absolute;inset:0;z-index:4;background:var(--azul);transform-origin:top;pointer-events:none}
-.e-gsap .esp .card__velo{display:block}
 @media (min-width:720px){
   .esp .e-lista{grid-template-columns:repeat(4,1fr)}
   .esp .card{aspect-ratio:4/5}
@@ -121,8 +120,6 @@ html{overflow-x:clip}
   .esp .card__rol{opacity:0;transform:translateY(12px);transition:opacity .4s var(--ease),transform .5s var(--ease)}
   .esp .card:hover img,.esp .card:focus-within img{transform:scale(1.12);filter:none}
   .esp .card:hover .card__rol,.esp .card:focus-within .card__rol{opacity:1;transform:none}
-  .esp .card:not(:first-child):hover .card__nick,.esp .card:not(:first-child):focus-within .card__nick{font-size:clamp(2.4rem,4.6vw,5.25rem)}
-  .esp .card:first-child:hover .card__nick,.esp .card:first-child:focus-within .card__nick{font-size:clamp(3.5rem,9vw,11rem)}
 }
 .esp .card a:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 
@@ -192,3 +189,32 @@ html{overflow-x:clip}
   .esp .card img,.esp .vid__img img{transform:none!important}
   .esp .e-fondo-txt{display:none}
 }
+
+/* =====================================================================
+   AJUSTE DE IMÁGENES Y MOVIMIENTO (dic 2026)
+   ===================================================================== */
+/* Espacio entre bloques: 40 px celular / 72 px computadora (antes hasta 320 px) */
+.esp .e-sec{padding:calc(var(--aire) / 2) 0}
+.esp .e-roster{padding-top:calc(var(--aire) + 8px)}
+/* Portada: sin parallax; la foto ocupa su caja exacta */
+.esp .e-hero__media img{height:100%;object-position:50% 40%}
+.esp .e-hero__media picture{display:block;height:100%}
+/* En celular la portada ocupa ~62 % de la pantalla para que asome lo siguiente */
+@media (max-width:719px){.esp .e-hero{height:62svh;min-height:430px}.esp .e-hero__media img{object-position:50% 30%}}
+/* Cinta azul fija (sin bucle infinito) */
+.esp .e-cinta__riel{animation:none}
+.esp .fila__fecha .vivo,.esp .e-pista span{animation:none}
+.esp .vid a:hover .vid__play::before,.esp .vid a:focus-visible .vid__play::before{animation:none}
+/* Videos: sin imagen de fondo pesada detrás de cada portada */
+.esp .vid__img{background-image:none}
+.esp .vid a:hover .vid__img img,.esp .vid a:focus-visible .vid__img img{transform:scale(1.04)}
+.esp .vid a:hover .vid__play{transform:scale(1.04)}
+/* Campeones: ilustración enfocada en la cara, zoom leve y sin cambiar el tamaño del texto */
+.esp .card img{transform:none;transition:transform .45s var(--ease),filter .45s var(--ease)}
+.esp .card img.ilu{object-position:50% 18%;filter:none}
+.esp .card__nick{transition:none}
+@media (hover:hover) and (pointer:fine){
+  .esp .card:hover img,.esp .card:focus-within img{transform:scale(1.04)}
+}
+/* Celular: la figura 19 queda a la derecha y el lado del texto se oscurece para leer bien el título */
+@media (max-width:719px){.esp .e-hero__media::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,6,8,.72),rgba(5,6,8,.25) 55%,transparent 75%)}}

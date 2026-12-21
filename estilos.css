@@ -384,3 +384,37 @@ html.anim .rev.zoom{transform:scale(.94)}html.anim .rev.zoom.vis{transform:none}
 /* Letra gaming en los títulos de los videos */
 .vids a{font-family:Gaming,Archivo,sans-serif;font-weight:700;font-size:18px;letter-spacing:.01em;line-height:1.2}
 .vids .vplay{left:auto;top:auto;right:12px;bottom:12px;margin:0;width:46px;height:46px}.vids .vplay svg{width:18px;height:18px}
+
+/* =====================================================================
+   AJUSTE DE IMÁGENES Y MOVIMIENTO (dic 2026)
+   · Espacio entre secciones: 40 px en celular → 72 px en computadora.
+   · Contenedor de 1440 px; portada y llamado final siguen a todo el ancho.
+   · Animaciones de 200–500 ms con ease-out, solo transform y opacity,
+     una vez por elemento. Sin bucles infinitos ni efectos de cursor.
+   ===================================================================== */
+:root{--aire:clamp(40px,5.6vw,72px)}
+main{max-width:1440px}
+/* Aparición al bajar: 20 px y menos de medio segundo */
+html.anim .rev{transform:translateY(20px);transition:opacity .45s var(--ease) var(--d,0s),transform .45s var(--ease) var(--d,0s)}
+html.anim .rev.zoom{transform:translateY(16px) scale(.98)}
+/* Sin animaciones infinitas: los adornos quedan fijos */
+.vivo-tag::before,.chip.on::before,.anim .espera i::before,.anim .espera i span,.anim .espera i::after,.anim .pase::before,.anim .premio-arte .pp,.anim .premio-arte .pb,.anim .premio-arte .pf,.anim .cab-img .fd-img,.anim .cab-ucl .estrellas,.anim .wa-ic,.anim .fondo-v i,.anim .fondo-v .lado,.anim .red-c::after{animation:none}
+.espera i span{opacity:.6}.espera i::after{opacity:.35}
+/* Transición del carrusel de destacados: zoom leve y corto */
+.anim .vivo .s>img{transform:scale(1.04);transition:transform .5s var(--ease)}
+/* Zoom al pasar el cursor: máximo 1.04 */
+.ev:hover .ev-f{transform:scale(1.04)}
+.nt:hover .im img{transform:scale(1.04)}
+.tri .k.ilu:hover>.ilu-img{transform:scale(1.04)}
+/* Color de fondo mientras carga cada imagen */
+.nt .im,.vids .k,.aviso-k,.tri .k,.cab-img,.ev{background-color:var(--carta)}
+/* Avisos: si hay uno solo, ocupa la fila completa (sin hueco a la derecha) */
+.avisos:has(>.aviso-k:only-child){grid-template-columns:1fr}
+.avisos>.aviso-k:only-child{grid-template-columns:minmax(220px,34%) 1fr}
+.avisos>.aviso-k:only-child>img{min-height:200px;max-height:300px}
+@media(max-width:520px){.avisos>.aviso-k:only-child{grid-template-columns:1fr}.avisos>.aviso-k:only-child>img{aspect-ratio:16/9;height:auto;min-height:0}}
+/* Champions, formato: sin tarjeta suelta en la última fila */
+@media(max-width:1240px){.formato{grid-template-columns:repeat(6,minmax(0,1fr))}.formato li{grid-column:span 2}.formato li:nth-child(-n+2){grid-column:span 3}}
+@media(max-width:720px){.formato{grid-template-columns:1fr 1fr}.formato li,.formato li:nth-child(-n+2){grid-column:auto}.formato li:last-child:nth-child(odd){grid-column:1/-1}}
+/* Reducir movimiento: nada se anima */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
