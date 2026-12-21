@@ -577,3 +577,4 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
   .dos:hover .rf2{transform:translateX(-50%)}
 }
 @media(max-width:720px){.dos .retos-f{height:50%}}
+@media(min-width:721px){.dos .retos-f{right:clamp(16px,4%,48px);height:72%;aspect-ratio:1.02;top:10%}}
