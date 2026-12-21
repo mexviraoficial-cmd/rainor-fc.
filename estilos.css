@@ -128,6 +128,31 @@ header .sig{justify-self:end}header .b{justify-self:end;min-height:46px;padding:
 .con-fondo .desliza td:nth-child(2),.con-fondo .desliza th:nth-child(2){background:transparent}
 @media(max-width:720px){.con-fondo .desliza td:nth-child(2),.con-fondo .desliza th:nth-child(2){background:#101116}}
 
+/* Champions */
+.cab-ucl{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r);padding:clamp(56px,7vw,110px) 20px;background:radial-gradient(70% 120% at 50% 0,#1d2a8f,#0a1050 45%,#04061e)}
+.cab-ucl .estrellas{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(1.5px 1.5px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#cfd6ff,transparent),radial-gradient(2px 2px at 55% 30%,#fff,transparent),radial-gradient(1px 1px at 75% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 25%,#cfd6ff,transparent),radial-gradient(1px 1px at 20% 85%,#fff,transparent),radial-gradient(1.5px 1.5px at 65% 85%,#fff,transparent),radial-gradient(1px 1px at 45% 50%,#cfd6ff,transparent);background-size:340px 220px;opacity:.8}
+.anim .cab-ucl .estrellas{animation:brilla 4s ease-in-out infinite alternate}@keyframes brilla{from{opacity:.45}to{opacity:1}}
+.cab-ucl::after{content:"";position:absolute;width:420px;aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;z-index:-1;border-radius:50%;border:1px solid #ffffff22;box-shadow:0 0 0 60px #ffffff05,0 0 0 130px #ffffff04}
+.formato{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);margin:var(--g) 0}
+.formato li{background:var(--carta);border-radius:var(--r);padding:20px 22px;border-top:3px solid var(--linea)}.formato b{display:block;font-stretch:125%;font-weight:850;font-size:clamp(24px,2.2vw,36px);line-height:1.1}.formato span{color:var(--suave);font-size:15px}
+.formato .z1{border-color:var(--azul)}.formato .z2{border-color:#8e9cff}.formato .z3{border-color:#5a5d68}
+.camino{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:clamp(32px,3vw,48px);counter-reset:c}
+.camino li{display:flex;align-items:center;gap:10px;font-weight:700;padding:10px 18px;border-radius:99px;background:var(--carta);border:1px solid var(--linea)}.camino li:not(:last-child)::after{content:"→";color:var(--suave);margin-left:4px}.camino .fin{background:var(--azul);border-color:var(--azul)}
+.ucl-g{display:grid;grid-template-columns:1.5fr 1fr;gap:var(--g);align-items:start}
+.ucl-g>.k,.ucl-lado>.k{padding:clamp(18px,2vw,28px)}.ucl-lado{display:grid;gap:var(--g)}
+.sub0{font-size:clamp(18px,1.4vw,22px);margin-bottom:14px}
+.ucl-t table{min-width:540px}.ucl-t td,.ucl-t th{padding-block:10px}
+.ucl-t tr.z1 td:first-child{color:#fff;box-shadow:inset 3px 0 var(--azul)}.ucl-t tr.z2 td:first-child{box-shadow:inset 3px 0 #8e9cff}.ucl-t tr.z3 td{color:#7c8090}.ucl-t tr.z3 td:nth-child(2){color:#a0a3ad}
+.ucl-t tr:nth-child(8) td,.ucl-t tr:nth-child(24) td{border-bottom:2px dashed #3a3d49}
+.ley-z{display:inline-flex;align-items:center;gap:6px;margin-right:16px}.ley-z::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--azul)}.ley-z.z2::before{background:#8e9cff}.ley-z.z3::before{background:#5a5d68}
+.bombos{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}.bom{font-weight:750;color:var(--claro);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}.bombos li{padding:5px 0;border-bottom:1px solid var(--linea);font-size:15px;font-weight:600}
+.jor{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--claro);margin:14px 0 4px}.jor:first-child{margin-top:0}
+.ucl-m li{display:grid;grid-template-columns:1fr 56px 1fr;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px;border-bottom:1px solid var(--linea)}.ucl-m b{text-align:center;color:var(--suave)}.ucl-m b.ya{color:#fff}.ucl-m span:last-child{text-align:right}
+.vacio{color:var(--suave);font-size:15px}
+@media(max-width:1240px){.formato{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px){.ucl-g{grid-template-columns:1fr}}
+@media(max-width:720px){.formato{grid-template-columns:1fr 1fr}.bombos{grid-template-columns:1fr 1fr}}
+
 /* Eventos */
 .evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--g)}
 .ev{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.2vw,36px);min-height:290px;background:linear-gradient(160deg,#10142e,var(--carta) 55%)}

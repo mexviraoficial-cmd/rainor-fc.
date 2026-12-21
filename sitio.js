@@ -60,7 +60,7 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
 
 /* Datos: si un archivo tiene un error, lo demás sigue funcionando */
 const lee = n => fetch('datos/' + n + '.json', { cache: 'no-cache' }).then(r => r.json()).catch(e => (console.error('Revisa datos/' + n + '.json:', e.message), null));
-let [torneos, grupos, campeones, videos, eventos, noticias] = await Promise.all(['torneos', 'grupos', 'campeones', 'videos', 'eventos', 'noticias'].map(lee));
+let [torneos, grupos, campeones, videos, eventos, noticias, ucl] = await Promise.all(['torneos', 'grupos', 'campeones', 'videos', 'eventos', 'noticias', 'champions'].map(lee));
 
 /* Campeones, cifras y salón de la fama */
 if (campeones?.length) {
@@ -117,6 +117,20 @@ if (grupos) {
   bl.forEach((b, i) => b.onclick = () => pinta(L[i])); pinta(L[0]);
   const pend = []; PARES.forEach(([a, b], k) => L.forEach(l => { if (!res(grupos[l].marcadores[k])) pend.push([l, Math.floor(k / 2) + 1, nom(l, a), nom(l, b)]); }));
   $('[data-sigue]').innerHTML = pend.slice(0, 3).map(p => `<li><p>Grupo ${esc(p[0])}, jornada ${p[1]}</p><b>${esc(p[2])}</b><b>${esc(p[3])}</b></li>`).join('') + aviso;
+}
+
+/* Champions: tabla de la fase liga calculada con los marcadores */
+if (ucl?.equipos?.length) {
+  pon('[data-ucl-temp]', ucl.temporada || ''); if (ucl.final) pon('[data-ucl-final]', ucl.final);
+  const T = new Map(ucl.equipos.map((e, i) => [e.nombre, { ...e, i, pj: 0, g: 0, e: 0, d: 0, gf: 0, gc: 0, p: 0 }])), res = m => /^\s*(\d+)\s*-\s*(\d+)\s*$/.exec(m || '');
+  const nombre = n => { const e = T.get(n); return e ? `${e.bandera ? e.bandera + ' ' : ''}${esc(e.nombre)}` : esc(n); };
+  (ucl.partidos || []).forEach(m => { const r = res(m.marcador), A = T.get(m.local), B = T.get(m.visitante); if (!r || !A || !B) return; const x = +r[1], z = +r[2]; A.pj++; B.pj++; A.gf += x; A.gc += z; B.gf += z; B.gc += x; if (x > z) { A.p += 3; A.g++; B.d++; } else if (z > x) { B.p += 3; B.g++; A.d++; } else { A.p++; B.p++; A.e++; B.e++; } });
+  const jug = [...T.values()].some(e => e.pj);
+  const L = [...T.values()].sort((a, b) => jug ? (b.p - a.p || (b.gf - b.gc) - (a.gf - a.gc) || b.gf - a.gf || a.nombre.localeCompare(b.nombre, 'es')) : a.i - b.i);
+  $('[data-ucl-tabla]').innerHTML = L.map((j, i) => { const d = j.gf - j.gc, z = i < 8 ? 'z1' : i < 24 ? 'z2' : 'z3'; return `<tr class="${z}"><td>${i + 1}</td><td>${nombre(j.nombre)}</td><td>${j.pj}</td><td>${j.g}</td><td>${j.e}</td><td>${j.d}</td><td>${j.gf}</td><td>${j.gc}</td><td>${d > 0 ? '+' : ''}${d}</td><td class="pts">${j.p}</td></tr>`; }).join('');
+  const P = (ucl.partidos || []).filter(m => m.local && m.visitante), J = [...new Set(P.map(m => m.jornada || 1))].sort((a, b) => a - b);
+  $('[data-ucl-partidos]').innerHTML = P.length ? J.map(j => `<h4 class="jor">Jornada ${j}</h4><ul class="ucl-m">${P.filter(m => (m.jornada || 1) === j).map(m => { const r = res(m.marcador); return `<li><span>${nombre(m.local)}</span><b${r ? ' class="ya"' : ''}>${r ? r[1] + '-' + r[2] : 'vs'}</b><span>${nombre(m.visitante)}</span></li>`; }).join('')}</ul>`).join('') : '<p class="vacio">Los partidos y resultados aparecen aquí en cuanto se carguen. Avisamos en Discord cuando empiece.</p>';
+  $('[data-ucl-bombos]').innerHTML = [1, 2, 3, 4].map(b => `<div><p class="bom">Bombo ${b}</p><ul>${ucl.equipos.filter(e => e.bombo === b).map(e => `<li>${nombre(e.nombre)}</li>`).join('')}</ul></div>`).join('');
 }
 
 /* Eventos de FC Mobile: activos, próximos y los que terminaron en el último mes */

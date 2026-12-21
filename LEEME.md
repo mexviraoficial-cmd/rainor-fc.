@@ -40,6 +40,12 @@ La página marca solos los eventos "En curso" y "Próximamente", y quita los que
 - `imagen_url` (opcional): dirección de una imagen de internet, como la de la noticia oficial. Pon también `credito` con de quién es. Si no carga, se usa `imagen`.
 La noticia más reciente sale en grande. Las primeras también pasan por la cinta de "Lo último".
 
+## datos/champions.json
+Sección Champions 2026/2027 (formato de fase liga: 36 equipos en una tabla).
+- `equipos`: los 36 equipos de la edición, con su bandera y su bombo. Ya están cargados.
+- `partidos`: agrega cada partido así: `{ "jornada": 1, "local": "PSG", "visitante": "Arsenal", "marcador": "2-1" }`. El nombre debe ser igual al de `equipos`. Deja `"marcador": ""` si todavía no se juega.
+La tabla (puntos, goles, diferencia) se calcula sola. Del 1.º al 8.º van a octavos, del 9.º al 24.º a playoffs y del 25.º al 36.º quedan eliminados.
+
 No subas aquí tu Excel de gastos: este repositorio es público.
 
 ## Bloques estilo esports del Inicio
