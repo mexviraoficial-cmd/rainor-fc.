@@ -51,3 +51,11 @@ No subas aquí tu Excel de gastos: este repositorio es público.
 ## Bloques estilo esports del Inicio
 Están en la carpeta `portada` (`estilo.css`, `app.js` y GSAP en `vendor`). Leen los mismos archivos de `datos`, así que no hay nada extra que actualizar.
 Las fotos de los campeones dicen "Foto [PENDIENTE]": cuando tengas fotos reales, avísame para ponerlas.
+
+## Patrocinadores (datos/patrocinadores.json)
+La franja de patrocinadores no se ve mientras la lista esté vacía. Para mostrarla, agrega a cada uno así:
+`{"nombre": "Marca", "logo": "img/patrocinadores/marca.webp", "enlace": "https://..."}`
+
+## Imágenes creadas con IA (Higgsfield)
+Los pósters de campeones (`ilustracion` en datos/campeones.json), el mosaico de Inicio, los banners de Mundial y Champions,
+4 eventos y las tarjetas de Comunidad se cargan desde Higgsfield. Si alguna no carga, el sitio muestra una foto local.

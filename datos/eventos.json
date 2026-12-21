@@ -19,7 +19,9 @@
     "cuando": "",
     "resumen": "Entra al juego el 25 de diciembre y reclámalo en el calendario de Winter Wonders.",
     "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-winter-wonders",
-    "imagen": "pase"
+    "imagen": "pase",
+    "imagen_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213815_b2c03b2c-90a4-48e6-bd69-6d3921e9398d.779894ad3fc6ce3beaefb9680f28b35623d964de58dde13a571479bf7e93492a.webp",
+    "credito": "Ilustración Rainor FC (IA)"
   },
   {
     "titulo": "Votación del Equipo del Año",
@@ -41,7 +43,9 @@
     "cuando": "Enero de 2027, fecha por confirmar",
     "resumen": "El evento más grande del año, con los mejores jugadores de la temporada elegidos por la comunidad.",
     "enlace": "https://www.ea.com/games/ea-sports-fc/fc-mobile/news/fcm27-toty-voting",
-    "imagen": "corona"
+    "imagen": "corona",
+    "imagen_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213812_ed9b78c7-b549-4164-8221-1d4191beb525.27e82f08d1e02d41720ea589e4bc1fcdd17729bb7b952fbb090eb1af7d8bfdf1.webp",
+    "credito": "Ilustración Rainor FC (IA)"
   },
   {
     "titulo": "UCL Dream V",
@@ -76,7 +80,9 @@
     "cuando": "Empezó el 24 de noviembre",
     "resumen": "Evento de ofertas de fin de noviembre en la tienda del juego.",
     "enlace": "https://www.fifamobileguide.com/events-schedule",
-    "imagen": "celular"
+    "imagen": "celular",
+    "imagen_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213820_708a55f5-980e-4928-818e-05d6f992789d.3d584baba902d4c11c23def00312d21b6cc644bedbf9d8fe38f42e6488a2879f.webp",
+    "credito": "Ilustración Rainor FC (IA)"
   },
   {
     "titulo": "Rivals",
@@ -87,6 +93,8 @@
     "cuando": "Empezó el 19 de noviembre",
     "resumen": "Evento dedicado a las grandes rivalidades del futbol, junto con Stellar: Sagitario.",
     "enlace": "https://www.fifamobileguide.com/events-schedule",
-    "imagen": "duelo"
+    "imagen": "duelo",
+    "imagen_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213820_9720ca23-5cf8-4db1-ba39-8fd3f82cced9.a0ab35bc4c365974ea50488f7000f5c667ae9469bde2e2cc48da6eb5d048970c.webp",
+    "credito": "Ilustración Rainor FC (IA)"
   }
 ]
