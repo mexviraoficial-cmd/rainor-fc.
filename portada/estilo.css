@@ -279,3 +279,11 @@ html{overflow-x:clip}
   .e-hero--premio .hp-arte .hp-pase{height:min(66cqh,48cqw);right:4cqw}
   .e-hero--premio .hp-arte .hp-fichas{height:min(20cqh,13cqw);right:1cqw;bottom:16cqh}
 }
+
+/* Cinta de Inicio discreta: sin fondo azul, texto tenue que avanza despacio */
+.esp .e-cinta{transform:none;background:transparent;margin-top:0;padding:clamp(12px,1.4vw,18px) 0;border-block:1px solid #ffffff12}
+.esp .e-cinta span{font-size:clamp(1.15rem,2.1vw,1.75rem);font-weight:800;color:#ffffff3d}
+.esp .e-cinta i{width:8px;height:8px;background:#4d6bff;clip-path:none;border-radius:2px;opacity:.8}
+.esp .e-cinta .e-cinta__riel,.e-gsap .esp .e-cinta .e-cinta__riel{animation:e-cinta 80s linear infinite}
+.esp .e-cinta:hover .e-cinta__riel{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.esp .e-cinta .e-cinta__riel,.e-gsap .esp .e-cinta .e-cinta__riel{animation:none}}
