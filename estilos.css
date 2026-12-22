@@ -615,3 +615,17 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
 .vk-vistas{position:absolute;z-index:4;right:12px;top:16px;padding:5px 10px;border-radius:999px;background:#050608cc;border:1px solid #ffffff26;font-family:Archivo,sans-serif;font-size:12px;font-weight:800;letter-spacing:.02em;color:#fff;white-space:nowrap}
 @media(max-width:720px){.vk-vistas{right:8px;top:10px;font-size:10px;padding:4px 7px}}
 @media(max-width:720px){.vids .vplay{width:38px;height:38px;right:8px;bottom:8px}.vids .vplay svg{width:15px;height:15px}.vk-txt{bottom:56px}}
+
+/* Carrusel de videos por red */
+.vred-a{margin-left:auto}
+.vred-f{display:flex;gap:8px}
+.vred-f[hidden]{display:none}
+.vf{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff2e;background:#101116;color:#fff;cursor:pointer;transition:background-color .2s,border-color .2s,opacity .2s}
+.vf:disabled{opacity:.3;cursor:default}
+.vf:focus-visible{outline:2px solid #8e9cff;outline-offset:3px}
+@media(hover:hover){.vf:not(:disabled):hover{background:var(--azul,#1f3fff);border-color:var(--azul,#1f3fff)}}
+.vids.carr{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 3 * var(--g,24px)) / 4);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:12px 0 6px;margin-top:-12px}
+.vids.carr::-webkit-scrollbar{display:none}
+.vids.carr>a{scroll-snap-align:start}
+@media(max-width:720px){.vids.carr{grid-auto-columns:calc((100% - 12px) / 2);column-gap:12px}.vf{width:36px;height:36px}.vred{gap:10px}}
+@media(max-width:720px){.vred-t{font-size:16px;gap:8px}.vred-t svg{width:20px;height:20px}.vred-a{font-size:13px}.vred-f{gap:6px}}

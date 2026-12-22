@@ -247,7 +247,23 @@ lee('videos-redes').then(r => {
     fila('TikTok', 'tiktok', 'https://www.tiktok.com/@rainorhols4360', 'Ver perfil', (r.tiktok || []).filter(x => /^\d+$/.test(x.id)), x => `https://www.tiktok.com/@rainorhols4360/video/${x.id}`) +
     fila('Instagram', 'instagram', 'https://www.instagram.com/fcrainor', 'Ver perfil', (r.instagram || []).filter(x => /^[\w-]+$/.test(x.codigo)), x => `https://www.instagram.com/reel/${x.codigo}/`);
   inclina(caja);
+  caja.querySelectorAll('.vids').forEach(carrusel);
 });
+
+/* Carrusel por red: se ven 4 (2 en celular) y las flechas avanzan de página en página */
+const FLECHA = d => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${d ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const carrusel = fila => { if (!fila || fila.dataset.carr) return; fila.dataset.carr = 1; fila.classList.add('carr');
+  const cab = fila.previousElementSibling; if (!cab?.classList.contains('vred')) return;
+  const red = cab.querySelector('.vred-t')?.textContent.trim() || 'videos', nav = document.createElement('div');
+  nav.className = 'vred-f';
+  nav.innerHTML = `<button type="button" class="vf" data-d="-1" aria-label="Videos anteriores de ${red}">${FLECHA(0)}</button><button type="button" class="vf" data-d="1" aria-label="Más videos de ${red}">${FLECHA(1)}</button>`;
+  cab.append(nav);
+  const [a, b] = nav.querySelectorAll('button'), suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const marca = () => { const max = fila.scrollWidth - fila.clientWidth - 2; a.disabled = fila.scrollLeft <= 2; b.disabled = fila.scrollLeft >= max; nav.hidden = max <= 0; };
+  nav.addEventListener('click', e => { const x = e.target.closest('button'); if (x) fila.scrollBy({ left: +x.dataset.d * fila.clientWidth, behavior: suave }); });
+  fila.addEventListener('scroll', marca, { passive: true }); addEventListener('resize', marca, { passive: true }); requestAnimationFrame(marca);
+};
+carrusel($('[data-videos]'));
 
 /* Animación al bajar: cada bloque aparece cuando entra a la pantalla */
 if (anim && 'IntersectionObserver' in window) {
