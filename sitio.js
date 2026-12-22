@@ -95,9 +95,36 @@ if (campeones?.length) {
   const top = Object.entries(cuenta).sort((a, b) => b[1] - a[1] || reales.findLastIndex(c => c.jugador === b[0]) - reales.findLastIndex(c => c.jugador === a[0])), max = top[0]?.[1] || 1;
   const cuales = j => reales.filter(c => c.jugador === j).map(c => c.torneo);
   const ILU = Object.fromEntries(campeones.filter(c => c.ilustracion).map(c => [c.jugador, c.ilustracion]));
-  $('[data-fama]').innerHTML = top.map(([j, v], i) => `<li${i >= 5 ? ' class="extra"' : ''}><span>${i + 1}</span>${ILU[j] ? `<img class="av" src="${esc(ILU[j])}" width="48" height="48" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" onerror="this.remove()">` : '<i class="av"></i>'}<div class="nb"><span>${esc(j)} <small>Torneo${cuales(j).length > 1 ? 's' : ''} ${y(cuales(j))}</small></span><i style="--w:${Math.max(8, v / max * 100)}%;--d:${Math.min(i, 5) * .1}s"></i></div><b>${v}</b></li>`).join('');
+  $('[data-fama]').innerHTML = top.map(([j, v], i) => `<li${i >= 5 ? ' class="extra"' : ''}><span>${i + 1}</span>${ILU[j] ? `<img class="av" src="${esc(ILU[j])}" width="48" height="48" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" onerror="this.onerror=null;this.removeAttribute('src')">` : '<i class="av"></i>'}<div class="nb"><span>${esc(j)} <small>Torneo${cuales(j).length > 1 ? 's' : ''} ${y(cuales(j))}</small></span><i style="--w:${Math.max(8, v / max * 100)}%;--d:${Math.min(i, 5) * .1}s"></i></div><b>${v}</b></li>`).join('');
   const fama = $('.fama'), mas = $('[data-mas]');
   if (top.length > 5) { mas.hidden = false; mas.querySelector('span').textContent = `Ver los ${top.length} campeones`; mas.onclick = () => { const ab = !fama.classList.contains('todos'); fama.classList.toggle('todos', ab); mas.setAttribute('aria-expanded', ab); mas.querySelector('span').textContent = ab ? 'Ver menos' : `Ver los ${top.length} campeones`; if (!ab) fama.scrollIntoView({ behavior: calma.matches ? 'auto' : 'smooth', block: 'nearest' }); }; }
+  /* Trofeo único de cada torneo junto a su campeón */
+  const hayT = typeof TROFEOS !== 'undefined', filas = $$('[data-fama] li');
+  if (hayT && !document.getElementById('trofeos-defs')) document.body.insertAdjacentHTML('afterbegin', TROFEOS.defsTrofeos().replace('<svg ', '<svg id="trofeos-defs" '));
+  const copas = (j, t) => hayT ? `<span class="tr">${cuales(j).map(n => TROFEOS.trofeo(n, t ? `Trofeo del Torneo ${n}` : '')).join('')}</span>` : '';
+  filas.forEach((li, i) => { li.dataset.i = i; li.tabIndex = 0; li.querySelector(':scope>b').insertAdjacentHTML('beforebegin', copas(top[i][0], 1)); });
+  /* Gráfica de pastel: una rebanada por torneo, juntas por campeón; al elegir un campeón (en la lista o en la gráfica) se resalta */
+  const pastel = $('[data-pastel]');
+  if (pastel && top.length) {
+    const total = top.reduce((s, [, v]) => s + v, 0), R = 96, r = 60, C = 100;
+    const pt = (a, d) => `${(C + d * Math.cos(a)).toFixed(2)} ${(C + d * Math.sin(a)).toFixed(2)}`;
+    let k = 0; const trozos = [];
+    top.forEach(([j, v], i) => cuales(j).forEach(n => { const a0 = (k / total - .25) * 2 * Math.PI, a1 = ((k + 1) / total - .25) * 2 * Math.PI; k++;
+      trozos.push(`<path d="M${pt(a0, R)}A${R} ${R} 0 0 1 ${pt(a1, R)}L${pt(a1, r)}A${r} ${r} 0 0 0 ${pt(a0, r)}Z" data-i="${i}" class="${v > 1 ? 'p2' : 'p1'}" style="--d:${(k * .03).toFixed(2)}s"><title>Torneo ${n}: ${esc(j)}</title></path>`); }));
+    const dos = top.filter(([, v]) => v > 1).length;
+    pastel.innerHTML = `<div class="pastel-g"><svg viewBox="0 0 200 200" role="img" aria-label="Títulos por campeón: ${total} torneos, ${top.length} campeones; ${dos} con 2 títulos">${trozos.join('')}</svg><div class="pastel-c" aria-live="polite"></div></div><p class="pastel-l"><span><i class="p2"></i>2 títulos</span><span><i class="p1"></i>1 título</span></p>`;
+    const caja = pastel.querySelector('.pastel-c'), base = `<b>${total}</b><span>torneos<br>${top.length} campeones</span>`;
+    let fijo = null;
+    const elige = i => { pastel.classList.toggle('sel', i != null); pastel.querySelectorAll('path').forEach(p => p.classList.toggle('on', +p.dataset.i === i)); filas.forEach(f => f.classList.toggle('on', +f.dataset.i === i));
+      if (i == null) { caja.innerHTML = base; return; } const [j, v] = top[i];
+      caja.innerHTML = `${copas(j)}<b>${esc(j)}</b><span>${v} de ${total} títulos · ${Math.round(v / total * 100)}%</span>`; };
+    elige(null);
+    const sobre = i => { if (fijo == null) elige(i); }, fuera = () => { if (fijo == null) elige(null); };
+    const toca = i => { fijo = fijo === i ? null : i; elige(fijo); };
+    pastel.querySelectorAll('path').forEach(p => { p.addEventListener('pointerenter', () => sobre(+p.dataset.i)); p.addEventListener('click', () => toca(+p.dataset.i)); });
+    pastel.addEventListener('pointerleave', fuera);
+    filas.forEach(f => { const i = +f.dataset.i; f.addEventListener('pointerenter', () => sobre(i)); f.addEventListener('pointerleave', fuera); f.addEventListener('focus', () => sobre(i)); f.addEventListener('blur', fuera); f.addEventListener('click', () => toca(i)); });
+  }
 }
 
 $$('[data-cuenta]').forEach(b => { if (b.dataset.fin) return; b.dataset.fin = +b.dataset.cuenta || 0; b.textContent = (anim ? 0 : +b.dataset.fin) + (b.dataset.suf || ''); });

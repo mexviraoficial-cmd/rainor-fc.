@@ -67,3 +67,7 @@ La sección Videos muestra los 8 videos más vistos de cada red, sin repetir el 
 - TikTok: el número largo del enlace (tiktok.com/@rainorhols4360/video/NÚMERO) va en `"id"`. TikTok no da su portada a otras páginas, así que se arma una con `"portada"` (líneas grandes, la última en azul), `"chip"` (texto chico), `"fondo"` (celular, corona, duelo, equipo, red o reto) y `"pos"` (qué parte se ve).
 - Instagram: el código del enlace (instagram.com/reel/CÓDIGO/) va en `"codigo"`. La portada real sale sola desde Instagram; si un día no carga, se usa la armada.
 - `"vistas"` es el número que sale arriba a la derecha (se escribe a mano, por ejemplo "1.4 M" o "84 mil").
+
+## Trofeos y gráfica del Salón de la fama
+
+Cada torneo tiene su propio trofeo, dibujado en `trofeos.js` (cambian la copa, las asas, la base, el metal y el emblema, y lleva grabado el número del torneo). Salen junto a cada campeón en "Más títulos" y en el centro de la gráfica de pastel cuando eliges a un campeón. Todo se arma solo con `datos/campeones.json`: al agregar el Torneo 17, su trofeo y su rebanada aparecen solos.
