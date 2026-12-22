@@ -86,7 +86,7 @@ if (campeones?.length && $('[data-e-resultados]')) {
 }
 
 /* Videos del canal en carrusel: portada vertical completa del short */
-if (videos?.length) {
+if (videos?.length && $('[data-e-carrusel]')) {
   $('[data-e-carrusel]').innerHTML = videos.map((v, i) => { const id = encodeURIComponent(v.id); return `<li class="vid">
     <a href="https://www.youtube.com/shorts/${id}" target="_blank" rel="noopener" draggable="false" aria-label="Ver: ${esc(v.titulo)}">
       <span class="vid__img"><img src="https://i.ytimg.com/vi/${id}/oar2.jpg" width="1080" height="1920" loading="lazy" decoding="async" draggable="false" alt="" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'}else this.remove()">
@@ -98,7 +98,7 @@ if (videos?.length) {
 
 /* ---------- 3. INTERACCIÓN ---------- */
 /* Carrusel: se arrastra con el mouse con inercia suave (el dedo usa el scroll nativo) y con flechas */
-{
+if ($('[data-e-carrusel]')) {
   const c = $('[data-e-carrusel]'); let x0 = null, l0 = 0, movio = false, vel = 0, lx = 0, lt = 0, raf = 0;
   const paso = () => $('.vid', c)?.getBoundingClientRect().width + parseFloat(getComputedStyle(c).columnGap || 16) || 300;
   const acomoda = () => { const p = paso(); c.scrollTo({ left: Math.round(c.scrollLeft / p) * p, behavior: calma ? 'auto' : 'smooth' }); setTimeout(() => c.classList.remove('arrastra'), calma ? 0 : 450); };
