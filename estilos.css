@@ -756,3 +756,7 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
 @media(max-width:720px){.cre-info{grid-template-columns:1fr 1fr}}
 .sigue>.pt .liga{white-space:normal;overflow:visible}
 .sigue .pt-ir span::after{content:"→";margin-left:6px}
+
+/* Próximos torneos dentro de Eventos y noticias */
+.torneos-rf{margin-bottom:clamp(8px,2vw,24px)}
+.torneos-rf .t-baj{color:var(--suave);margin:8px 0 var(--g)}
