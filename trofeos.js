@@ -32,8 +32,8 @@ const BASES = [
   (n, m) => `<path d="M21 59h22l4 8H17z" fill="url(#tm-${m})"/><rect x="11" y="67" width="42" height="11" rx="5.5" fill="url(#tb)"/><text x="32" y="75.4" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="7" fill="${METALES[m][1]}">${n}</text>`,
   (n, m) => `<rect x="22" y="59" width="20" height="5" rx="1" fill="url(#tm-${m})"/><path d="M18 64h28l5 7-5 7H18l-5-7z" fill="url(#tb)" stroke="url(#tm-${m})" stroke-width="1.4"/><text x="32" y="74" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="7" fill="${METALES[m][1]}">${n}</text>`
 ];
-const datosTrofeo = n => { const i = (Math.max(1, n | 0) - 1) % 16;
-  return { copa: i % 4, asa: Math.floor(i / 4) % 4, base: (i + Math.floor(i / 4)) % 3, metal: ORDEN[(i * 3) % 8], emblema: (i * 2 + 1) % 5 }; };
+const datosTrofeo = n => { const i = Math.max(1, n | 0) - 1, v = Math.floor(i / 16);
+  return { copa: i % 4, asa: Math.floor(i / 4) % 4, base: (i + Math.floor(i / 4) + v) % 3, metal: ORDEN[(i * 3 + v * 5) % 8], emblema: (i * 2 + 1 + v) % 5 }; };
 const defsTrofeos = () => `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${Object.entries(METALES).map(([k, c]) => `<linearGradient id="tm-${k}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${c[0]}"/><stop offset=".32" stop-color="${c[1]}"/><stop offset=".55" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[3]}"/></linearGradient>`).join('')}<linearGradient id="tb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a3f52"/><stop offset="1" stop-color="#14161f"/></linearGradient></defs></svg>`;
 const trofeo = (n, titulo) => { const d = datosTrofeo(n), [forma, x, y, fondo, ey] = COPAS[d.copa], m = d.metal, oscuro = m === 'obsidiana';
   return `<svg class="trofeo" viewBox="0 0 64 80" role="img" aria-label="${titulo || `Trofeo del Torneo ${n}`}"><ellipse cx="32" cy="78.6" rx="21" ry="1.6" fill="#000" opacity=".45"/>`
