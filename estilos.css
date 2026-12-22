@@ -629,3 +629,9 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
 .vids.carr>a{scroll-snap-align:start}
 @media(max-width:720px){.vids.carr{grid-auto-columns:calc((100% - 12px) / 2);column-gap:12px}.vf{width:36px;height:36px}.vred{gap:10px}}
 @media(max-width:720px){.vred-t{font-size:16px;gap:8px}.vred-t svg{width:20px;height:20px}.vred-a{font-size:13px}.vred-f{gap:6px}}
+
+/* Comunidad: el fondo de cada tarjeta va difuminado y oscuro para que se lea el texto
+   (la capa oscura estaba apagada por la regla .tilt::before) */
+.red-c:has(.rc-img)::before{opacity:1;background:linear-gradient(90deg,#050608eb 0%,#050608cc 55%,#0506088c 100%),linear-gradient(0deg,#050608d9,transparent 65%)}
+.red-c>.rc-img{filter:blur(4px) saturate(.85);transform:scale(1.08)}
+.red-c:hover>.rc-img{transform:scale(1.12)}
