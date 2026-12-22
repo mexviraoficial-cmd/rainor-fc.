@@ -212,6 +212,31 @@ if (ucl?.equipos?.length) {
   $('[data-ucl-tabla]').innerHTML = L.map((j, i) => { const d = j.gf - j.gc, z = i < 8 ? 'z1' : i < 24 ? 'z2' : 'z3'; return `<tr class="${z}"><td>${i + 1}</td><td>${nombre(j.nombre)}</td><td>${j.pj}</td><td>${j.g}</td><td>${j.e}</td><td>${j.d}</td><td>${j.gf}</td><td>${j.gc}</td><td>${d > 0 ? '+' : ''}${d}</td><td class="pts">${j.p}</td></tr>`; }).join('');
   const P = (ucl.partidos || []).filter(m => m.local && m.visitante), J = [...new Set(P.map(m => m.jornada || 1))].sort((a, b) => a - b);
   $('[data-ucl-partidos]').innerHTML = P.length ? J.map(j => `<h4 class="jor">Jornada ${j}</h4><ul class="ucl-m">${P.filter(m => (m.jornada || 1) === j).map(m => { const r = res(m.marcador); return `<li><span>${nombre(m.local)}</span><b${r ? ' class="ya"' : ''}>${r ? r[1] + '-' + r[2] : 'vs'}</b><span>${nombre(m.visitante)}</span></li>`; }).join('')}</ul>`).join('') : '<p class="vacio">Los partidos y resultados aparecen aquí en cuanto se carguen. Avisamos en Discord cuando empiece.</p>';
+  /* Fases eliminatorias: cada botón muestra sus llaves; sin equipos todavía, se ven como "Por definir".
+     Se llenan con datos/champions.json → eliminatorias: { playoffs: [{ local, visitante, marcador }], octavos: [...], ... } */
+  const FASES = {
+    playoffs: { n: 8, t: 'Playoffs', d: '16 equipos: del 9.º al 24.º de la tabla. Los 8 ganadores pasan a octavos.' },
+    octavos: { n: 8, t: 'Octavos de final', d: 'Los 8 primeros de la tabla y los 8 ganadores de los playoffs.' },
+    cuartos: { n: 4, t: 'Cuartos de final', d: 'Los 8 ganadores de octavos.' },
+    semifinales: { n: 2, t: 'Semifinales', d: 'Los 4 ganadores de cuartos.' },
+    final: { n: 1, t: 'Final', d: `El partido por el título${ucl.final ? ` en ${esc(ucl.final)}` : ''}.` }
+  };
+  const caja = $('[data-llaves]'), bFase = $$('.camino [data-fase]');
+  const equipo = n => `<p class="ll-e${n ? '' : ' ll-pd'}"><span class="ll-esc" aria-hidden="true"></span>${n ? nombre(n) : 'Por definir'}</p>`;
+  const verFase = k => {
+    const f = FASES[k], M = (ucl.eliminatorias?.[k] || []);
+    bFase.forEach(b => b.setAttribute('aria-pressed', b.dataset.fase === k ? 'true' : 'false'));
+    caja.className = `llaves llaves--${f.n}`;
+    caja.innerHTML = `<div class="ll-cab"><h3 class="a">${f.t}</h3><p>${f.d}</p></div>` + Array.from({ length: f.n }, (_, i) => { const m = M[i] || {}, r = res(m.marcador);
+      return `<article class="llave" style="--i:${i}"><p class="ll-n">${f.n === 1 ? `Final${ucl.final ? ' · ' + esc(ucl.final) : ''}` : `Llave ${i + 1}`}</p>${equipo(m.local)}<p class="ll-vs">${r ? `${r[1]} - ${r[2]}` : 'vs'}</p>${equipo(m.visitante)}</article>`; }).join('');
+  };
+  bFase.forEach(b => b.addEventListener('click', () => verFase(b.dataset.fase)));
+  verFase('playoffs');
+  /* Goleadores (Bota de oro): se llena con datos/champions.json → goleadores: [{ jugador, equipo, goles }] */
+  const G = (ucl.goleadores || []).filter(g => g.jugador && +g.goles > 0).sort((a, b) => b.goles - a.goles || a.jugador.localeCompare(b.jugador, 'es')).slice(0, 5);
+  $('[data-ucl-goleadores]').outerHTML = G.length
+    ? `<ol class="gol-l">${G.map((g, i) => `<li${i === 0 ? ' class="lider"' : ''}><span class="gol-n">${i + 1}</span><span class="gol-j"><b>${esc(g.jugador)}</b>${g.equipo ? `<small>${nombre(g.equipo)}</small>` : ''}</span><span class="gol-g">${+g.goles}<small>${+g.goles === 1 ? 'gol' : 'goles'}</small></span></li>`).join('')}</ol>`
+    : '<p class="gol-vacio">Aún no hay goles. Aquí verás a los 5 máximos goleadores de la fase liga en cuanto se juegue el primer partido.</p>';
   $('[data-ucl-bombos]').innerHTML = [1, 2, 3, 4].map(b => `<div><p class="bom">Bombo ${b}</p><ul>${ucl.equipos.filter(e => e.bombo === b).map(e => `<li>${nombre(e.nombre)}</li>`).join('')}</ul></div>`).join('');
 }
 

@@ -305,3 +305,15 @@ html{overflow-x:clip}
   .cta-fondo::after{background:linear-gradient(180deg,#050608b8,#0506089e 50%,#0a1450b3)}
 }
 @media (max-width:719px){.e-cta__h .cta-2{font-size:11vw}}
+
+/* ===== Comunidad: Salón de campeones compacto (título a la izquierda, campeones a la derecha) ===== */
+.esp-com .e-roster{padding:clamp(24px,3vw,44px) 0}
+.esp-com .e-titulo{font-size:clamp(2.2rem,4vw,4.2rem)}
+.esp-com .e-cab{margin-bottom:24px}
+.esp-com .e-fondo-txt{font-size:clamp(4rem,11vw,10rem);top:8px}
+@media (min-width:900px){
+  .esp-com .e-roster{display:grid;grid-template-columns:minmax(250px,.72fr) 2fr;grid-template-areas:"cab lu" "enl lu";column-gap:clamp(24px,3vw,56px);align-items:center}
+  .esp-com .e-cab{grid-area:cab;margin:0;align-self:end}
+  .esp-com .e-enlace{grid-area:enl;align-self:start;justify-self:start}
+  .esp-com .lineup{grid-area:lu;margin:0}
+}

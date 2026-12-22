@@ -2,42 +2,194 @@
   "temporada": "2026/2027",
   "final": "Madrid",
   "equipos": [
-    {"nombre": "PSG", "bandera": "🇫🇷", "bombo": 1},
-    {"nombre": "Bayern Múnich", "bandera": "🇩🇪", "bombo": 1},
-    {"nombre": "Real Madrid", "bandera": "🇪🇸", "bombo": 1},
-    {"nombre": "Liverpool", "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "bombo": 1},
-    {"nombre": "Inter", "bandera": "🇮🇹", "bombo": 1},
-    {"nombre": "Manchester City", "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "bombo": 1},
-    {"nombre": "Arsenal", "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "bombo": 1},
-    {"nombre": "Barcelona", "bandera": "🇪🇸", "bombo": 1},
-    {"nombre": "Atlético de Madrid", "bandera": "🇪🇸", "bombo": 1},
-    {"nombre": "Borussia Dortmund", "bandera": "🇩🇪", "bombo": 2},
-    {"nombre": "Roma", "bandera": "🇮🇹", "bombo": 2},
-    {"nombre": "Sporting CP", "bandera": "🇵🇹", "bombo": 2},
-    {"nombre": "Aston Villa", "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "bombo": 2},
-    {"nombre": "Porto", "bandera": "🇵🇹", "bombo": 2},
-    {"nombre": "Manchester United", "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "bombo": 2},
-    {"nombre": "Club Brujas", "bandera": "🇧🇪", "bombo": 2},
-    {"nombre": "Real Betis", "bandera": "🇪🇸", "bombo": 2},
-    {"nombre": "PSV", "bandera": "🇳🇱", "bombo": 2},
-    {"nombre": "Feyenoord", "bandera": "🇳🇱", "bombo": 3},
-    {"nombre": "Lille", "bandera": "🇫🇷", "bombo": 3},
-    {"nombre": "Bodø/Glimt", "bandera": "🇳🇴", "bombo": 3},
-    {"nombre": "Napoli", "bandera": "🇮🇹", "bombo": 3},
-    {"nombre": "RB Leipzig", "bandera": "🇩🇪", "bombo": 3},
-    {"nombre": "Villarreal", "bandera": "🇪🇸", "bombo": 3},
-    {"nombre": "Fenerbahçe", "bandera": "🇹🇷", "bombo": 3},
-    {"nombre": "Shakhtar Donetsk", "bandera": "🇺🇦", "bombo": 3},
-    {"nombre": "Galatasaray", "bandera": "🇹🇷", "bombo": 3},
-    {"nombre": "Slavia Praga", "bandera": "🇨🇿", "bombo": 4},
-    {"nombre": "Slovan Bratislava", "bandera": "🇸🇰", "bombo": 4},
-    {"nombre": "Stuttgart", "bandera": "🇩🇪", "bombo": 4},
-    {"nombre": "AEK Atenas", "bandera": "🇬🇷", "bombo": 4},
-    {"nombre": "LASK", "bandera": "🇦🇹", "bombo": 4},
-    {"nombre": "Como", "bandera": "🇮🇹", "bombo": 4},
-    {"nombre": "Lens", "bandera": "🇫🇷", "bombo": 4},
-    {"nombre": "Viking", "bandera": "🇳🇴", "bombo": 4},
-    {"nombre": "Sabah", "bandera": "🇦🇿", "bombo": 4}
+    {
+      "nombre": "PSG",
+      "bandera": "🇫🇷",
+      "bombo": 1
+    },
+    {
+      "nombre": "Bayern Múnich",
+      "bandera": "🇩🇪",
+      "bombo": 1
+    },
+    {
+      "nombre": "Real Madrid",
+      "bandera": "🇪🇸",
+      "bombo": 1
+    },
+    {
+      "nombre": "Liverpool",
+      "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "bombo": 1
+    },
+    {
+      "nombre": "Inter",
+      "bandera": "🇮🇹",
+      "bombo": 1
+    },
+    {
+      "nombre": "Manchester City",
+      "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "bombo": 1
+    },
+    {
+      "nombre": "Arsenal",
+      "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "bombo": 1
+    },
+    {
+      "nombre": "Barcelona",
+      "bandera": "🇪🇸",
+      "bombo": 1
+    },
+    {
+      "nombre": "Atlético de Madrid",
+      "bandera": "🇪🇸",
+      "bombo": 1
+    },
+    {
+      "nombre": "Borussia Dortmund",
+      "bandera": "🇩🇪",
+      "bombo": 2
+    },
+    {
+      "nombre": "Roma",
+      "bandera": "🇮🇹",
+      "bombo": 2
+    },
+    {
+      "nombre": "Sporting CP",
+      "bandera": "🇵🇹",
+      "bombo": 2
+    },
+    {
+      "nombre": "Aston Villa",
+      "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "bombo": 2
+    },
+    {
+      "nombre": "Porto",
+      "bandera": "🇵🇹",
+      "bombo": 2
+    },
+    {
+      "nombre": "Manchester United",
+      "bandera": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "bombo": 2
+    },
+    {
+      "nombre": "Club Brujas",
+      "bandera": "🇧🇪",
+      "bombo": 2
+    },
+    {
+      "nombre": "Real Betis",
+      "bandera": "🇪🇸",
+      "bombo": 2
+    },
+    {
+      "nombre": "PSV",
+      "bandera": "🇳🇱",
+      "bombo": 2
+    },
+    {
+      "nombre": "Feyenoord",
+      "bandera": "🇳🇱",
+      "bombo": 3
+    },
+    {
+      "nombre": "Lille",
+      "bandera": "🇫🇷",
+      "bombo": 3
+    },
+    {
+      "nombre": "Bodø/Glimt",
+      "bandera": "🇳🇴",
+      "bombo": 3
+    },
+    {
+      "nombre": "Napoli",
+      "bandera": "🇮🇹",
+      "bombo": 3
+    },
+    {
+      "nombre": "RB Leipzig",
+      "bandera": "🇩🇪",
+      "bombo": 3
+    },
+    {
+      "nombre": "Villarreal",
+      "bandera": "🇪🇸",
+      "bombo": 3
+    },
+    {
+      "nombre": "Fenerbahçe",
+      "bandera": "🇹🇷",
+      "bombo": 3
+    },
+    {
+      "nombre": "Shakhtar Donetsk",
+      "bandera": "🇺🇦",
+      "bombo": 3
+    },
+    {
+      "nombre": "Galatasaray",
+      "bandera": "🇹🇷",
+      "bombo": 3
+    },
+    {
+      "nombre": "Slavia Praga",
+      "bandera": "🇨🇿",
+      "bombo": 4
+    },
+    {
+      "nombre": "Slovan Bratislava",
+      "bandera": "🇸🇰",
+      "bombo": 4
+    },
+    {
+      "nombre": "Stuttgart",
+      "bandera": "🇩🇪",
+      "bombo": 4
+    },
+    {
+      "nombre": "AEK Atenas",
+      "bandera": "🇬🇷",
+      "bombo": 4
+    },
+    {
+      "nombre": "LASK",
+      "bandera": "🇦🇹",
+      "bombo": 4
+    },
+    {
+      "nombre": "Como",
+      "bandera": "🇮🇹",
+      "bombo": 4
+    },
+    {
+      "nombre": "Lens",
+      "bandera": "🇫🇷",
+      "bombo": 4
+    },
+    {
+      "nombre": "Viking",
+      "bandera": "🇳🇴",
+      "bombo": 4
+    },
+    {
+      "nombre": "Sabah",
+      "bandera": "🇦🇿",
+      "bombo": 4
+    }
   ],
-  "partidos": []
+  "partidos": [],
+  "goleadores": [],
+  "eliminatorias": {
+    "playoffs": [],
+    "octavos": [],
+    "cuartos": [],
+    "semifinales": [],
+    "final": []
+  }
 }
