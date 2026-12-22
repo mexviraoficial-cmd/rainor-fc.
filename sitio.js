@@ -187,7 +187,18 @@ if (grupos) {
   };
   bl.forEach((b, i) => b.onclick = () => pinta(L[i])); pinta(L[0]);
   const pend = []; PARES.forEach(([a, b], k) => L.forEach(l => { if (!res(grupos[l].marcadores[k])) pend.push([l, Math.floor(k / 2) + 1, nom(l, a), nom(l, b)]); }));
-  $('[data-sigue]').innerHTML = pend.slice(0, 3).map(p => `<li class="pt"><p class="liga"><b>Mundial 2026</b><span> · Grupo ${esc(p[0])}</span></p><p class="cuando">Jornada ${p[1]}</p>${eq(p[2])}${eq(p[3])}</li>`).join('') + aviso;
+  /* Franja de partidos: Mundial, Champions y Torneo de creadores; cada tarjeta lleva a su competencia */
+  const m = pend[0], ir = (h, t) => `<a class="pt-ir" href="${h}" aria-label="${t}"><span>${t}</span></a>`;
+  const ucP = (ucl?.partidos || []).find(x => x.local && x.visitante && !/^\s*\d+\s*-\s*\d+\s*$/.test(x.marcador || ''));
+  const ucE = n => { const e = (ucl?.equipos || []).find(x => x.nombre === n); return eq(e?.bandera ? `${e.bandera} ${n}` : n); };
+  const tarjetas = [
+    m ? `<li class="pt" data-grupo="${esc(m[0])}"><p class="liga"><b>Mundial 2026</b><span> · Grupo ${esc(m[0])}</span></p><p class="cuando">Jornada ${m[1]}</p>${eq(m[2])}${eq(m[3])}${ir('#grupos', 'Ver Mundial')}</li>`
+      : `<li class="pt"><p class="liga"><b>Mundial 2026</b><span> · Grupos</span></p><p class="cuando">Todos los partidos jugados</p>${ir('#grupos', 'Ver Mundial')}</li>`,
+    ucP ? `<li class="pt"><p class="liga"><b>Champions ${esc(ucl.temporada || '')}</b><span> · Fase liga</span></p><p class="cuando">Jornada ${esc(ucP.jornada || 1)}</p>${ucE(ucP.local)}${ucE(ucP.visitante)}${ir('#champions', 'Ver Champions')}</li>`
+      : `<li class="pt"><p class="liga"><b>Champions ${esc(ucl?.temporada || '')}</b><span> · Fase liga</span></p><p class="cuando">Partidos por anunciar</p><p class="pt-d"><b>${(ucl?.equipos || []).length || 36} equipos</b> en una sola tabla${ucl?.final ? `, final en ${esc(ucl.final)}` : ''}</p>${ir('#champions', 'Ver Champions')}</li>`,
+    `<li class="pt"><p class="liga"><b>Torneo de creadores</b><span> · Próximamente</span></p><p class="cuando">Fecha por anunciar</p><p class="pt-d"><b>Creadores de contenido</b> de FC Mobile, frente a frente</p>${ir('#creadores', 'Ver torneo')}</li>`];
+  $('[data-sigue]').innerHTML = tarjetas.join('') + aviso;
+  $$('[data-sigue] [data-grupo] .pt-ir').forEach(a => a.addEventListener('click', () => { const g = a.closest('[data-grupo]').dataset.grupo; setTimeout(() => $(`[data-letras] button[aria-label="Grupo ${CSS.escape(g)}"]`)?.click(), 60); }));
 }
 
 /* Champions: tabla de la fase liga calculada con los marcadores */

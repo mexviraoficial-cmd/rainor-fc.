@@ -737,3 +737,22 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
 .fc-p.on{box-shadow:0 0 0 2px #a3b0ff,0 14px 34px -14px #4d6bff}
 .fc-p:focus-visible{outline:2px solid #8e9cff;outline-offset:3px}
 @media(max-width:720px){.fc-riel{grid-auto-columns:44%}.pastel-av{width:13%}}
+
+/* Franja de partidos de Inicio: cada tarjeta lleva a su competencia */
+.sigue>.pt{position:relative;display:flex;flex-direction:column;transition:background-color .25s}
+.sigue .pt-d{margin-top:10px;font-size:15px;line-height:1.4;color:var(--suave)}
+.sigue .pt-d b{display:inline;margin:0;color:#fff}
+.sigue .pt-ir{position:static;margin-top:auto;padding-top:14px;font-size:14px;font-weight:700;color:#8e9cff;display:inline-flex;align-items:center;gap:6px}
+.sigue .pt-ir::before{content:"";position:absolute;inset:0;z-index:1}
+.sigue .pt-ir span::after{content:" →";transition:transform .25s var(--ease);display:inline-block}
+@media(hover:hover){.sigue>.pt:hover{background-color:#14161f}.sigue>.pt:hover .pt-ir{color:#fff}.sigue>.pt:hover .pt-ir span::after{transform:translateX(4px)}}
+.sigue .pt-ir:focus-visible{outline:none}.sigue>.pt:has(.pt-ir:focus-visible){outline:2px solid #8e9cff;outline-offset:-2px}
+@media(max-width:720px){.sigue>li:nth-child(3){display:flex;grid-column:1/-1;border-top:1px solid #ffffff12}}
+/* Torneo de creadores */
+.cre-info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);margin:var(--g) 0 0;padding:0;list-style:none}
+.cre-info li{padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;gap:6px}
+.cre-info span{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8e9cff}
+.cre-info b{font-stretch:125%;font-weight:850;font-size:clamp(18px,1.6vw,24px)}
+@media(max-width:720px){.cre-info{grid-template-columns:1fr 1fr}}
+.sigue>.pt .liga{white-space:normal;overflow:visible}
+.sigue .pt-ir span::after{content:"→";margin-left:6px}
