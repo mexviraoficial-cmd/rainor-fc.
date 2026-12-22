@@ -115,7 +115,8 @@ if (campeones?.length) {
     pastel.innerHTML = `<div class="pastel-g"><svg viewBox="0 0 200 200" role="img" aria-label="Títulos por campeón: ${total} torneos, ${top.length} campeones; ${dos} con 2 títulos">${trozos.join('')}</svg><div class="pastel-c" aria-live="polite"></div></div><p class="pastel-l"><span><i class="p2"></i>2 títulos</span><span><i class="p1"></i>1 título</span></p>`;
     const caja = pastel.querySelector('.pastel-c'), base = `<b>${total}</b><span>torneos<br>${top.length} campeones</span>`;
     let fijo = null;
-    const elige = i => { pastel.classList.toggle('sel', i != null); pastel.querySelectorAll('path').forEach(p => p.classList.toggle('on', +p.dataset.i === i)); filas.forEach(f => f.classList.toggle('on', +f.dataset.i === i));
+    let alMarcar = () => {};
+    const elige = i => { alMarcar(i); pastel.classList.toggle('sel', i != null); pastel.querySelectorAll('path').forEach(p => p.classList.toggle('on', +p.dataset.i === i)); filas.forEach(f => f.classList.toggle('on', +f.dataset.i === i));
       if (i == null) { caja.innerHTML = base; return; } const [j, v] = top[i];
       caja.innerHTML = `${copas(j)}<b>${esc(j)}</b><span>${v} de ${total} títulos · ${Math.round(v / total * 100)}%</span>`; };
     elige(null);
@@ -124,6 +125,23 @@ if (campeones?.length) {
     pastel.querySelectorAll('path').forEach(p => { p.addEventListener('pointerenter', () => sobre(+p.dataset.i)); p.addEventListener('click', () => toca(+p.dataset.i)); });
     pastel.addEventListener('pointerleave', fuera);
     filas.forEach(f => { const i = +f.dataset.i; f.addEventListener('pointerenter', () => sobre(i)); f.addEventListener('pointerleave', fuera); f.addEventListener('focus', () => sobre(i)); f.addEventListener('blur', fuera); f.addEventListener('click', () => toca(i)); });
+    /* Avatares de todos los campeones alrededor de la gráfica: se pueden elegir */
+    let k2 = 0;
+    const avs = top.map(([j, v], i) => { const a = ((k2 + v / 2) / total - .25) * 2 * Math.PI; k2 += v;
+      return `<button type="button" class="pastel-av" data-i="${i}" aria-pressed="false" aria-label="Ver a ${esc(j)}" style="left:${(50 + 44.5 * Math.cos(a)).toFixed(2)}%;top:${(50 + 44.5 * Math.sin(a)).toFixed(2)}%">${ILU[j] ? `<img src="${esc(ILU[j])}" width="48" height="48" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" onerror="this.onerror=null;this.removeAttribute('src')">` : ''}</button>`; }).join('');
+    pastel.querySelector('.pastel-g').insertAdjacentHTML('beforeend', avs);
+    /* Debajo: un póster por campeón en carrusel; también se puede elegir */
+    const flecha = d => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${d ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    fama.insertAdjacentHTML('beforeend', `<div class="fama-carr"><div class="fc-cab"><p class="ceja">Póster de cada campeón</p><div class="vred-f"><button type="button" class="vf" data-d="-1" aria-label="Pósters anteriores">${flecha(0)}</button><button type="button" class="vf" data-d="1" aria-label="Más pósters">${flecha(1)}</button></div></div><div class="fc-riel" tabindex="0" aria-label="Pósters de los campeones">${top.map(([j, v], i) => { const t = cuales(j);
+      return `<button type="button" class="fc-p" data-i="${i}" aria-pressed="false"><img src="${esc(ILU[j] || 'img/duelo-480.webp')}" width="432" height="576" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Póster de ${esc(j)}" onerror="this.onerror=null;this.src='img/duelo-480.webp'"><span class="fc-t"><b>${esc(j)}</b><small>Torneo${t.length > 1 ? 's' : ''} ${y(t)}</small>${copas(j)}</span></button>`; }).join('')}</div></div>`);
+    const riel = fama.querySelector('.fc-riel'), posters = [...riel.querySelectorAll('.fc-p')], botAv = [...pastel.querySelectorAll('.pastel-av')], [ant, sig] = fama.querySelectorAll('.fama-carr .vf');
+    const suave = calma.matches ? 'auto' : 'smooth';
+    const tope = () => { const max = riel.scrollWidth - riel.clientWidth - 2; ant.disabled = riel.scrollLeft <= 2; sig.disabled = riel.scrollLeft >= max; };
+    fama.querySelector('.fama-carr .vred-f').addEventListener('click', e => { const b = e.target.closest('button'); if (b) riel.scrollBy({ left: +b.dataset.d * riel.clientWidth * .9, behavior: suave }); });
+    riel.addEventListener('scroll', tope, { passive: true }); requestAnimationFrame(tope);
+    alMarcar = i => { [...botAv, ...posters].forEach(b => { b.classList.toggle('on', +b.dataset.i === i); b.setAttribute('aria-pressed', +b.dataset.i === fijo); });
+      const p = posters[i]; if (p && fijo === i) riel.scrollTo({ left: p.offsetLeft - (riel.clientWidth - p.clientWidth) / 2, behavior: suave }); };
+    [...botAv, ...posters].forEach(b => { const i = +b.dataset.i; b.addEventListener('click', () => toca(i)); b.addEventListener('pointerenter', () => sobre(i)); b.addEventListener('pointerleave', fuera); b.addEventListener('focus', () => sobre(i)); b.addEventListener('blur', fuera); });
   }
 }
 
