@@ -607,3 +607,11 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
 .vk-txt b{display:block;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:850;text-transform:uppercase;font-size:var(--t,11cqw);line-height:.92;letter-spacing:-.01em;color:#fff;text-shadow:0 2px 18px #000c}
 .vk-txt b:last-child{color:#6f88ff}
 @media(max-width:720px){.vk-txt{bottom:58px}.vk-red{width:32px;height:32px;left:8px;top:8px}.vk-red svg{width:16px;height:16px}}
+/* Portada real de Instagram encima de la armada; insignia de red y vistas arriba */
+.vk-portada{position:absolute;inset:0;z-index:3;width:100%;height:100%;object-fit:cover}
+.vids .vk-red{z-index:4}
+.vids .vplay{z-index:4}
+.vids .brillo{z-index:5}
+.vk-vistas{position:absolute;z-index:4;right:12px;top:16px;padding:5px 10px;border-radius:999px;background:#050608cc;border:1px solid #ffffff26;font-family:Archivo,sans-serif;font-size:12px;font-weight:800;letter-spacing:.02em;color:#fff;white-space:nowrap}
+@media(max-width:720px){.vk-vistas{right:8px;top:10px;font-size:10px;padding:4px 7px}}
+@media(max-width:720px){.vids .vplay{width:38px;height:38px;right:8px;bottom:8px}.vids .vplay svg{width:15px;height:15px}.vk-txt{bottom:56px}}

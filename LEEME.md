@@ -60,10 +60,10 @@ La franja de patrocinadores no se ve mientras la lista esté vacía. Para mostra
 Los pósters de campeones (`ilustracion` en datos/campeones.json), el mosaico de Inicio, los banners de Mundial y Champions,
 4 eventos y las tarjetas de Comunidad se cargan desde Higgsfield. Si alguna no carga, el sitio muestra una foto local.
 
-## Videos de TikTok e Instagram
+## Videos (YouTube, TikTok e Instagram)
 
-La sección Videos muestra 4 videos de YouTube (`datos/videos.json`) y, debajo, 4 de TikTok y 4 de Instagram (`datos/videos-redes.json`). Al tocar cualquiera se abre el video en su red, así la página no carga reproductores.
-Para cambiar uno, copia el enlace del video:
-- TikTok: `tiktok.com/@rainorhols4360/video/7720476880339471624` → pon el número largo en `"id"`.
-- Instagram: `instagram.com/reel/DgeCLIdtebi/` → pon el código en `"codigo"`.
-Escribe el título en `"titulo"`. La portada se arma sola: `"portada"` son las líneas grandes (la última sale en azul), `"chip"` el texto chico, `"fondo"` la imagen (celular, corona, duelo, equipo, red o reto) y `"pos"` qué parte de la imagen se ve.
+La sección Videos muestra los 8 videos más vistos de cada red, sin repetir el mismo video en dos redes. YouTube está en `datos/videos.json` (también llena el carrusel de Inicio) y TikTok e Instagram en `datos/videos-redes.json`. Al tocar cualquiera se abre el video en su red.
+- YouTube: `"id"` es el código del short (youtube.com/shorts/CÓDIGO). La portada sale sola desde YouTube.
+- TikTok: el número largo del enlace (tiktok.com/@rainorhols4360/video/NÚMERO) va en `"id"`. TikTok no da su portada a otras páginas, así que se arma una con `"portada"` (líneas grandes, la última en azul), `"chip"` (texto chico), `"fondo"` (celular, corona, duelo, equipo, red o reto) y `"pos"` (qué parte se ve).
+- Instagram: el código del enlace (instagram.com/reel/CÓDIGO/) va en `"codigo"`. La portada real sale sola desde Instagram; si un día no carga, se usa la armada.
+- `"vistas"` es el número que sale arriba a la derecha (se escribe a mano, por ejemplo "1.4 M" o "84 mil").
