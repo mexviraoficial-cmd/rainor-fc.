@@ -193,18 +193,20 @@ if (eventos) {
   const E = eventos.map(e => { const i = hora(e.inicio), f = hora(e.fin), fin = e.estado === 'terminado' || (f && f <= ahora); return { ...e, i, f, fin, ya: !fin && i && i <= ahora }; })
     .filter(e => !e.fin || (ahora - (e.f || e.i || 0)) < 45 * DIA);
   const act = E.filter(e => !e.fin).sort((a, b) => (b.ya - a.ya) || ((a.i ?? Infinity) - (b.i ?? Infinity))), pas = E.filter(e => e.fin).sort((a, b) => (b.f || b.i) - (a.f || a.i));
-  const tarjeta = e => {
+  /* Imágenes de EA en alta resolución: el navegador elige 960, 1440 o 1920 según el tamaño de la tarjeta */
+  const grande = (u, ancho) => /^https:\/\/drop-assets\.ea\.com\/images\//.test(u) ? ` srcset="${[960, 1440, 1920].map(w => `${esc(u.split('?')[0])}?im=Resize=(${w}) ${w}w`).join(',')}" sizes="(max-width:720px) 100vw,${ancho ? '100vw' : '(max-width:1240px) 100vw,50vw'}"` : '';
+  const tarjeta = (e, k, todos) => { const ancho = todos && todos.length % 2 === 1 && k === todos.length - 1;
     if (e.ya) vivos.push(e);
     const cuando = e.cuando || (e.i && e.f ? `${dia(e.i)} al ${dia(e.f)}` : e.i ? `Desde el ${dia(e.i)}` : 'Fecha por confirmar');
     const estado = e.fin ? '<span class="chip">Terminado</span>' : e.ya ? '<span class="chip on">En curso</span>' : '<span class="chip">Próximamente</span>';
     const cu = e.fin ? (e.f ? `Terminó el ${dia(e.f)}` : '') : e.ya ? (e.f ? `Termina en ${falta(e.f - ahora)}` : 'Activo ahora') : e.i ? `Empieza en ${falta(e.i - ahora)}` : '';
     const p = e.ya && e.f ? Math.round((ahora - e.i) / (e.f - e.i) * 100) : e.fin ? 100 : 0;
-    const loc = FOTOS.includes(e.imagen) ? e.imagen : 'corona', fondo = e.imagen_url ? `<img class="ev-f" src="${esc(e.imagen_url)}"${chica(e.imagen_url)} data-local="${loc}" referrerpolicy="no-referrer" width="960" height="540" alt="" loading="lazy" decoding="async"><small class="cred-e">Imagen: ${esc(e.credito || 'EA')}</small>` : `<img class="ev-f" src="img/${loc}-900.webp" srcset="img/${loc}-480.webp 480w,img/${loc}-900.webp 900w" sizes="(max-width:720px) 100vw,40vw" width="900" height="591" alt="" loading="lazy" decoding="async">`;
-    return `<article class="k ev${e.ya ? ' ya' : ''}${e.fin ? ' paso' : ''}">${fondo}<div class="top">${estado}<span class="tipo">${esc(e.tipo || '')}</span></div><h3 class="a">${esc(e.titulo)}</h3><p>${esc(e.resumen || '')}</p>${cu ? `<p class="cu">${esc(cu)}</p>` : ''}${p ? `<div class="barra" role="img" aria-label="Avance del evento: ${p}%"><i style="--p:${p}%"></i></div>` : ''}<div class="pie"><span>${esc(cuando)}</span>${e.enlace ? `<a href="${esc(e.enlace)}">${fuente(e.enlace)}</a>` : ''}</div></article>`;
+    const loc = FOTOS.includes(e.imagen) ? e.imagen : 'corona', fondo = e.imagen_url ? `<img class="ev-f" src="${esc(e.imagen_url)}"${chica(e.imagen_url) || grande(e.imagen_url, ancho)} data-local="${loc}" referrerpolicy="no-referrer" width="960" height="540" alt="" loading="lazy" decoding="async"><small class="cred-e">Imagen: ${esc(e.credito || 'EA')}</small>` : `<img class="ev-f" src="img/${loc}-900.webp" srcset="img/${loc}-480.webp 480w,img/${loc}-900.webp 900w" sizes="(max-width:720px) 100vw,40vw" width="900" height="591" alt="" loading="lazy" decoding="async">`;
+    return `<article class="k ev${e.ya ? ' ya' : ''}${e.fin ? ' paso' : ''}">${fondo}<div class="top">${estado}<span class="tipo">${esc(e.tipo || '')}</span></div><h3 class="a">${esc(e.titulo)}</h3><p>${esc(e.resumen || '')}</p><div class="ev-abajo">${cu ? `<p class="cu">${esc(cu)}</p>` : ''}${p ? `<div class="barra" role="img" aria-label="Avance del evento: ${p}%"><i style="--p:${p}%"></i></div>` : ''}<div class="pie"><span>${esc(cuando)}</span>${e.enlace ? `<a href="${esc(e.enlace)}">${fuente(e.enlace)}</a>` : ''}</div></div></article>`;
   };
   $('[data-eventos]').innerHTML = act.map(tarjeta).join('') || '<p class="nota">No hay eventos activos por ahora.</p>';
   if (pas.length) $('[data-eventos]').insertAdjacentHTML('afterend', `<h3 class="a sub">Terminaron en el último mes</h3><div class="evs pasados">${pas.map(tarjeta).join('')}</div>`);
-  $$('.ev-f[data-local]').forEach(im => im.addEventListener('error', () => { im.src = `img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); im.nextElementSibling?.remove(); }, { once: true }));
+  $$('.ev-f[data-local]').forEach(im => im.addEventListener('error', () => { im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src = `img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); im.nextElementSibling?.remove(); }, { once: true }));
 }
 
 /* Noticias al estilo de EA: imagen arriba, etiqueta, fecha, título y resumen. Abren la nota original */
