@@ -21,7 +21,11 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
 {
   const barra = $('.progreso'), arriba = $('.arriba'); let pend = false;
   const pinta = () => { pend = false; const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - innerHeight); barra.style.transform = `scaleX(${p})`; cab.classList.toggle('solido', scrollY > 20); arriba.classList.toggle('ver', scrollY > innerHeight * 1.2); };
-  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(pinta); } }, { passive: true }); pinta();
+  /* Menú: se oculta al bajar y vuelve al subir (umbral de 8 px para no temblar) */
+  let yAnt = scrollY;
+  const esconde = () => { const y = scrollY, abierto = cab.classList.contains('abierto') || !!$('.drop.abierto') || cab.contains(document.activeElement);
+    if (Math.abs(y - yAnt) < 8) return; cab.classList.toggle('oculto', y > yAnt && y > 240 && !abierto); yAnt = y; };
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(() => { pinta(); esconde(); }); } }, { passive: true }); pinta();
 }
 
 /* Cada bloque del menú abre su apartado como una página aparte, desde arriba */
@@ -64,6 +68,7 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
   pts.forEach((b, i) => { b.onclick = () => ir(i); b.querySelector('i').addEventListener('animationend', () => { if (b.getAttribute('aria-current') === 'true') ir(act + 1); }); });
   /* Se detiene cuando la portada no se ve o la pestaña está oculta */
   new IntersectionObserver(e => pase.classList.toggle('quieto', !e[0].isIntersecting)).observe(pase);
+  { let tt; pase.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; pase.classList.add('tocado'); clearTimeout(tt); tt = setTimeout(() => pase.classList.remove('tocado'), 6000); }, { passive: true }); }
   document.addEventListener('visibilitychange', () => pase.classList.toggle('quieto', document.hidden));
   riel.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && e.target === riel) { e.preventDefault(); ir(act + d); } };
   riel.onpointerdown = e => { if (e.pointerType !== 'mouse' || e.button) return; x0 = e.clientX; l0 = riel.scrollLeft; movio = false; };
@@ -152,8 +157,8 @@ if (torneos) {
   const prox = () => torneos.filter(t => !t.fecha || hora(t.fecha) > Date.now()).sort((a, b) => (hora(a.fecha) ?? Infinity) - (hora(b.fecha) ?? Infinity));
   const caja = $('[data-prox]'), lista = prox(), t = lista[0];
   const tarjeta = t => { const f = hora(t.fecha), g = t.lugares % 4 ? '' : `${t.lugares / 4} grupos de 4`;
-    return `<article class="k tor"><div class="top"><span class="chip on">Próximo</span><span class="chip">${f ? diaH(f) : 'Fecha por anunciar'}</span></div><h3 class="a">Torneo ${esc(t.numero)}</h3>${f ? `<div class="reloj" data-reloj="${esc(t.fecha)}">${['Días', 'Horas', 'Min', 'Seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>` : '<p class="espera"><i><span></span></i>Fecha por anunciar. Te avisamos en Discord.</p>'}<dl>${[['Lugares', t.lugares], ['Entrada', t.entrada], ['Premio', t.premio], ['Formato', g]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl><a class="b" href="https://discord.gg/4aphfzBJG">Inscribirme en Discord</a></article>`; };
-  caja.innerHTML = (t ? tarjeta(t) : '') + (lista[1] ? lista.slice(1, 2).map(tarjeta).join('') : `<div class="k aviso"><div><h3 class="a">${t ? 'Después del ' + esc(t.numero) : 'Pronto, el siguiente'}</h3><p>Los torneos se anuncian primero en Discord. Activa las notificaciones para apartar tu lugar antes que nadie.</p></div><a class="b" href="https://discord.gg/4aphfzBJG">Activar avisos</a></div>`);
+    return `<article class="k tor"><div class="top"><span class="chip on">Próximo</span><span class="chip">${f ? diaH(f) : 'Fecha por anunciar'}</span></div><h3 class="a">Torneo ${esc(t.numero)}</h3>${f ? `<div class="reloj" data-reloj="${esc(t.fecha)}">${['Días', 'Horas', 'Min', 'Seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>` : '<p class="espera"><i><span></span></i>Fecha por anunciar. Te avisamos en Discord.</p>'}<dl>${[['Lugares', t.lugares], ['Entrada', t.entrada], ['Premio', t.premio], ['Formato', g]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl><a class="dc-btn dc-btn--chico" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete al Discord</a></article>`; };
+  caja.innerHTML = (t ? tarjeta(t) : '') + (lista[1] ? lista.slice(1, 2).map(tarjeta).join('') : `<div class="k aviso"><div><h3 class="a">${t ? 'Después del ' + esc(t.numero) : 'Pronto, el siguiente'}</h3><p>Los torneos se anuncian primero en Discord. Activa las notificaciones para apartar tu lugar antes que nadie.</p></div><a class="dc-btn dc-btn--chico" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete al Discord</a></div>`);
   /* Portada: cuenta regresiva grande en la primera diapositiva */
   const rp = $('[data-reloj-portada]');
   if (rp) rp.innerHTML = t && hora(t.fecha) ? `<div class="reloj reloj--portada" data-reloj="${esc(t.fecha)}">${['días', 'horas', 'min', 'seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>` : '<p class="fecha-p">Fecha por anunciar</p>';
@@ -169,7 +174,7 @@ if (torneos) {
 }
 
 /* Grupos: la tabla sale de los marcadores */
-const aviso = '<li class="av"><h3 class="a">No te pierdas <em>un partido</em></h3><p>Avisos en Discord</p><a class="ap" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Activar avisos</a></li>';
+const aviso = '<li class="av"><h3 class="a">No te pierdas <em>un partido</em></h3><p>Avisos en Discord</p><a class="dc-btn dc-btn--chico" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete al Discord</a></li>';
 /* Equipo con su bandera a la izquierda, como los escudos en los calendarios de esports */
 const eq = n => { const m = /^([^\p{L}\s]+)\s+(.+)$/u.exec(n); return m ? `<span class="eq"><i aria-hidden="true">${m[1]}</i>${esc(m[2])}</span>` : `<span class="eq">${esc(n)}</span>`; };
 $('[data-sigue]').innerHTML = aviso;
@@ -316,7 +321,7 @@ const FONDOS = ['celular', 'corona', 'duelo', 'equipo', 'red', 'reto'];
 const inclina = raiz => { if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   raiz.querySelectorAll('.vids .k').forEach(k => {
     k.addEventListener('pointermove', e => { const r = k.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      k.style.transform = `perspective(900px) translateY(-6px) rotateX(${((.5 - y) * 8).toFixed(2)}deg) rotateY(${((x - .5) * 8).toFixed(2)}deg)`;
+      k.style.transform = `perspective(900px) translateY(-6px) rotateX(${((.5 - y) * 6).toFixed(2)}deg) rotateY(${((x - .5) * 6).toFixed(2)}deg)`;
       k.style.setProperty('--bx', (x * r.width).toFixed(0) + 'px'); k.style.setProperty('--by', (y * r.height).toFixed(0) + 'px'); });
     k.addEventListener('pointerleave', () => { k.style.transform = ''; });
   }); };

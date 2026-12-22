@@ -817,3 +817,65 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
 @keyframes llave-in{from{opacity:0;transform:translateY(16px)}}
 @media (max-width:719px){.llaves{grid-template-columns:1fr 1fr;gap:10px}.llave{padding:12px}.ll-e{font-size:14px}@keyframes llave-in{from{opacity:0;transform:translateY(10px)}}}
 @media (prefers-reduced-motion:reduce){.llave{animation:none}.camino button{transition:none}}
+
+/* =====================================================================
+   MOVIMIENTO · nivel intenso
+   Cambia aquí duraciones y distancias. Solo se animan transform y opacity.
+   ===================================================================== */
+:root{
+  --mov-boton:200ms;                    /* respuesta de botones y enlaces */
+  --mov-entrada:450ms;                  /* entradas al hacer scroll y al cambiar de apartado */
+  --mov-dist:20px;                      /* cuánto suben los elementos al entrar */
+  --mov-cascada:70ms;                   /* retraso entre elementos de una misma fila */
+  --mov-entra:cubic-bezier(.2,.7,.2,1); /* ease-out: al entrar */
+  --mov-sale:cubic-bezier(.4,0,1,1)     /* ease-in: al salir */
+}
+@media (max-width:719px){:root{--mov-entrada:350ms;--mov-dist:12px}}
+
+/* Cambio de apartado: aparece subiendo poco y rápido */
+@keyframes mov-panel{from{opacity:0;transform:translateY(var(--mov-dist))}}
+.anim .panel.entra{animation:mov-panel var(--mov-entrada) var(--mov-entra) backwards}
+/* Entradas al hacer scroll: misma distancia y duración en todo el sitio */
+html.anim .rev{transform:translateY(var(--mov-dist));transition:opacity var(--mov-entrada) var(--mov-entra) var(--d,0s),transform var(--mov-entrada) var(--mov-entra) var(--d,0s)}
+
+/* Menú: se oculta al bajar y vuelve al subir */
+header{transition:background .3s,box-shadow .3s,transform var(--mov-entrada) var(--mov-entra)}
+header.oculto{transform:translateY(-100%);transition-timing-function:var(--mov-sale)}
+
+/* Latidos "en vivo": solo opacidad y 3 veces (antes eran infinitos y movían la sombra) */
+@keyframes late{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes late-v{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.sig i,.vivo-tag::before,.chip.on::before{animation-iteration-count:3}
+.anim .wa-ic{animation-iteration-count:3}
+.anim .espera i::before,.anim .espera i span,.anim .espera i::after{animation-iteration-count:3}
+/* Fondos decorativos: se mueven una vez (ida y vuelta) y se quedan quietos */
+.anim .pase::before,.anim .premio-arte .pp,.anim .premio-arte .pb,.anim .premio-arte .pf,.anim .fondo-v i,.anim .fondo-v .lado,.anim .red-c::after,.anim .cab-img .fd-img,.anim .cab-ucl .estrellas{animation-iteration-count:2}
+/* Franja "Lo último": lenta y con pausa al pasar el cursor, enfocar o tocar */
+.cinta:hover .cinta-r,.cinta:focus-within .cinta-r,.cinta:active .cinta-r,.patro:focus-within .patro-riel,.patro:active .patro-riel{animation-play-state:paused}
+/* Carrusel: también se pausa unos segundos al tocarlo */
+.pase.tocado .puntos i::after{animation-play-state:paused}
+/* Respuesta de botones: rápida */
+.b::after{transition-duration:.4s}
+
+/* ===== Botón único para Discord: mismo texto y estilo en todo el sitio ===== */
+.dc-btn{--c:12px;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border:0;background:var(--azul);color:#fff;font-weight:800;font-stretch:110%;text-transform:uppercase;letter-spacing:.04em;font-size:.875rem;text-decoration:none;white-space:nowrap;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%);transition:color var(--mov-boton) var(--mov-entra),transform var(--mov-boton) var(--mov-entra)}
+.dc-btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .3s var(--mov-entra)}
+.dc-btn svg{width:18px;height:18px;flex:none}
+@media (hover:hover){.dc-btn:hover{color:#050608}.dc-btn:hover::before{transform:scaleX(1);transform-origin:left}}
+.dc-btn:active{transform:scale(.97)}
+.dc-btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.dc-btn--chico{min-height:44px;padding:0 16px;font-size:.8125rem;--c:9px}
+.dc-btn--grande{min-height:64px;padding:0 36px;font-size:1rem;--c:14px}
+.dc-btn--grande svg{width:22px;height:22px}
+.cab-dc{margin-top:26px}
+.sigue .av .dc-btn{align-self:flex-start}
+
+/* ===== Accesibilidad: áreas de toque de 44 px ===== */
+.redes a{width:44px;height:44px}
+.puntos button{width:44px;height:44px}
+
+@media (prefers-reduced-motion:reduce){
+  header,header.oculto{transition:none}
+  .dc-btn,.dc-btn::before{transition:none}
+}
+.sigue .av .dc-btn{text-decoration:none}

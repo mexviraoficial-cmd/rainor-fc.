@@ -70,7 +70,7 @@ if ($('[data-e-proximo]')) {
       <p class="fila__meta">FC Mobile · <b>${esc(t?.lugares ?? 48)} lugares</b> · ${esc(t?.entrada ?? 'Gratis')} · Premio: ${esc(t?.premio ?? '1 pase estelar')}</p></div>
     <p class="fila__fecha"><span class="vivo" aria-hidden="true"></span><span data-e-fecha>${fechaTxt(t)}</span></p>
     <div class="fila__btns">
-      <a class="btn btn--blanco btn--chico" data-iman href="${DISCORD}">Inscribirme</a>
+      <a class="dc-btn dc-btn--chico" href="${DISCORD}"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete al Discord</a>
       <a class="btn btn--linea btn--chico" data-iman href="${EN_VIVO}">Ver en vivo</a>
     </div></li>`;
   setInterval(() => { const e = $('[data-e-fecha]'); if (e) e.textContent = fechaTxt(proximo()); }, 30000);
@@ -164,7 +164,7 @@ $$('[data-e-cuenta]').filter(enInicio).forEach(e => {
 });
 
 /* Llamado final: el botón aparece */
-G.from('.e-cta .btn', { y: 16, opacity: 0, duration: D, ease: E, scrollTrigger: { trigger: '.e-cta .btn', start: 'top 95%', once: true } });
+G.from('.e-cta .dc-btn', { y: 16, opacity: 0, duration: D, ease: E, scrollTrigger: { trigger: '.e-cta .dc-btn', start: 'top 95%', once: true } });
 ST.refresh();
 
 /* ---------- helpers del hero ---------- */

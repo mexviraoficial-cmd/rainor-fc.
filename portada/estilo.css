@@ -317,3 +317,11 @@ html{overflow-x:clip}
   .esp-com .e-enlace{grid-area:enl;align-self:start;justify-self:start}
   .esp-com .lineup{grid-area:lu;margin:0}
 }
+
+/* ===== Portada: línea que dice qué es Rainor FC ===== */
+.esp .hp-sub{margin:14px 0 0;max-width:36ch;color:#c9ccd6;font-size:clamp(16px,1.3vw,19px);line-height:1.5}
+.esp .e-hero .dc-btn{min-height:54px;padding:0 28px;font-size:.9375rem}
+/* Cinta azul: texto con contraste suficiente (antes 2:1) sin dejar de ser discreta */
+.esp .e-cinta span{color:#ffffff80}
+/* Movimientos de la portada: 3 veces y se detienen */
+.esp .fila__fecha .vivo,.esp .e-pista span,.esp .vid a:hover .vid__play::before,.esp .vid a:focus-visible .vid__play::before{animation-iteration-count:3}
