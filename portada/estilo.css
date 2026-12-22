@@ -334,10 +334,10 @@ html{overflow-x:clip}
 /* ===== Llamado a Discord: una imagen del juego y una de la comunidad, unidas en diagonal ===== */
 .esp .e-cta{background:#0a0e2e}
 .esp .e-cta>.cta-fondo{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.cta-fondo img{position:absolute;top:0;height:100%;width:62%;object-fit:cover;filter:blur(2px) saturate(.9);transform:scale(1.04)}
+.cta-fondo img{position:absolute;top:0;height:100%;width:62%;object-fit:cover;filter:blur(1.5px) saturate(.95);transform:scale(1.04)}
 .cta-fondo .cf-juego{left:0;object-position:50% 40%}
 .cta-fondo .cf-comu{right:0;object-position:50% 30%;-webkit-mask-image:linear-gradient(100deg,transparent 0,#000 30%);mask-image:linear-gradient(100deg,transparent 0,#000 30%)}
-.cta-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050608f2 0%,#050608c7 38%,#0a1450a6 70%,#1f3fff66 100%),linear-gradient(0deg,#050608b3,transparent 45%)}
+.cta-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050608b8 0%,#0506089e 42%,#0a145080 70%,#1f3fff4d 100%),linear-gradient(0deg,#050608a6,transparent 50%)}
 .e-cta__h .cta-1{display:block;font-size:clamp(1.5rem,3.6vw,3.9rem);line-height:1;letter-spacing:-.01em;max-width:24ch;margin-bottom:.12em}
 .e-cta__h .cta-2{display:block;color:#fff}
 .e-cta .e-cta__p{color:#e2e5ef}
@@ -345,6 +345,6 @@ html{overflow-x:clip}
   .cta-fondo img{width:100%;height:56%}
   .cta-fondo .cf-juego{top:0}
   .cta-fondo .cf-comu{top:auto;bottom:0;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
-  .cta-fondo::after{background:linear-gradient(180deg,#050608d9,#050608b8 50%,#0a1450c4)}
+  .cta-fondo::after{background:linear-gradient(180deg,#050608b8,#0506089e 50%,#0a1450b3)}
 }
 @media (max-width:719px){.e-cta__h .cta-2{font-size:11vw}}
