@@ -129,9 +129,11 @@ new MutationObserver(() => ST.refresh()).observe($('#portada'), { attributes: tr
 /* Reglas de movimiento: 200–500 ms, ease-out, una sola vez, cascada de 60 ms como máximo,
    solo transform y opacity. Sin parallax, sin bucles infinitos y sin efectos de cursor. */
 const D = .45, E = 'power2.out', S = .06;
+/* Solo se animan los bloques de Inicio; el Salón de campeones de Comunidad se muestra quieto */
+const enInicio = e => !!e.closest('#portada');
 
 /* Titulares que suben palabra por palabra */
-$$('.esp [data-palabras]').forEach(h => {
+$$('.esp [data-palabras]').filter(enInicio).forEach(h => {
   const txt = h.textContent.trim();
   h.setAttribute('aria-label', txt);
   h.innerHTML = txt.split(/\s+/).map(w => `<span class="msk" aria-hidden="true"><span>${esc(w)}</span></span>`).join(' ');
@@ -139,8 +141,8 @@ $$('.esp [data-palabras]').forEach(h => {
 });
 
 /* Barra azul y etiqueta que entran al llegar a cada sección */
-$$('.esp .e-barra').forEach(b => G.from(b, { scaleX: 0, duration: D, ease: E, scrollTrigger: { trigger: b, start: 'top 92%', once: true } }));
-$$('.esp .e-eti').forEach(e => G.from(e, { opacity: 0, x: -16, duration: D, ease: E, scrollTrigger: { trigger: e, start: 'top 92%', once: true } }));
+$$('.esp .e-barra').filter(enInicio).forEach(b => G.from(b, { scaleX: 0, duration: D, ease: E, scrollTrigger: { trigger: b, start: 'top 92%', once: true } }));
+$$('.esp .e-eti').filter(enInicio).forEach(e => G.from(e, { opacity: 0, x: -16, duration: D, ease: E, scrollTrigger: { trigger: e, start: 'top 92%', once: true } }));
 
 /* Cinta azul: queda fija (sin bucle infinito); solo el texto repetido llena el ancho */
 { const riel = $('[data-e-cinta]'); riel.innerHTML += riel.innerHTML; }
@@ -154,7 +156,7 @@ ST.batch('.esp .fila', { start: 'top 92%', once: true, onEnter: els => G.from(el
 ST.batch('.esp .vid', { start: 'top 92%', once: true, onEnter: els => G.from(els, { x: 24, opacity: 0, duration: D, ease: E, stagger: S, clearProps: 'transform,opacity' }) });
 
 /* Números que cuentan desde cero */
-$$('[data-e-cuenta]').forEach(e => {
+$$('[data-e-cuenta]').filter(enInicio).forEach(e => {
   const n = +e.textContent, o = { v: 0 };
   if (!n) return;
   e.textContent = '0';
