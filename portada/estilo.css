@@ -288,50 +288,6 @@ html{overflow-x:clip}
 .esp .e-cinta:hover .e-cinta__riel{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.esp .e-cinta .e-cinta__riel,.e-gsap .esp .e-cinta .e-cinta__riel{animation:none}}
 
-/* ===== Portada en dos escenas: el premio y los campeones (cambia sola cada 6.5 s, se pausa al pasar el mouse) ===== */
-.e-hero--premio .hp-fondo-b{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(48% 82% at 74% 46%,#7a2bff6b,transparent 70%),radial-gradient(36% 60% at 14% 86%,#ff3fb81f,transparent 72%),#08040f;opacity:0;transition:opacity 1s ease}
-.e-hero--premio .hp-esc{transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
-.e-hero--premio .hp-esc--b{opacity:0}
-.e-hero--premio[data-escena=b] .hp-fondo-b,.e-hero--premio[data-escena=b] .hp-esc--b{opacity:1}
-.e-hero--premio[data-escena=b] .hp-esc--a{opacity:0}
-.e-hero--premio[data-escena=b] .hp-arte.hp-esc--a{transform:translateX(-7%) scale(.94)}
-.e-hero--premio .hp-arte--camp{inset:0 0 0 auto;width:auto;height:100%;aspect-ratio:4/3;max-width:60%;transform:translateX(8%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%),linear-gradient(0deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 14%),linear-gradient(0deg,transparent,#000 16%);-webkit-mask-composite:source-in;mask-composite:intersect}
-.e-hero--premio[data-escena=b] .hp-arte--camp{transform:none}
-.e-hero--premio .hp-arte--camp .hp-camp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 26%;transform:scale(1.1);transition:transform 7s cubic-bezier(.2,.6,.3,1)}
-.e-hero--premio[data-escena=b] .hp-arte--camp .hp-camp{transform:scale(1)}
-.e-hero--premio .hp-textos{position:relative;z-index:4;display:grid;width:100%}
-.e-hero--premio .hp-textos>.hp-texto{grid-area:1/1;align-self:center}
-.e-hero--premio .hp-texto.hp-esc--a{transition:opacity .5s ease,transform .6s ease}
-.e-hero--premio .hp-texto.hp-esc--b{transform:translateY(18px);transition:opacity .6s ease .25s,transform .7s cubic-bezier(.2,.7,.2,1) .25s}
-.e-hero--premio[data-escena=b] .hp-texto.hp-esc--a{transform:translateY(-14px)}
-.e-hero--premio[data-escena=b] .hp-texto.hp-esc--b{transform:none}
-.e-hero--premio .hp-h1--b{font-size:clamp(40px,5vw,80px)}
-.hp-h1--b span{display:block;background:linear-gradient(90deg,#b77bff,#ff7ad1);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hp-nombres{margin:22px 0 28px;max-width:38ch;color:#d6cfe6;font-size:clamp(16px,1.3vw,19px);line-height:1.5}
-.esp .btn--violeta{background:#7b3dff;color:#fff;--barre:#fff}
-.esp .btn--violeta:hover{color:#12081f}
-.e-hero--premio[data-escena=b] .e-hero__pre{color:#c9b3ff}
-.hp-pts{position:absolute;z-index:5;left:var(--em);bottom:clamp(26px,4svh,44px);display:flex;gap:8px}
-.hp-pts button{width:28px;height:4px;padding:0;border:0;border-radius:2px;background:#ffffff38;cursor:pointer;transition:background-color .3s,width .3s}
-.hp-pts button::before{content:"";display:block;margin:-10px 0;height:24px}
-.hp-pts button[aria-pressed=true]{width:44px;background:#4d6bff}
-.e-hero--premio[data-escena=b] .hp-pts button[aria-pressed=true]{background:#a875ff}
-.hp-pts button:focus-visible{outline:2px solid #fff;outline-offset:4px}
-@media (min-width:720px) and (max-width:1100px) and (orientation:landscape){
-  .e-hero--premio .hp-arte--camp{max-width:56%}
-  .e-hero--premio .hp-h1--b{font-size:clamp(36px,4.6vw,56px)}
-}
-@media (max-width:719px),(orientation:portrait) and (max-width:1100px){
-  .e-hero--premio .hp-arte--camp{position:absolute;top:8px;left:0;right:0;margin-inline:auto;height:292px;width:min(100%,420px);max-width:none;aspect-ratio:auto;transform:translateY(10px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(0deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(0deg,transparent,#000 14%)}
-  .e-hero--premio .hp-arte--camp .hp-camp{object-position:50% 40%}
-  .e-hero--premio .hp-texto.hp-esc--b{padding-top:64px}
-  .e-hero--premio .hp-textos>.hp-texto{align-self:start}
-  .hp-pts{bottom:30px}
-}
-@media (prefers-reduced-motion:reduce){
-  .e-hero--premio .hp-esc,.e-hero--premio .hp-fondo-b,.e-hero--premio .hp-arte--camp .hp-camp{transition:opacity .3s ease;transform:none!important}
-}
-
 /* ===== Llamado a Discord: una imagen del juego y una de la comunidad, unidas en diagonal ===== */
 .esp .e-cta{background:#0a0e2e}
 .esp .e-cta>.cta-fondo{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}

@@ -90,7 +90,6 @@ if (campeones?.length) {
   const reales = campeones.filter(c => c.jugador && !/por confirmar/i.test(c.jugador)), cuenta = {};
   reales.forEach(c => cuenta[c.jugador] = (cuenta[c.jugador] || 0) + 1);
   const cifra = { torneos: campeones.length, participaciones: campeones.reduce((s, c) => s + (+c.jugadores || 0), 0), distintos: Object.keys(cuenta).length };
-  const hpT = $('[data-hp-torneos]'); if (hpT) hpT.textContent = cifra.torneos;
   $$('[data-cuenta]').forEach(b => { const k = b.dataset.cuenta; b.dataset.fin = cifra[k] ?? +k; b.textContent = (anim ? 0 : +b.dataset.fin).toLocaleString('es-MX') + (b.dataset.suf || ''); });
   /* Salón de la fama: los 5 primeros y un botón para ver a todos los campeones */
   const top = Object.entries(cuenta).sort((a, b) => b[1] - a[1] || reales.findLastIndex(c => c.jugador === b[0]) - reales.findLastIndex(c => c.jugador === a[0])), max = top[0]?.[1] || 1;
@@ -345,27 +344,3 @@ fetch('datos/patrocinadores.json').then(r => r.ok ? r.json() : null).then(d => {
   caja.querySelector('[data-patro-riel]').innerHTML = uno + uno.replace(/<a /g, '<a aria-hidden="true" tabindex="-1" ');
   caja.hidden = false;
 }).catch(() => {});
-
-/* Portada en dos escenas: el premio y los campeones. Cambia sola cada 6.5 s mientras se ve,
-   se pausa al pasar el mouse o al enfocar, y no cambia sola si el sistema pide menos movimiento. */
-(() => {
-  const h = document.querySelector('[data-escenas]'); if (!h) return;
-  const pts = [...h.querySelectorAll('.hp-pts button')], tA = h.querySelector('.hp-texto.hp-esc--a'), tB = h.querySelector('.hp-texto.hp-esc--b');
-  const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let n = 0, t = 0, mouse = false, foco = false, ve = true;
-  const pon = k => {
-    n = k; h.dataset.escena = k ? 'b' : 'a';
-    tA.inert = !!k; tB.inert = !k;
-    tA.setAttribute('aria-hidden', k ? 'true' : 'false'); tB.setAttribute('aria-hidden', k ? 'false' : 'true');
-    pts.forEach((p, i) => p.setAttribute('aria-pressed', i === k ? 'true' : 'false'));
-  };
-  const sigue = () => { clearTimeout(t); if (calma || mouse || foco || !ve || document.hidden) return; t = setTimeout(() => { pon(1 - n); sigue(); }, 6500); };
-  pts.forEach((p, i) => p.addEventListener('click', () => { pon(i); sigue(); }));
-  h.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { mouse = true; sigue(); } });
-  h.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { mouse = false; sigue(); } });
-  h.addEventListener('focusin', () => { foco = true; sigue(); });
-  h.addEventListener('focusout', e => { if (!h.contains(e.relatedTarget)) { foco = false; sigue(); } });
-  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { ve = e.isIntersecting; sigue(); }).observe(h);
-  document.addEventListener('visibilitychange', sigue);
-  pon(0); sigue();
-})();
