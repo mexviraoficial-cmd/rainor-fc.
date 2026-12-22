@@ -635,3 +635,12 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
 .red-c:has(.rc-img)::before{opacity:1;background:linear-gradient(90deg,#050608eb 0%,#050608cc 55%,#0506088c 100%),linear-gradient(0deg,#050608d9,transparent 65%)}
 .red-c>.rc-img{filter:blur(4px) saturate(.85);transform:scale(1.08)}
 .red-c:hover>.rc-img{transform:scale(1.12)}
+
+/* Banner de Comunidad: imágenes de los lados un poco difuminadas */
+.fondo-v .lado{filter:blur(3px) brightness(.85)}
+/* Tarjetas de Comunidad: al pasar el mouse o tocarlas se levantan y se ilumina el borde con el color de su red */
+.red-c{--brillo:#8e9cff;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.red-c.dc{--brillo:#5865f2}.red-c.tk{--brillo:#25f4ee}.red-c.yt{--brillo:#ff3355}.red-c.ig{--brillo:#dd2a7b}
+.red-c:focus-visible,.red-c:active{transform:translateY(-4px);box-shadow:0 0 0 1.5px var(--brillo),0 18px 50px -16px var(--brillo),0 0 34px -8px var(--brillo)}
+@media(hover:hover){.red-c:hover{transform:translateY(-4px);box-shadow:0 0 0 1.5px var(--brillo),0 18px 50px -16px var(--brillo),0 0 34px -8px var(--brillo)}}
+@media(prefers-reduced-motion:reduce){.red-c:hover,.red-c:focus-visible,.red-c:active{transform:none}}
