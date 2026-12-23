@@ -71,8 +71,11 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
 {
   const riel = $('.riel'), sl = $$('.s'), n = sl.length, pts = $$('.puntos button'), pase = $('.pase'); let act = 0, x0 = null, l0 = 0, movio = false;
   const ir = i => riel.scrollTo({ left: ((i % n) + n) % n * riel.clientWidth, behavior: calma.matches ? 'auto' : 'smooth' });
-  const mira = () => { const a = Math.round(riel.scrollLeft / riel.clientWidth); if (a === act && sl[a].classList.contains('act')) return; act = a; pts.forEach((b, i) => b.setAttribute('aria-current', i === act)); sl.forEach((s, i) => s.classList.toggle('act', i === act)); };
+  /* Si el Inicio estaba oculto al cargar (se abrió otra sección), el carrusel mide 0 de ancho: se espera a que se vea */
+  const mira = () => { if (!riel.clientWidth) return; const a = Math.max(0, Math.min(n - 1, Math.round(riel.scrollLeft / riel.clientWidth))); if (a === act && sl[a].classList.contains('act')) return; act = a; pts.forEach((b, i) => b.setAttribute('aria-current', i === act)); sl.forEach((s, i) => s.classList.toggle('act', i === act)); };
   riel.addEventListener('scroll', mira, { passive: true }); act = -1; mira(); riel.classList.add('vivo');
+  /* Cuando el carrusel vuelve a verse (al regresar al Inicio) se marca otra vez la foto activa, con sus letras */
+  if ('ResizeObserver' in window) new ResizeObserver(() => { if (riel.clientWidth && !riel.querySelector('.s.act')) { act = -1; mira(); } }).observe(riel);
   pts.forEach((b, i) => { b.onclick = () => ir(i); b.querySelector('i').addEventListener('animationend', () => { if (b.getAttribute('aria-current') === 'true') ir(act + 1); }); });
   /* Se detiene cuando la portada no se ve o la pestaña está oculta */
   new IntersectionObserver(e => pase.classList.toggle('quieto', !e[0].isIntersecting)).observe(pase);
