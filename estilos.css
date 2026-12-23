@@ -950,3 +950,8 @@ img.llega{animation:img-llega .4s ease-out}
 .lista button span.cp-nom{color:#fff;font-size:inherit;flex:0 1 auto}
 .lista button span.cp-x{flex:0 0 auto;font-size:11px;color:#f5c842;letter-spacing:.08em}
 .lista .cp-top button span.cp-nom{font-size:clamp(26px,2.3vw,36px)}
+.lista .cp-eti{max-width:calc(100% - 52px)}
+.lista button span.cp-nom{white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.2}
+.lista li:not(.cp-top) button{padding-block:6px}
+/* Botón de Discord de la tarjeta de avisos: cabe aunque la tarjeta sea angosta */
+.sigue .av .dc-btn{max-width:100%;white-space:normal;text-align:left;line-height:1.2}
