@@ -911,3 +911,14 @@ img.llega{animation:img-llega .4s ease-out}
 .anim .mos>*{animation:hp-entra-k var(--mov-entrada) var(--mov-entra) backwards}
 .anim .mos>:nth-child(2){animation-delay:var(--mov-cascada)}
 @keyframes hp-entra-k{from{opacity:0;transform:translate3d(0,var(--mov-dist),0)}}
+
+/* ===== Transición entre secciones: una sola, suave y en todo el sitio =====
+   Al cambiar de apartado, lo anterior se desvanece rápido y lo nuevo entra subiendo un poco.
+   Al bajar, cada bloque de cualquier sección (también los del Inicio) aparece igual, una sola vez. */
+::view-transition-old(root){animation:vt-sale-s .18s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-entra-s .45s cubic-bezier(.2,.7,.2,1) .08s both}
+@keyframes vt-sale-s{to{opacity:0}}
+@keyframes vt-entra-s{from{opacity:0;transform:translateY(24px)}}
+.anim .panel.entra{animation:vt-entra-s .45s cubic-bezier(.2,.7,.2,1) backwards}
+#portada .explora .tile.rev{transition-duration:var(--mov-entrada)}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}.anim .panel.entra{animation:none}}
