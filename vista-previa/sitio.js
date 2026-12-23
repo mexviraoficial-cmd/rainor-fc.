@@ -31,9 +31,17 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
 /* Cada bloque del menú abre su apartado como una página aparte, desde arriba */
 {
   const panes = $$('.panel'), navs = $$('nav#menu a[href^="#"]');
-  const abrir = (id, destino) => {
+  /* Al cambiar de apartado: la página actual sale hacia arriba y la nueva entra desde abajo
+     (View Transitions; donde no existe, el apartado entra con la animación .entra de siempre) */
+  const vt = !!document.startViewTransition && anim;
+  const abrir = (id, destino, primera) => {
     const p = panes.find(x => x.id === id) || panes[0];
-    panes.forEach(x => { const ok = x === p; if (ok && x.hidden) { x.classList.remove('entra'); void x.offsetWidth; x.classList.add('entra'); } x.hidden = !ok; });
+    if (vt && !primera && p.hidden) { const t = document.startViewTransition(() => cambia(p, destino, true)); t.finished.catch(() => {}); }
+    else cambia(p, destino, false);
+  };
+  const cambia = (p, destino, conVt) => {
+    panes.forEach(x => { const ok = x === p; if (ok && x.hidden && !conVt) { x.classList.remove('entra'); void x.offsetWidth; x.classList.add('entra'); } x.hidden = !ok; });
+    document.dispatchEvent(new CustomEvent('apartado', { detail: p }));
     const hash = p.id === 'portada' ? 'inicio' : p.id;
     navs.forEach(a => { const ok = a.getAttribute('href') === '#' + hash; a.classList.toggle('aqui', ok); ok ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
     $$('.drop').forEach(d => d.querySelector('.drop-b').classList.toggle('aqui', !!d.querySelector('a.aqui')));
@@ -44,7 +52,7 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
   /* Busca en qué apartado está lo que se pidió */
   const ve = h => { if (!h || h === 'inicio' || h === 'contenido') return ['portada', null]; const el = document.getElementById(h); const p = el?.closest('.panel'); return p ? [p.id, el] : null; };
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; if (a.classList.contains('arriba')) { e.preventDefault(); scrollTo({ top: 0, behavior: calma.matches ? 'auto' : 'smooth' }); return; } const r = ve(a.getAttribute('href').slice(1)); if (!r) return; e.preventDefault(); menu(false); abrir(r[0], r[1]); });
-  const r = ve(location.hash.slice(1)) || ['portada', null]; abrir(r[0], r[1]);
+  const r = ve(location.hash.slice(1)) || ['portada', null]; abrir(r[0], r[1], true);
   addEventListener('hashchange', () => { const r = ve(location.hash.slice(1)); if (r) abrir(r[0], r[1]); });
 }
 
@@ -81,6 +89,10 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
 const lee = n => fetch('datos/' + n + '.json', { cache: 'no-cache' }).then(r => r.json()).catch(e => (console.error('Revisa datos/' + n + '.json:', e.message), null));
 let [torneos, grupos, campeones, videos, eventos, noticias, ucl] = await Promise.all(['torneos', 'grupos', 'campeones', 'videos', 'eventos', 'noticias', 'champions'].map(lee));
 
+/* Entre bloque y bloque se cede el turno al navegador: así la entrada de la página sigue fluida
+   mientras se arman las secciones (antes se armaba todo de golpe, ~220 ms sin pintar) */
+const pausa = () => new Promise(r => (window.scheduler?.yield ? scheduler.yield().then(r) : setTimeout(r, 0)));
+await pausa();
 /* Campeones, cifras y salón de la fama */
 if (campeones?.length) {
   const C = [...campeones].reverse(), d = $('#ficha'); let n = 0;
@@ -152,6 +164,7 @@ if (campeones?.length) {
 
 $$('[data-cuenta]').forEach(b => { if (b.dataset.fin) return; b.dataset.fin = +b.dataset.cuenta || 0; b.textContent = (anim ? 0 : +b.dataset.fin) + (b.dataset.suf || ''); });
 
+await pausa();
 /* Próximo torneo: el que ya empezó se quita solo, con cuenta regresiva */
 if (torneos) {
   const prox = () => torneos.filter(t => !t.fecha || hora(t.fecha) > Date.now()).sort((a, b) => (hora(a.fecha) ?? Infinity) - (hora(b.fecha) ?? Infinity));
@@ -173,6 +186,7 @@ if (torneos) {
   if (t?.fecha) { const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Event', name: `Rainor FC, torneo ${t.numero} de FC Mobile`, startDate: t.fecha + ':00-06:00', eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', location: { '@type': 'VirtualLocation', url: 'https://discord.gg/4aphfzBJG' }, organizer: { '@type': 'Organization', name: 'Rainor FC' } }); document.head.append(s); }
 }
 
+await pausa();
 /* Grupos: la tabla sale de los marcadores */
 const aviso = '<li class="av"><h3 class="a">No te pierdas <em>un partido</em></h3><p>Avisos en Discord</p><a class="dc-btn dc-btn--chico" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete al Discord</a></li>';
 /* Equipo con su bandera a la izquierda, como los escudos en los calendarios de esports */
@@ -206,6 +220,7 @@ if (grupos) {
   $$('[data-sigue] [data-grupo] .pt-ir').forEach(a => a.addEventListener('click', () => { const g = a.closest('[data-grupo]').dataset.grupo; setTimeout(() => $(`[data-letras] button[aria-label="Grupo ${CSS.escape(g)}"]`)?.click(), 60); }));
 }
 
+await pausa();
 /* Champions: tabla de la fase liga calculada con los marcadores */
 if (ucl?.equipos?.length) {
   pon('[data-ucl-temp]', ucl.temporada || ''); if (ucl.final) pon('[data-ucl-final]', ucl.final);
@@ -245,6 +260,7 @@ if (ucl?.equipos?.length) {
   $('[data-ucl-bombos]').innerHTML = [1, 2, 3, 4].map(b => `<div><p class="bom">Bombo ${b}</p><ul>${ucl.equipos.filter(e => e.bombo === b).map(e => `<li>${nombre(e.nombre)}</li>`).join('')}</ul></div>`).join('');
 }
 
+await pausa();
 /* Eventos de FC Mobile: activos, próximos y los que terminaron en el último mes */
 const ahora = Date.now(), vivos = [], DIA = 864e5;
 if (eventos) {
@@ -268,6 +284,7 @@ if (eventos) {
   $$('.ev-f[data-local]').forEach(im => im.addEventListener('error', () => { im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src = `../img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); im.nextElementSibling?.remove(); }, { once: true }));
 }
 
+await pausa();
 /* Noticias al estilo de EA: imagen arriba, etiqueta, fecha, título y resumen. Abren la nota original */
 if (noticias?.length) {
   /* Los avisos de Rainor FC van en Torneos; lo demás, en Eventos y noticias */
@@ -308,6 +325,7 @@ $$('.lado[data-local]').forEach(im => { const f = () => { im.src = `../img/${im.
 
 $$('.cab-img .fd-img[data-local]').forEach(im => { const f = () => { im.src = `../img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); im.nextElementSibling?.remove(); }; if (im.complete && !im.naturalWidth) f(); else im.addEventListener('error', f, { once: true }); });
 
+await pausa();
 /* Videos de YouTube: al tocarlos abren el short en YouTube */
 if (videos) {
   const V = ['celular', 'duelo', 'red', 'corona', 'reto', 'equipo', 'celular', 'duelo'];
@@ -353,6 +371,13 @@ const carrusel = fila => { if (!fila || fila.dataset.carr) return; fila.dataset.
 };
 carrusel($('[data-videos]'));
 
+/* Imágenes: aparecen con un fundido corto al terminar de cargar, en vez de saltar de golpe */
+if (anim) {
+  const suave = img => { if (img.complete || img.dataset.fundido) return; img.dataset.fundido = 1; if (img.closest('.e-hero,.pase .s,.cab-img,.lu,.fc-p')) return; img.classList.add('carga'); const listo = () => { img.classList.remove('carga'); img.classList.add('llega'); }; img.addEventListener('load', listo, { once: true }); img.addEventListener('error', () => img.classList.remove('carga'), { once: true }); };
+  $$('img').forEach(suave);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && (n.tagName === 'IMG' ? suave(n) : n.querySelectorAll?.('img').forEach(suave))))).observe(document.body, { childList: true, subtree: true });
+}
+
 /* Animación al bajar: cada bloque aparece cuando entra a la pantalla */
 if (anim && 'IntersectionObserver' in window) {
   /* Bloques que se activan una vez: líneas, barras y números */
@@ -361,7 +386,15 @@ if (anim && 'IntersectionObserver' in window) {
     if (el.matches('[data-resumen]')) { const fin = parseInt(el.textContent) || 0, t0 = performance.now(), paso = t => { const k = Math.min(1, (t - t0) / 500); el.textContent = `${Math.round(fin * (1 - (1 - k) ** 3))} torneos jugados`; if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); } }), { rootMargin: '0px 0px -12% 0px' });
   $$('.cab,.pasos,.ev,.fama,.cifras,[data-resumen]').forEach(el => una.observe(el));
   const io = new IntersectionObserver(es => { let k = 0; es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el); el.style.setProperty('--d', Math.min(k++, 6) * .06 + 's'); el.classList.add('vis'); el.addEventListener('transitionend', ev => { if (ev.target === el && ev.propertyName === 'transform') { el.classList.remove('rev', 'vis', 'zoom'); el.style.removeProperty('--d'); } }); }); }, { rootMargin: '0px 0px -8% 0px' });
-  $$('.cifras>div,.cab,.prox>*,.pasos li,.sub,.tri>.k,.banda,.letras,.par>.k,.nota,.ev,.filtros,.nt,.com>a,.fama,.vids>a,details,.lista li,footer>div>*').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) return; el.classList.add('rev'); if (el.matches('.nt,.ev,.com>a,.tri>.k')) el.classList.add('zoom'); io.observe(el); });
+  /* Se preparan solo los bloques que están abajo de la pantalla. Los apartados ocultos se preparan
+     la primera vez que se abren (antes no se animaban porque al cargar no se veían) */
+  const SEL = '.cifras>div,.cab,.prox>*,.pasos li,.sub,.tri>.k,.banda,.letras,.par>.k,.nota,.ev,.filtros,.nt,.com>a,.fama,.vids>a,details,.lista li,footer>div>*';
+  /* Bloques de los apartados nuevos que no tienen regla propia: entran completos */
+  const generico = el => el.matches('.sec.panel>*') && !el.matches(SEL) && !el.querySelector(SEL);
+  const prepara = raiz => $$(SEL + ',.sec.panel>*').filter(el => raiz.contains(el) && !el.closest('[hidden]') && (el.matches(SEL) || generico(el))).forEach(el => { if (el.getBoundingClientRect().top < innerHeight) return; el.classList.add('rev'); if (el.matches('.nt,.ev,.com>a,.tri>.k')) el.classList.add('zoom'); io.observe(el); });
+  prepara(document.body);
+  const listos = new WeakSet();
+  document.addEventListener('apartado', e => { const p = e.detail; if (listos.has(p)) return; listos.add(p); requestAnimationFrame(() => requestAnimationFrame(() => prepara(p))); });
 } else $$('.pasos,.ev,.fama,.cab').forEach(el => el.classList.add('vista'));
 })();
 
