@@ -175,6 +175,8 @@ function introHero() {
   const quita = () => document.documentElement.classList.remove('e-js');
   if (!G) return quita();
   G.timeline({ defaults: { ease: 'power2.out', duration: .45 }, onComplete: quita })
+    /* El arte del premio se asienta mientras entra el texto */
+    .fromTo('.hp-arte', { opacity: 0, y: 20, scale: .97 }, { opacity: 1, y: 0, scale: 1, duration: .5, clearProps: 'transform' }, 0)
     .fromTo('.e-hero__h1 .l', { y: 0, yPercent: 100 }, { y: 0, yPercent: 0, stagger: .04 }, 0)
     .fromTo('.e-hero [data-e-sube]', { opacity: 0, y: 16 }, { opacity: 1, y: 0, stagger: .06 }, .15)
     .fromTo('.e-cinta', { opacity: 0, y: 16 }, { opacity: 1, y: 0 }, .25);

@@ -818,8 +818,7 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
 @media (max-width:719px){.llaves{grid-template-columns:1fr 1fr;gap:10px}.llave{padding:12px}.ll-e{font-size:14px}@keyframes llave-in{from{opacity:0;transform:translateY(10px)}}}
 @media (prefers-reduced-motion:reduce){.llave{animation:none}.camino button{transition:none}}
 
-/* =====================================================================
-   MOVIMIENTO · nivel intenso
+/* ==============================================================   MOVIMIENTO · nivel intenso
    Cambia aquí duraciones y distancias. Solo se animan transform y opacity.
    ===================================================================== */
 :root{
@@ -879,3 +878,26 @@ header.oculto{transform:translateY(-100%);transition-timing-function:var(--mov-s
   .dc-btn,.dc-btn::before{transition:none}
 }
 .sigue .av .dc-btn{text-decoration:none}
+=======
+/* ===== Transiciones: mismas reglas en todo el sitio =====
+   Entradas de 180-450 ms con salida suave, una sola vez, solo opacidad y posición. */
+/* Revelado al bajar: más corto y con menos recorrido */
+.rev{transform:translateY(24px);transition:opacity .45s cubic-bezier(.16,1,.3,1) var(--d,0s),transform .45s cubic-bezier(.16,1,.3,1) var(--d,0s)}
+.rev.zoom{transform:translateY(16px) scale(.97)}
+/* Cambio de apartado (View Transitions): el encabezado se queda quieto, el contenido sale hacia arriba y el nuevo entra desde abajo */
+header{view-transition-name:cabecera}
+.progreso{view-transition-name:avance}
+::view-transition-group(cabecera),::view-transition-old(cabecera),::view-transition-new(cabecera),::view-transition-group(avance),::view-transition-old(avance),::view-transition-new(avance){animation:none}
+::view-transition-old(root){animation:vt-sale .14s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-entra .4s cubic-bezier(.16,1,.3,1) .1s both}
+@keyframes vt-sale{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vt-entra{from{opacity:0;transform:translateY(22px)}}
+/* Menú del celular: las opciones entran en cascada corta al abrirlo */
+header.abierto nav>*{animation:menu-in .3s cubic-bezier(.16,1,.3,1) backwards}
+header.abierto nav>:nth-child(2){animation-delay:.03s}header.abierto nav>:nth-child(3){animation-delay:.06s}header.abierto nav>:nth-child(4){animation-delay:.09s}header.abierto nav>:nth-child(5){animation-delay:.12s}header.abierto nav>:nth-child(n+6){animation-delay:.15s}
+@keyframes menu-in{from{opacity:0;transform:translateY(10px)}}
+/* Imágenes: fundido corto al terminar de cargar */
+img.carga{opacity:0}
+img.llega{animation:img-llega .4s ease-out}
+@keyframes img-llega{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){img.carga{opacity:1}::view-transition-old(root),::view-transition-new(root){animation:none}}

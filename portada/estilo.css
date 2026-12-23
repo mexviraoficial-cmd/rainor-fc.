@@ -41,7 +41,8 @@ html{overflow-x:clip}
 .esp .msk>span{display:inline-block;will-change:transform}
 
 /* ---------- Botones: rectos con corte diagonal y barrido de color ---------- */
-.esp .btn{--c:var(--corte);position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;font-weight:800;font-stretch:110%;text-transform:uppercase;letter-spacing:.04em;font-size:.9375rem;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%);transition:color .25s var(--ease);will-change:transform}
+.esp .btn{--c:var(--corte);position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;font-weight:800;font-stretch:110%;text-transform:uppercase;letter-spacing:.04em;font-size:.9375rem;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%);transition:color .25s var(--ease),transform .15s var(--ease);will-change:transform}
+.esp .btn:active{transform:scale(.97)}
 .esp .btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--barre);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 .esp .btn:hover::before{transform:scaleX(1);transform-origin:left}
 .esp .btn--azul{background:var(--azul);color:#fff;--barre:#fff}.esp .btn--azul:hover{color:var(--fondo)}
@@ -325,3 +326,6 @@ html{overflow-x:clip}
 .esp .e-cinta span{color:#ffffff80}
 /* Movimientos de la portada: 3 veces y se detienen */
 .esp .fila__fecha .vivo,.esp .e-pista span,.esp .vid a:hover .vid__play::before,.esp .vid a:focus-visible .vid__play::before{animation-iteration-count:3}
+/* El arte del premio arranca oculto y app.js lo hace entrar (si algo falla, se muestra a los 3 s) */
+.e-js .esp .hp-arte{opacity:0}
+@media (prefers-reduced-motion:reduce){.e-js .esp .hp-arte{opacity:1}}
