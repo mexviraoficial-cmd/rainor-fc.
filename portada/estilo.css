@@ -73,8 +73,6 @@ html{overflow-x:clip}
   .esp .e-hero__h1{font-size:clamp(6rem,13.2vw,15rem)}
   .esp .e-hero__h1 .linea{display:inline-block}
 }
-.e-js .esp .e-hero__h1 .l{transform:translateY(105%)}
-.e-js .esp .e-hero [data-e-sube]{opacity:0}
 
 /* ---------- 2. Cinta inclinada ---------- */
 .esp .e-cinta{position:relative;z-index:2;margin-top:calc(-1 * clamp(26px,3.4vw,52px));transform:rotate(-3deg);background:var(--azul);padding:clamp(12px,1.4vw,20px) 0;overflow:hidden;width:110vw;margin-left:calc(50% - 55vw)}
@@ -186,7 +184,6 @@ html{overflow-x:clip}
 /* ---------- Menos movimiento ---------- */
 @media (prefers-reduced-motion:reduce){
   .esp *,.esp *::before,.esp *::after{animation:none!important;transition-duration:.01ms!important}
-  .e-js .esp .e-hero__h1 .l{transform:none}.e-js .esp .e-hero [data-e-sube]{opacity:1}
   .esp .card img,.esp .vid__img img{transform:none!important}
   .esp .e-fondo-txt{display:none}
 }
@@ -326,6 +323,16 @@ html{overflow-x:clip}
 .esp .e-cinta span{color:#ffffff80}
 /* Movimientos de la portada: 3 veces y se detienen */
 .esp .fila__fecha .vivo,.esp .e-pista span,.esp .vid a:hover .vid__play::before,.esp .vid a:focus-visible .vid__play::before{animation-iteration-count:3}
-/* El arte del premio arranca oculto y app.js lo hace entrar (si algo falla, se muestra a los 3 s) */
-.e-js .esp .hp-arte{opacity:0}
-@media (prefers-reduced-motion:reduce){.e-js .esp .hp-arte{opacity:1}}
+
+/* ===== Entrada de la portada: solo con CSS =====
+   Corre en la tarjeta gráfica desde el primer cuadro: no espera a que cargue el JavaScript ni se traba
+   mientras se arman las demás secciones. Orden: arte, etiqueta, título, texto, fecha y botón (todo en menos de 0.8 s). */
+@keyframes hp-entra{from{opacity:0;transform:translate3d(0,var(--mov-dist,16px),0)}}
+.anim .esp .hp-arte{animation:hp-entra .6s var(--mov-entra,ease-out) .04s backwards}
+.anim .esp .hp-texto>*{animation:hp-entra .45s var(--mov-entra,ease-out) backwards}
+.anim .esp .hp-texto>:nth-child(1){animation-delay:.08s}
+.anim .esp .hp-texto>:nth-child(2){animation-delay:.14s}
+.anim .esp .hp-texto>:nth-child(3){animation-delay:.2s}
+.anim .esp .hp-texto>:nth-child(4){animation-delay:.26s}
+.anim .esp .hp-texto>:nth-child(5){animation-delay:.32s}
+.anim .esp .e-cinta{animation:hp-entra .45s var(--mov-entra,ease-out) .34s backwards}

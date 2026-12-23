@@ -901,3 +901,13 @@ img.carga{opacity:0}
 img.llega{animation:img-llega .4s ease-out}
 @keyframes img-llega{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){img.carga{opacity:1}::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* ===== Entrada al abrir la página: menos cosas moviéndose a la vez =====
+   El encabezado ya no baja desde arriba (solo aparece), el escudo no rebota y
+   las tarjetas del Inicio suben poco y rápido. */
+.anim header{animation:fondo .3s ease-out backwards}
+.anim header .escudo{animation:none}
+.anim .cinta{animation:fondo .3s ease-out .2s backwards}
+.anim .mos>*{animation:hp-entra-k var(--mov-entrada) var(--mov-entra) backwards}
+.anim .mos>:nth-child(2){animation-delay:var(--mov-cascada)}
+@keyframes hp-entra-k{from{opacity:0;transform:translate3d(0,var(--mov-dist),0)}}
