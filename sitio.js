@@ -21,7 +21,11 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
 {
   const barra = $('.progreso'), arriba = $('.arriba'); let pend = false;
   const pinta = () => { pend = false; const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - innerHeight); barra.style.transform = `scaleX(${p})`; cab.classList.toggle('solido', scrollY > 20); arriba.classList.toggle('ver', scrollY > innerHeight * 1.2); };
-  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(pinta); } }, { passive: true }); pinta();
+  /* Menú: se oculta al bajar y vuelve al subir (umbral de 8 px para no temblar) */
+  let yAnt = scrollY;
+  const esconde = () => { const y = scrollY, abierto = cab.classList.contains('abierto') || !!$('.drop.abierto') || cab.contains(document.activeElement);
+    if (Math.abs(y - yAnt) < 8) return; cab.classList.toggle('oculto', y > yAnt && y > 240 && !abierto); yAnt = y; };
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(() => { pinta(); esconde(); }); } }, { passive: true }); pinta();
 }
 
 /* Cada bloque del menú abre su apartado como una página aparte, desde arriba */
@@ -52,7 +56,7 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
   addEventListener('hashchange', () => { const r = ve(location.hash.slice(1)); if (r) abrir(r[0], r[1]); });
 }
 
-/* Menú desplegable de Competencias (Mundial 2026 y Champions) */
+/* Menú desplegable de Torneos (Mundial 2026, Champions y creadores) */
 {
   const D = $$('.drop'), cierra = () => D.forEach(d => { d.classList.remove('abierto'); d.querySelector('.drop-b').setAttribute('aria-expanded', 'false'); });
   D.forEach(d => { const b = d.querySelector('.drop-b');
@@ -67,11 +71,15 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
 {
   const riel = $('.riel'), sl = $$('.s'), n = sl.length, pts = $$('.puntos button'), pase = $('.pase'); let act = 0, x0 = null, l0 = 0, movio = false;
   const ir = i => riel.scrollTo({ left: ((i % n) + n) % n * riel.clientWidth, behavior: calma.matches ? 'auto' : 'smooth' });
-  const mira = () => { const a = Math.round(riel.scrollLeft / riel.clientWidth); if (a === act && sl[a].classList.contains('act')) return; act = a; pts.forEach((b, i) => b.setAttribute('aria-current', i === act)); sl.forEach((s, i) => s.classList.toggle('act', i === act)); };
+  /* Si el Inicio estaba oculto al cargar (se abrió otra sección), el carrusel mide 0 de ancho: se espera a que se vea */
+  const mira = () => { if (!riel.clientWidth) return; const a = Math.max(0, Math.min(n - 1, Math.round(riel.scrollLeft / riel.clientWidth))); if (a === act && sl[a].classList.contains('act')) return; act = a; pts.forEach((b, i) => b.setAttribute('aria-current', i === act)); sl.forEach((s, i) => s.classList.toggle('act', i === act)); };
   riel.addEventListener('scroll', mira, { passive: true }); act = -1; mira(); riel.classList.add('vivo');
+  /* Cuando el carrusel vuelve a verse (al regresar al Inicio) se marca otra vez la foto activa, con sus letras */
+  if ('ResizeObserver' in window) new ResizeObserver(() => { if (riel.clientWidth && !riel.querySelector('.s.act')) { act = -1; mira(); } }).observe(riel);
   pts.forEach((b, i) => { b.onclick = () => ir(i); b.querySelector('i').addEventListener('animationend', () => { if (b.getAttribute('aria-current') === 'true') ir(act + 1); }); });
   /* Se detiene cuando la portada no se ve o la pestaña está oculta */
   new IntersectionObserver(e => pase.classList.toggle('quieto', !e[0].isIntersecting)).observe(pase);
+  { let tt; pase.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; pase.classList.add('tocado'); clearTimeout(tt); tt = setTimeout(() => pase.classList.remove('tocado'), 6000); }, { passive: true }); }
   document.addEventListener('visibilitychange', () => pase.classList.toggle('quieto', document.hidden));
   riel.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && e.target === riel) { e.preventDefault(); ir(act + d); } };
   riel.onpointerdown = e => { if (e.pointerType !== 'mouse' || e.button) return; x0 = e.clientX; l0 = riel.scrollLeft; movio = false; };
@@ -84,11 +92,21 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
 const lee = n => fetch('datos/' + n + '.json', { cache: 'no-cache' }).then(r => r.json()).catch(e => (console.error('Revisa datos/' + n + '.json:', e.message), null));
 let [torneos, grupos, campeones, videos, eventos, noticias, ucl] = await Promise.all(['torneos', 'grupos', 'campeones', 'videos', 'eventos', 'noticias', 'champions'].map(lee));
 
+/* Entre bloque y bloque se cede el turno al navegador: así la entrada de la página sigue fluida
+   mientras se arman las secciones (antes se armaba todo de golpe, ~220 ms sin pintar) */
+const pausa = () => new Promise(r => (window.scheduler?.yield ? scheduler.yield().then(r) : setTimeout(r, 0)));
+await pausa();
 /* Campeones, cifras y salón de la fama */
 if (campeones?.length) {
   const C = [...campeones].reverse(), d = $('#ficha'); let n = 0;
-  pon('[data-campeon]', C[0].jugador); pon('[data-resumen]', `${C.length} torneos jugados`);
-  $('[data-lista]').innerHTML = C.map((c, i) => `<li><button type="button" data-i="${i}" aria-label="${esc(c.jugador)}, torneo ${c.torneo}"><span>${esc(c.jugador)}</span><span class="t"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3a5 5 0 0 1-4.2 4.9A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1a5 5 0 0 1-2.8-3A5 5 0 0 1 4 8V5h3V3zm-1 4v1a3 3 0 0 0 1.2 2.4C7.1 10 7 9.5 7 9V7H6zm11 0v2c0 .5-.1 1-.2 1.4A3 3 0 0 0 18 8V7h-1z"/></svg>${c.torneo}</span></button></li>`).join('');
+  pon('[data-campeon]', C[0].jugador); pon('[data-campeon-num]', C[0].torneo); pon('[data-resumen]', `${C.length} torneos jugados`);
+  /* Lista de campeones: el último arriba, destacado; los demás como línea de tiempo. "2.º título" sale cuando alguien repite */
+  const veces = {}, nTit = new Map(); campeones.forEach(c => { veces[c.jugador] = (veces[c.jugador] || 0) + 1; nTit.set(c, veces[c.jugador]); });
+  const tit = c => nTit.get(c) > 1 ? `<span class="cp-x">${nTit.get(c)}.º título</span>` : '';
+  const copa = '<svg class="cp-copa" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3a5 5 0 0 1-4.2 4.9A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1a5 5 0 0 1-2.8-3A5 5 0 0 1 4 8V5h3V3zm-1 4v1a3 3 0 0 0 1.2 2.4C7.1 10 7 9.5 7 9V7H6zm11 0v2c0 .5-.1 1-.2 1.4A3 3 0 0 0 18 8V7h-1z"/></svg>';
+  $('[data-lista]').innerHTML = C.map((c, i) => i === 0
+    ? `<li class="cp-top"><button type="button" data-i="0" aria-label="Último campeón: ${esc(c.jugador)}, torneo ${c.torneo}"><span class="cp-num" aria-hidden="true">${c.torneo}</span>${copa}<span class="cp-eti">Último campeón · Torneo ${c.torneo}</span><span class="cp-nom">${esc(c.jugador)}</span>${tit(c)}</button></li>`
+    : `<li><button type="button" data-i="${i}" aria-label="${esc(c.jugador)}, torneo ${c.torneo}"><span class="cp-n">${c.torneo}</span><span class="cp-nom">${esc(c.jugador)}</span>${tit(c)}</button></li>`).join('');
   if ($('[data-tri]')) $('[data-tri]').innerHTML = C.slice(0, 3).map((c, i) => c.ilustracion
     ? `<button type="button" class="k tilt ilu" data-i="${i}"><img class="ilu-img" src="${esc(c.ilustracion)}" width="900" height="1200" alt="" loading="lazy" decoding="async" onerror="this.src='img/${FOTOS[i]}-900.webp';this.onerror=null;this.closest('.ilu').classList.add('sin')"><span class="ilu-tag">Ilustración creada con IA</span><div class="ilu-tx"><p>Torneo ${c.torneo}${c.apodo ? ` · ${esc(c.apodo)}` : ''}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></div></button>`
     : `<button type="button" class="k tilt" data-i="${i}">${foto(FOTOS[i], '(max-width:720px) 130vw,33vw')}<p>Torneo ${c.torneo}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></button>`).join('');
@@ -155,13 +173,14 @@ if (campeones?.length) {
 
 $$('[data-cuenta]').forEach(b => { if (b.dataset.fin) return; b.dataset.fin = +b.dataset.cuenta || 0; b.textContent = (anim ? 0 : +b.dataset.fin) + (b.dataset.suf || ''); });
 
+await pausa();
 /* Próximo torneo: el que ya empezó se quita solo, con cuenta regresiva */
 if (torneos) {
   const prox = () => torneos.filter(t => !t.fecha || hora(t.fecha) > Date.now()).sort((a, b) => (hora(a.fecha) ?? Infinity) - (hora(b.fecha) ?? Infinity));
   const caja = $('[data-prox]'), lista = prox(), t = lista[0];
   const tarjeta = t => { const f = hora(t.fecha), g = t.lugares % 4 ? '' : `${t.lugares / 4} grupos de 4`;
-    return `<article class="k tor"><div class="top"><span class="chip on">Próximo</span><span class="chip">${f ? diaH(f) : 'Fecha por anunciar'}</span></div><h3 class="a">Torneo ${esc(t.numero)}</h3>${f ? `<div class="reloj" data-reloj="${esc(t.fecha)}">${['Días', 'Horas', 'Min', 'Seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>` : '<p class="espera"><i><span></span></i>Fecha por anunciar. Te avisamos en Discord.</p>'}<dl>${[['Lugares', t.lugares], ['Entrada', t.entrada], ['Premio', t.premio], ['Formato', g]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl><a class="b" href="https://discord.gg/4aphfzBJG">Inscribirme en Discord</a></article>`; };
-  caja.innerHTML = (t ? tarjeta(t) : '') + (lista[1] ? lista.slice(1, 2).map(tarjeta).join('') : `<div class="k aviso"><div><h3 class="a">${t ? 'Después del ' + esc(t.numero) : 'Pronto, el siguiente'}</h3><p>Los torneos se anuncian primero en Discord. Activa las notificaciones para apartar tu lugar antes que nadie.</p></div><a class="b" href="https://discord.gg/4aphfzBJG">Activar avisos</a></div>`);
+    return `<article class="k tor"><div class="top"><span class="chip on">Próximo</span><span class="chip">${f ? diaH(f) : 'Fecha por anunciar'}</span></div><h3 class="a">Torneo ${esc(t.numero)}</h3>${f ? `<div class="reloj" data-reloj="${esc(t.fecha)}">${['Días', 'Horas', 'Min', 'Seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>` : '<p class="espera"><i><span></span></i>Fecha por anunciar. Te avisamos en Discord.</p>'}<dl>${[['Lugares', t.lugares], ['Entrada', t.entrada], ['Premio', t.premio], ['Formato', g]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl><a class="dc-btn dc-btn--chico" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete al Discord</a></article>`; };
+  caja.innerHTML = (t ? tarjeta(t) : '') + (lista[1] ? lista.slice(1, 2).map(tarjeta).join('') : `<div class="k aviso"><div><h3 class="a">${t ? 'Después del ' + esc(t.numero) : 'Pronto, el siguiente'}</h3><p>Los torneos se anuncian primero en Discord. Activa las notificaciones para apartar tu lugar antes que nadie.</p></div><a class="dc-btn dc-btn--chico" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete al Discord</a></div>`);
   /* Portada: cuenta regresiva grande en la primera diapositiva */
   const rp = $('[data-reloj-portada]');
   if (rp) rp.innerHTML = t && hora(t.fecha) ? `<div class="reloj reloj--portada" data-reloj="${esc(t.fecha)}">${['días', 'horas', 'min', 'seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>` : '<p class="fecha-p">Fecha por anunciar</p>';
@@ -176,8 +195,9 @@ if (torneos) {
   if (t?.fecha) { const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Event', name: `Rainor FC, torneo ${t.numero} de FC Mobile`, startDate: t.fecha + ':00-06:00', eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', location: { '@type': 'VirtualLocation', url: 'https://discord.gg/4aphfzBJG' }, organizer: { '@type': 'Organization', name: 'Rainor FC' } }); document.head.append(s); }
 }
 
+await pausa();
 /* Grupos: la tabla sale de los marcadores */
-const aviso = '<li class="av"><h3 class="a">No te pierdas <em>un partido</em></h3><p>Avisos en Discord</p><a class="ap" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Activar avisos</a></li>';
+const aviso = '<li class="av"><h3 class="a">No te pierdas <em>un partido</em></h3><p>Avisos en Discord</p><a class="dc-btn dc-btn--chico" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete al Discord</a></li>';
 /* Equipo con su bandera a la izquierda, como los escudos en los calendarios de esports */
 const eq = n => { const m = /^([^\p{L}\s]+)\s+(.+)$/u.exec(n); return m ? `<span class="eq"><i aria-hidden="true">${m[1]}</i>${esc(m[2])}</span>` : `<span class="eq">${esc(n)}</span>`; };
 $('[data-sigue]').innerHTML = aviso;
@@ -200,15 +220,16 @@ if (grupos) {
   const ucP = (ucl?.partidos || []).find(x => x.local && x.visitante && !/^\s*\d+\s*-\s*\d+\s*$/.test(x.marcador || ''));
   const ucE = n => { const e = (ucl?.equipos || []).find(x => x.nombre === n); return eq(e?.bandera ? `${e.bandera} ${n}` : n); };
   const tarjetas = [
-    m ? `<li class="pt" data-grupo="${esc(m[0])}"><p class="liga"><b>Mundial 2026</b><span> · Grupo ${esc(m[0])}</span></p><p class="cuando">Jornada ${m[1]}</p>${eq(m[2])}${eq(m[3])}${ir('#grupos', 'Ver Mundial')}</li>`
-      : `<li class="pt"><p class="liga"><b>Mundial 2026</b><span> · Grupos</span></p><p class="cuando">Todos los partidos jugados</p>${ir('#grupos', 'Ver Mundial')}</li>`,
-    ucP ? `<li class="pt"><p class="liga"><b>Champions ${esc(ucl.temporada || '')}</b><span> · Fase liga</span></p><p class="cuando">Jornada ${esc(ucP.jornada || 1)}</p>${ucE(ucP.local)}${ucE(ucP.visitante)}${ir('#champions', 'Ver Champions')}</li>`
-      : `<li class="pt"><p class="liga"><b>Champions ${esc(ucl?.temporada || '')}</b><span> · Fase liga</span></p><p class="cuando">Partidos por anunciar</p><p class="pt-d"><b>${(ucl?.equipos || []).length || 36} equipos</b> en una sola tabla${ucl?.final ? `, final en ${esc(ucl.final)}` : ''}</p>${ir('#champions', 'Ver Champions')}</li>`,
-    `<li class="pt"><p class="liga"><b>Torneo de creadores</b><span> · Próximamente</span></p><p class="cuando">Fecha por anunciar</p><p class="pt-d"><b>Creadores de contenido</b> de FC Mobile, frente a frente</p>${ir('#creadores', 'Ver torneo')}</li>`];
+    m ? `<li class="pt" data-grupo="${esc(m[0])}"><p class="liga"><b>Mundial 2026</b><span> · Grupo ${esc(m[0])}</span></p><p class="cuando">Jornada ${m[1]}</p>${eq(m[2])}${eq(m[3])}${ir('#grupos', 'Ver grupos del Mundial')}</li>`
+      : `<li class="pt"><p class="liga"><b>Mundial 2026</b><span> · Grupos</span></p><p class="cuando">Todos los partidos jugados</p>${ir('#grupos', 'Ver grupos del Mundial')}</li>`,
+    ucP ? `<li class="pt"><p class="liga"><b>Champions ${esc(ucl.temporada || '')}</b><span> · Fase liga</span></p><p class="cuando">Jornada ${esc(ucP.jornada || 1)}</p>${ucE(ucP.local)}${ucE(ucP.visitante)}${ir('#champions', 'Ver tabla de Champions')}</li>`
+      : `<li class="pt"><p class="liga"><b>Champions ${esc(ucl?.temporada || '')}</b><span> · Fase liga</span></p><p class="cuando">Partidos por anunciar</p><p class="pt-d"><b>${(ucl?.equipos || []).length || 36} equipos</b> en una sola tabla${ucl?.final ? `, final en ${esc(ucl.final)}` : ''}</p>${ir('#champions', 'Ver tabla de Champions')}</li>`,
+    `<li class="pt"><p class="liga"><b>Torneo de creadores</b><span> · Próximamente</span></p><p class="cuando">Fecha por anunciar</p><p class="pt-d"><b>Creadores de contenido</b> de FC Mobile, frente a frente</p>${ir('#creadores', 'Ver torneo de creadores')}</li>`];
   $('[data-sigue]').innerHTML = tarjetas.join('') + aviso;
   $$('[data-sigue] [data-grupo] .pt-ir').forEach(a => a.addEventListener('click', () => { const g = a.closest('[data-grupo]').dataset.grupo; setTimeout(() => $(`[data-letras] button[aria-label="Grupo ${CSS.escape(g)}"]`)?.click(), 60); }));
 }
 
+await pausa();
 /* Champions: tabla de la fase liga calculada con los marcadores */
 if (ucl?.equipos?.length) {
   pon('[data-ucl-temp]', ucl.temporada || ''); if (ucl.final) pon('[data-ucl-final]', ucl.final);
@@ -219,7 +240,7 @@ if (ucl?.equipos?.length) {
   const L = [...T.values()].sort((a, b) => jug ? (b.p - a.p || (b.gf - b.gc) - (a.gf - a.gc) || b.gf - a.gf || a.nombre.localeCompare(b.nombre, 'es')) : a.i - b.i);
   $('[data-ucl-tabla]').innerHTML = L.map((j, i) => { const d = j.gf - j.gc, z = i < 8 ? 'z1' : i < 24 ? 'z2' : 'z3'; return `<tr class="${z}"><td>${i + 1}</td><td>${nombre(j.nombre)}</td><td>${j.pj}</td><td>${j.g}</td><td>${j.e}</td><td>${j.d}</td><td>${j.gf}</td><td>${j.gc}</td><td>${d > 0 ? '+' : ''}${d}</td><td class="pts">${j.p}</td></tr>`; }).join('');
   const P = (ucl.partidos || []).filter(m => m.local && m.visitante), J = [...new Set(P.map(m => m.jornada || 1))].sort((a, b) => a - b);
-  $('[data-ucl-partidos]').innerHTML = P.length ? J.map(j => `<h4 class="jor">Jornada ${j}</h4><ul class="ucl-m">${P.filter(m => (m.jornada || 1) === j).map(m => { const r = res(m.marcador); return `<li><span>${nombre(m.local)}</span><b${r ? ' class="ya"' : ''}>${r ? r[1] + '-' + r[2] : 'vs'}</b><span>${nombre(m.visitante)}</span></li>`; }).join('')}</ul>`).join('') : '<p class="vacio">Los partidos y resultados aparecen aquí en cuanto se carguen. Avisamos en Discord cuando empiece.</p>';
+  $('[data-ucl-partidos]').innerHTML = P.length ? J.map(j => `<h4 class="jor">Jornada ${j}</h4><ul class="ucl-m">${P.filter(m => (m.jornada || 1) === j).map(m => { const r = res(m.marcador); return `<li><span>${nombre(m.local)}</span><b${r ? ' class="ya"' : ''}>${r ? r[1] + '-' + r[2] : 'vs'}</b><span>${nombre(m.visitante)}</span></li>`; }).join('')}</ul>`).join('') : '<p class="vacio">Los partidos y resultados salen aquí en cuanto se carguen. Te avisamos en Discord cuando empiece.</p>';
   /* Fases eliminatorias: cada botón muestra sus llaves; sin equipos todavía, se ven como "Por definir".
      Se llenan con datos/champions.json → eliminatorias: { playoffs: [{ local, visitante, marcador }], octavos: [...], ... } */
   const FASES = {
@@ -227,7 +248,7 @@ if (ucl?.equipos?.length) {
     octavos: { n: 8, t: 'Octavos de final', d: 'Los 8 primeros de la tabla y los 8 ganadores de los playoffs.' },
     cuartos: { n: 4, t: 'Cuartos de final', d: 'Los 8 ganadores de octavos.' },
     semifinales: { n: 2, t: 'Semifinales', d: 'Los 4 ganadores de cuartos.' },
-    final: { n: 1, t: 'Final', d: `El partido por el título${ucl.final ? ` en ${esc(ucl.final)}` : ''}.` }
+    final: { n: 1, t: 'Final', d: `El partido por el título${ucl.final ? `, en ${esc(ucl.final)}` : ''}.` }
   };
   const caja = $('[data-llaves]'), bFase = $$('.camino [data-fase]');
   const equipo = n => `<p class="ll-e${n ? '' : ' ll-pd'}"><span class="ll-esc" aria-hidden="true"></span>${n ? nombre(n) : 'Por definir'}</p>`;
@@ -244,10 +265,11 @@ if (ucl?.equipos?.length) {
   const G = (ucl.goleadores || []).filter(g => g.jugador && +g.goles > 0).sort((a, b) => b.goles - a.goles || a.jugador.localeCompare(b.jugador, 'es')).slice(0, 5);
   $('[data-ucl-goleadores]').outerHTML = G.length
     ? `<ol class="gol-l">${G.map((g, i) => `<li${i === 0 ? ' class="lider"' : ''}><span class="gol-n">${i + 1}</span><span class="gol-j"><b>${esc(g.jugador)}</b>${g.equipo ? `<small>${nombre(g.equipo)}</small>` : ''}</span><span class="gol-g">${+g.goles}<small>${+g.goles === 1 ? 'gol' : 'goles'}</small></span></li>`).join('')}</ol>`
-    : '<p class="gol-vacio">Aún no hay goles. Aquí verás a los 5 máximos goleadores de la fase liga en cuanto se juegue el primer partido.</p>';
+    : '<p class="gol-vacio">Aún no hay goles. Aquí saldrán los 5 máximos goleadores de la fase liga.</p>';
   $('[data-ucl-bombos]').innerHTML = [1, 2, 3, 4].map(b => `<div><p class="bom">Bombo ${b}</p><ul>${ucl.equipos.filter(e => e.bombo === b).map(e => `<li>${nombre(e.nombre)}</li>`).join('')}</ul></div>`).join('');
 }
 
+await pausa();
 /* Eventos de FC Mobile: activos, próximos y los que terminaron en el último mes */
 const ahora = Date.now(), vivos = [], DIA = 864e5;
 if (eventos) {
@@ -271,6 +293,7 @@ if (eventos) {
   $$('.ev-f[data-local]').forEach(im => im.addEventListener('error', () => { im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src = `img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); im.nextElementSibling?.remove(); }, { once: true }));
 }
 
+await pausa();
 /* Noticias al estilo de EA: imagen arriba, etiqueta, fecha, título y resumen. Abren la nota original */
 if (noticias?.length) {
   /* Los avisos de Rainor FC van en Torneos; lo demás, en Eventos y noticias */
@@ -281,7 +304,7 @@ if (noticias?.length) {
   const fechaL = f => hora(f).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
   $('[data-noticias]').innerHTML = N.map((n, i) => { const ext = /^https?:/.test(n.enlace || ''), loc = FOTOS.includes(n.imagen) ? n.imagen : FOTOS[i % FOTOS.length];
     const im = n.imagen_url ? `<img src="${esc(n.imagen_url)}"${chica(n.imagen_url)} width="960" height="540" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-local="${loc}">` : `<img src="img/${loc}-900.webp" srcset="img/${loc}-480.webp 480w,img/${loc}-900.webp 900w" sizes="(max-width:720px) 100vw,25vw" width="900" height="591" alt="" loading="lazy" decoding="async">`;
-    return `<a class="k nt" data-cat="${esc(n.categoria || '')}" href="${esc(n.enlace || '#noticias')}"${ext ? ' target="_blank" rel="noopener"' : ''}><div class="im">${im}</div><div class="tx"><span class="chip">${esc(n.categoria || 'Noticia')}</span>${n.fecha ? `<time datetime="${esc(n.fecha)}">${fechaL(n.fecha)}</time>` : ''}<h3>${esc(n.titulo)}</h3><p>${esc(n.resumen || '')}</p><span class="ir">${ext ? (/ea\.com/.test(n.enlace) ? 'Leer en EA' : 'Leer más') : 'Ver'}</span></div></a>`; }).join('');
+    return `<a class="k nt" data-cat="${esc(n.categoria || '')}" href="${esc(n.enlace || '#noticias')}"${ext ? ' target="_blank" rel="noopener"' : ''}><div class="im">${im}</div><div class="tx"><span class="chip">${esc(n.categoria || 'Noticia')}</span>${n.fecha ? `<time datetime="${esc(n.fecha)}">${fechaL(n.fecha)}</time>` : ''}<h3>${esc(n.titulo)}</h3><p>${esc(n.resumen || '')}</p><span class="ir">${ext ? (/ea\.com/.test(n.enlace) ? 'Leer en EA' : 'Leer nota completa') : 'Ver'}</span></div></a>`; }).join('');
   /* Si una imagen de internet no carga, se usa la del sitio */
   $$('.nt [data-local]').forEach(im => im.addEventListener('error', () => { const n = im.dataset.local; im.removeAttribute('data-local'); im.referrerPolicy = ''; im.src = `img/${n}-900.webp`; }, { once: true }));
   const caja = $('[data-noticias]'), mas = $('[data-mas-not]'), fb = $('[data-filtros]');
@@ -311,6 +334,7 @@ $$('.lado[data-local]').forEach(im => { const f = () => { im.src = `img/${im.dat
 
 $$('.cab-img .fd-img[data-local]').forEach(im => { const f = () => { im.src = `img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); im.nextElementSibling?.remove(); }; if (im.complete && !im.naturalWidth) f(); else im.addEventListener('error', f, { once: true }); });
 
+await pausa();
 /* Videos de YouTube: al tocarlos abren el short en YouTube */
 if (videos) {
   const V = ['celular', 'duelo', 'red', 'corona', 'reto', 'equipo', 'celular', 'duelo'];
@@ -324,7 +348,7 @@ const FONDOS = ['celular', 'corona', 'duelo', 'equipo', 'red', 'reto'];
 const inclina = raiz => { if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   raiz.querySelectorAll('.vids .k').forEach(k => {
     k.addEventListener('pointermove', e => { const r = k.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      k.style.transform = `perspective(900px) translateY(-6px) rotateX(${((.5 - y) * 8).toFixed(2)}deg) rotateY(${((x - .5) * 8).toFixed(2)}deg)`;
+      k.style.transform = `perspective(900px) translateY(-6px) rotateX(${((.5 - y) * 6).toFixed(2)}deg) rotateY(${((x - .5) * 6).toFixed(2)}deg)`;
       k.style.setProperty('--bx', (x * r.width).toFixed(0) + 'px'); k.style.setProperty('--by', (y * r.height).toFixed(0) + 'px'); });
     k.addEventListener('pointerleave', () => { k.style.transform = ''; });
   }); };
@@ -335,8 +359,8 @@ lee('videos-redes').then(r => {
     return `<a href="${enlace}" target="_blank" rel="noopener"><span class="k vk vk--${red}"><span class="brillo" aria-hidden="true"></span><img src="img/${f}-480.webp" srcset="img/${f}-480.webp 480w,img/${f}-900.webp 900w,img/${f}-1200.webp 1200w" sizes="(max-width:720px) 90vw,40vw" width="480" height="315" loading="lazy" decoding="async" alt="" style="object-position:${/^\d{1,3}%$/.test(x.pos || '') ? x.pos : '50%'} 50%"><span class="vk-red" aria-hidden="true"><svg width="20" height="20"><use href="#i-${red}"/></svg></span>${x.vistas ? `<span class="vk-vistas">${esc(x.vistas)} vistas</span>` : ''}<span class="vk-txt" aria-hidden="true" style="--t:${Math.min(13, 84 / (largo * .9)).toFixed(2)}cqw">${x.chip ? `<small>${esc(x.chip)}</small>` : ''}${lineas.map(l => `<b>${esc(l)}</b>`).join('')}</span>${red === 'instagram' ? `<img class="vk-portada" src="https://www.instagram.com/p/${x.codigo}/media/?size=l" srcset="https://www.instagram.com/p/${x.codigo}/media/?size=m 320w,https://www.instagram.com/p/${x.codigo}/media/?size=l 640w" sizes="(max-width:720px) 46vw,330px" width="640" height="1136" loading="lazy" decoding="async" alt="" onerror="this.remove()">` : ''}${PLAY}</span>${esc(x.titulo)}</a>`; };
   const fila = (nombre, red, perfil, txt, lista, enlace) => lista.length ? `<div class="vred"><h3 class="vred-t"><svg width="26" height="26" aria-hidden="true"><use href="#i-${red}"/></svg>${nombre}</h3><a class="vred-a" href="${perfil}" target="_blank" rel="noopener">${txt} <span aria-hidden="true">→</span></a></div><div class="vids">${lista.slice(0, 8).map((x, i) => tarjeta(x, i, red, enlace(x))).join('')}</div>` : '';
   caja.innerHTML =
-    fila('TikTok', 'tiktok', 'https://www.tiktok.com/@rainorhols4360', 'Ver perfil', (r.tiktok || []).filter(x => /^\d+$/.test(x.id)), x => `https://www.tiktok.com/@rainorhols4360/video/${x.id}`) +
-    fila('Instagram', 'instagram', 'https://www.instagram.com/fcrainor', 'Ver perfil', (r.instagram || []).filter(x => /^[\w-]+$/.test(x.codigo)), x => `https://www.instagram.com/reel/${x.codigo}/`);
+    fila('TikTok', 'tiktok', 'https://www.tiktok.com/@rainorhols4360', 'Ver más en TikTok', (r.tiktok || []).filter(x => /^\d+$/.test(x.id)), x => `https://www.tiktok.com/@rainorhols4360/video/${x.id}`) +
+    fila('Instagram', 'instagram', 'https://www.instagram.com/fcrainor', 'Ver más en Instagram', (r.instagram || []).filter(x => /^[\w-]+$/.test(x.codigo)), x => `https://www.instagram.com/reel/${x.codigo}/`);
   inclina(caja);
   caja.querySelectorAll('.vids').forEach(carrusel);
 });
@@ -358,7 +382,7 @@ carrusel($('[data-videos]'));
 
 /* Imágenes: aparecen con un fundido corto al terminar de cargar, en vez de saltar de golpe */
 if (anim) {
-  const suave = img => { if (img.complete || img.dataset.fundido) return; img.dataset.fundido = 1; if (getComputedStyle(img).animationName !== 'none') return; img.classList.add('carga'); const listo = () => { img.classList.remove('carga'); img.classList.add('llega'); }; img.addEventListener('load', listo, { once: true }); img.addEventListener('error', () => img.classList.remove('carga'), { once: true }); };
+  const suave = img => { if (img.complete || img.dataset.fundido) return; img.dataset.fundido = 1; if (img.closest('.e-hero,.pase .s,.cab-img,.lu,.fc-p')) return; img.classList.add('carga'); const listo = () => { img.classList.remove('carga'); img.classList.add('llega'); }; img.addEventListener('load', listo, { once: true }); img.addEventListener('error', () => img.classList.remove('carga'), { once: true }); };
   $$('img').forEach(suave);
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && (n.tagName === 'IMG' ? suave(n) : n.querySelectorAll?.('img').forEach(suave))))).observe(document.body, { childList: true, subtree: true });
 }
@@ -369,14 +393,17 @@ if (anim && 'IntersectionObserver' in window) {
   const una = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; una.unobserve(el); el.classList.add('vista');
     el.querySelectorAll?.('[data-cuenta]').forEach(b => { const fin = +b.dataset.fin, suf = b.dataset.suf || '', t0 = performance.now(), paso = t => { const k = Math.min(1, (t - t0) / 600); b.textContent = Math.round(fin * (1 - (1 - k) ** 4)).toLocaleString('es-MX') + suf; if (k < 1) requestAnimationFrame(paso); }; b.textContent = '0' + suf; requestAnimationFrame(paso); });
     if (el.matches('[data-resumen]')) { const fin = parseInt(el.textContent) || 0, t0 = performance.now(), paso = t => { const k = Math.min(1, (t - t0) / 500); el.textContent = `${Math.round(fin * (1 - (1 - k) ** 3))} torneos jugados`; if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); } }), { rootMargin: '0px 0px -12% 0px' });
-  $$('.cab,.pasos,.ev,.fama,.cifras,[data-resumen]').forEach(el => una.observe(el));
-  const io = new IntersectionObserver(es => { let k = 0; es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el); el.style.setProperty('--d', Math.min(k++, 6) * .06 + 's'); el.classList.add('vis'); el.addEventListener('transitionend', ev => { if (ev.target === el && ev.propertyName === 'transform') { el.classList.remove('rev', 'vis', 'zoom'); el.style.removeProperty('--d'); } }); }); }, { rootMargin: '0px 0px -8% 0px' });
+  $$('.cab,.pasos,.ev,.fama,.cifras,[data-resumen],#campeones').forEach(el => una.observe(el));
+  const io = new IntersectionObserver(es => { let k = 0; es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el); el.style.setProperty('--d', Math.min(k++, 6) * .06 + 's'); el.classList.add('vis'); /* Al terminar se quitan las clases (también si la tarjeta tiene su propio movimiento, como las que se inclinan) */
+    let listo = false; const fin = () => { if (listo) return; listo = true; el.classList.remove('rev', 'vis', 'zoom'); el.style.removeProperty('--d'); };
+    el.addEventListener('transitionend', ev => { if (ev.target === el && (ev.propertyName === 'transform' || ev.propertyName === 'opacity')) fin(); }); setTimeout(fin, 1400); }); }, { rootMargin: '0px 0px -8% 0px' });
   /* Se preparan solo los bloques que están abajo de la pantalla. Los apartados ocultos se preparan
      la primera vez que se abren (antes no se animaban porque al cargar no se veían) */
-  const SEL = '.cifras>div,.cab,.prox>*,.pasos li,.sub,.tri>.k,.banda,.letras,.par>.k,.nota,.ev,.filtros,.nt,.com>a,.fama,.vids>a,details,.lista li,footer>div>*';
+  /* Incluye los bloques del Inicio (carrusel, tarjetas, mosaico, patrocinadores y Discord) para que todas las secciones entren igual */
+  const SEL = '.cifras>div,.cab,.prox>*,.pasos li,.sub,.tri>.k,.banda,.letras,.par>.k,.nota,.ev,.filtros,.nt,.com>a,.fama,.vids>a,details,.lista li,footer>div>*,#portada .mos>.pase,#portada .mos>.lista,#portada .sigue>li,#portada .mos>.pr,#portada .explora .tile,#portada .patro,#portada .e-cta';
   /* Bloques de los apartados nuevos que no tienen regla propia: entran completos */
   const generico = el => el.matches('.sec.panel>*') && !el.matches(SEL) && !el.querySelector(SEL);
-  const prepara = raiz => $$(SEL + ',.sec.panel>*').filter(el => raiz.contains(el) && !el.closest('[hidden]') && (el.matches(SEL) || generico(el))).forEach(el => { if (el.getBoundingClientRect().top < innerHeight) return; el.classList.add('rev'); if (el.matches('.nt,.ev,.com>a,.tri>.k')) el.classList.add('zoom'); io.observe(el); });
+  const prepara = raiz => $$(SEL + ',.sec.panel>*').filter(el => raiz.contains(el) && !el.closest('[hidden]') && (el.matches(SEL) || generico(el))).forEach(el => { if (el.getBoundingClientRect().top < innerHeight) return; el.classList.add('rev'); if (el.matches('.nt,.ev,.com>a,.tri>.k,#portada .mos>.pase,#portada .mos>.lista')) el.classList.add('zoom'); io.observe(el); });
   prepara(document.body);
   const listos = new WeakSet();
   document.addEventListener('apartado', e => { const p = e.detail; if (listos.has(p)) return; listos.add(p); requestAnimationFrame(() => requestAnimationFrame(() => prepara(p))); });

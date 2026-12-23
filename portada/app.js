@@ -70,7 +70,7 @@ if ($('[data-e-proximo]')) {
       <p class="fila__meta">FC Mobile · <b>${esc(t?.lugares ?? 48)} lugares</b> · ${esc(t?.entrada ?? 'Gratis')} · Premio: ${esc(t?.premio ?? '1 pase estelar')}</p></div>
     <p class="fila__fecha"><span class="vivo" aria-hidden="true"></span><span data-e-fecha>${fechaTxt(t)}</span></p>
     <div class="fila__btns">
-      <a class="btn btn--blanco btn--chico" data-iman href="${DISCORD}">Inscribirme</a>
+      <a class="dc-btn dc-btn--chico" href="${DISCORD}"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete al Discord</a>
       <a class="btn btn--linea btn--chico" data-iman href="${EN_VIVO}">Ver en vivo</a>
     </div></li>`;
   setInterval(() => { const e = $('[data-e-fecha]'); if (e) e.textContent = fechaTxt(proximo()); }, 30000);
@@ -164,7 +164,7 @@ $$('[data-e-cuenta]').filter(enInicio).forEach(e => {
 });
 
 /* Llamado final: el botón aparece */
-G.from('.e-cta .btn', { y: 16, opacity: 0, duration: D, ease: E, scrollTrigger: { trigger: '.e-cta .btn', start: 'top 95%', once: true } });
+/* El bloque de Discord entra completo con el revelado general de sitio.js */
 ST.refresh();
 
 /* ---------- helpers del hero ---------- */
@@ -172,13 +172,7 @@ function partirLetras() {
   $$('[data-e-letras]').forEach(e => { e.innerHTML = [...e.textContent].map(ch => `<span class="l" aria-hidden="true">${esc(ch)}</span>`).join(''); });
 }
 function introHero() {
-  const quita = () => document.documentElement.classList.remove('e-js');
-  if (!G) return quita();
-  G.timeline({ defaults: { ease: 'power2.out', duration: .45 }, onComplete: quita })
-    /* El arte del premio se asienta mientras entra el texto */
-    .fromTo('.hp-arte', { opacity: 0, y: 20, scale: .97 }, { opacity: 1, y: 0, scale: 1, duration: .5, clearProps: 'transform' }, 0)
-    .fromTo('.e-hero__h1 .l', { y: 0, yPercent: 100 }, { y: 0, yPercent: 0, stagger: .04 }, 0)
-    .fromTo('.e-hero [data-e-sube]', { opacity: 0, y: 16 }, { opacity: 1, y: 0, stagger: .06 }, .15)
-    .fromTo('.e-cinta', { opacity: 0, y: 16 }, { opacity: 1, y: 0 }, .25);
+  /* La entrada de la portada ahora es solo CSS (portada/estilo.css, «Entrada de la portada») */
+  document.documentElement.classList.remove('e-js');
 }
 })();
