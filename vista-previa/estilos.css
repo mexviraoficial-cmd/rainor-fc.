@@ -70,7 +70,7 @@ header .sig{justify-self:end}header .b{justify-self:end;min-height:46px;padding:
 
 .pr.centro{align-items:center;text-align:center}
 
-/* Menú desplegable de Competencias */
+/* Menú desplegable de Torneos */
 .drop{position:relative}
 .drop-b{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:var(--carta);border:1px solid var(--linea);color:#e4e6eb;font-weight:600;font-size:15px;white-space:nowrap;transition:background .25s,border-color .25s,color .2s,transform .2s var(--ease)}
 .drop-b:hover{background:#1a1d2a;border-color:#3a3d49;color:#fff;transform:translateY(-2px)}
