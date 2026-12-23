@@ -56,7 +56,7 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
   addEventListener('hashchange', () => { const r = ve(location.hash.slice(1)); if (r) abrir(r[0], r[1]); });
 }
 
-/* Menú desplegable de Competencias (Mundial 2026 y Champions) */
+/* Menú desplegable de Torneos (Mundial 2026, Champions y creadores) */
 {
   const D = $$('.drop'), cierra = () => D.forEach(d => { d.classList.remove('abierto'); d.querySelector('.drop-b').setAttribute('aria-expanded', 'false'); });
   D.forEach(d => { const b = d.querySelector('.drop-b');
