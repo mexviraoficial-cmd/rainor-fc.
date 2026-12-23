@@ -336,3 +336,7 @@ html{overflow-x:clip}
 .anim .esp .hp-texto>:nth-child(4){animation-delay:.26s}
 .anim .esp .hp-texto>:nth-child(5){animation-delay:.32s}
 .anim .esp .e-cinta{animation:hp-entra .45s var(--mov-entra,ease-out) .34s backwards}
+
+/* Titular "Compite gratis por un Pase Estelar" (dic 2026): la primera parte más chica para que quepa en 4 renglones */
+.esp .hp-h1{font-size:clamp(28px,3.7vw,58px)}
+.esp .hp-h1 span{font-size:1.65em;margin-top:.04em}
