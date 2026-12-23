@@ -164,7 +164,7 @@ $$('[data-e-cuenta]').filter(enInicio).forEach(e => {
 });
 
 /* Llamado final: el botón aparece */
-G.from('.e-cta .dc-btn', { y: 16, opacity: 0, duration: D, ease: E, scrollTrigger: { trigger: '.e-cta .dc-btn', start: 'top 95%', once: true } });
+/* El bloque de Discord entra completo con el revelado general de sitio.js */
 ST.refresh();
 
 /* ---------- helpers del hero ---------- */
