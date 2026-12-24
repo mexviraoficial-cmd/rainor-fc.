@@ -411,21 +411,28 @@ if (anim) {
 
 /* Animación al bajar: cada bloque aparece cuando entra a la pantalla */
 if (anim && 'IntersectionObserver' in window) {
+  /* Las fotos de cada bloque se piden dos pantallas antes de llegar, y el bloque espera a que estén listas
+     (como máximo 0.6 s) para entrar: así no se anima un recuadro vacío ni llega la foto a media animación */
+  const fotosDe = el => [...(el.tagName === 'IMG' ? [el] : el.querySelectorAll('img'))].filter(i => i.getAttribute('src') && !i.hidden && !i.closest('.s:not(.act),.lista ol'));
+  const pide = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; pide.unobserve(e.target); fotosDe(e.target).forEach(i => { i.loading = 'eager'; }); }), { rootMargin: '0px 0px 200% 0px' });
+  const conFotos = (el, entra) => { const f = fotosDe(el).filter(i => !i.complete || i.naturalWidth); if (!f.length) return entra();
+    f.forEach(i => { i.loading = 'eager'; }); let ya = false; const va = () => { if (!ya) { ya = true; requestAnimationFrame(entra); } };
+    Promise.all(f.map(i => i.decode().catch(() => {}))).then(va); setTimeout(va, 600); };
   /* Bloques que se activan una vez: líneas, barras y números */
-  const una = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; una.unobserve(el); el.classList.add('vista');
+  const una = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; una.unobserve(el); conFotos(el, () => { el.classList.add('vista');
     el.querySelectorAll?.('[data-cuenta]').forEach(b => { const fin = +b.dataset.fin, suf = b.dataset.suf || '', t0 = performance.now(), paso = t => { const k = Math.max(0, Math.min(1, (t - t0) / 600)); b.textContent = Math.round(fin * (1 - (1 - k) ** 4)).toLocaleString('es-MX') + suf; if (k < 1) requestAnimationFrame(paso); }; b.textContent = '0' + suf; requestAnimationFrame(paso); });
-    if (el.matches('[data-resumen]')) { const fin = parseInt(el.textContent) || 0, t0 = performance.now(), paso = t => { const k = Math.max(0, Math.min(1, (t - t0) / 500)); el.textContent = `${Math.round(fin * (1 - (1 - k) ** 3))} torneos jugados`; if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); } }), { rootMargin: '0px 0px -12% 0px' });
-  $$('.cab,.pasos,.ev,.fama,.cifras,[data-resumen],#campeones,#portada .mos>.pr,#portada .explora .tile').forEach(el => una.observe(el));
-  const io = new IntersectionObserver(es => { let k = 0; es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el); el.style.setProperty('--d', Math.min(k++, 6) * .06 + 's'); el.classList.add('vis'); /* Al terminar se quitan las clases (también si la tarjeta tiene su propio movimiento, como las que se inclinan) */
+    if (el.matches('[data-resumen]')) { const fin = parseInt(el.textContent) || 0, t0 = performance.now(), paso = t => { const k = Math.max(0, Math.min(1, (t - t0) / 500)); el.textContent = `${Math.round(fin * (1 - (1 - k) ** 3))} torneos jugados`; if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); } }); }), { rootMargin: '0px 0px -6% 0px' });
+  $$('.cab,.pasos,.ev,.fama,.cifras,[data-resumen],#campeones,#portada .mos>.pr,#portada .explora .tile').forEach(el => { pide.observe(el); una.observe(el); });
+  const io = new IntersectionObserver(es => { let k = 0; es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el); const d = Math.min(k++, 5) * .05 + 's'; conFotos(el, () => { el.style.setProperty('--d', d); el.classList.add('vis'); /* Al terminar se quitan las clases (también si la tarjeta tiene su propio movimiento, como las que se inclinan) */
     let listo = false; const fin = () => { if (listo) return; listo = true; el.classList.remove('rev', 'vis', 'zoom'); el.style.removeProperty('--d'); };
-    el.addEventListener('transitionend', ev => { if (ev.target === el && (ev.propertyName === 'transform' || ev.propertyName === 'opacity')) fin(); }); setTimeout(fin, 1400); }); }, { rootMargin: '0px 0px -8% 0px' });
+    el.addEventListener('transitionend', ev => { if (ev.target === el && (ev.propertyName === 'transform' || ev.propertyName === 'opacity')) fin(); }); setTimeout(fin, 1400); }); }); }, { rootMargin: '0px 0px -4% 0px' });
   /* Se preparan solo los bloques que están abajo de la pantalla. Los apartados ocultos se preparan
      la primera vez que se abren (antes no se animaban porque al cargar no se veían) */
   /* Incluye los bloques del Inicio (carrusel, tarjetas, mosaico, patrocinadores y Discord) para que todas las secciones entren igual */
-  const SEL = '.cifras>div,.cab,.prox>*,.pasos li,.sub,.tri>.k,.banda,.letras,.par>.k,.nota,.ev,.filtros,.nt,.com>a,.fama,.vids>a,details,.lista li,footer>div>*,#portada .mos>.pase,#portada .mos>.lista,#portada .sigue>li,#portada .mos>.pr,#portada .explora .tile,#portada .patro,#portada .e-cta';
+  const SEL = '.cifras>div,.cab,.prox>*,.pasos li,.sub,.tri>.k,.banda,.letras,.par>.k,.nota,.ev,.filtros,.nt,.com>a,.fama,.vids>a,details,footer>div>*,#portada .mos>.pase,#portada .mos>.lista,#portada .mos>.pr,#portada .explora .tile,#portada .patro,#portada .e-cta';
   /* Bloques de los apartados nuevos que no tienen regla propia: entran completos */
   const generico = el => el.matches('.sec.panel>*') && !el.matches(SEL) && !el.querySelector(SEL);
-  const prepara = raiz => $$(SEL + ',.sec.panel>*').filter(el => raiz.contains(el) && !el.closest('[hidden]') && (el.matches(SEL) || generico(el))).forEach(el => { if (el.getBoundingClientRect().top < innerHeight) return; el.classList.add('rev'); if (el.matches('.nt,.ev,.com>a,.tri>.k,#portada .mos>.pase,#portada .mos>.lista')) el.classList.add('zoom'); io.observe(el); });
+  const prepara = raiz => $$(SEL + ',.sec.panel>*').filter(el => raiz.contains(el) && !el.closest('[hidden]') && (el.matches(SEL) || generico(el))).forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight || r.left >= el.parentElement.getBoundingClientRect().right - 8) return; /* los que están a la derecha de un carrusel ya quedan visibles */ el.classList.add('rev'); if (el.matches('.nt,.ev,.com>a,.tri>.k')) el.classList.add('zoom'); pide.observe(el); io.observe(el); });
   prepara(document.body);
   const listos = new WeakSet();
   document.addEventListener('apartado', e => { const p = e.detail; if (listos.has(p)) return; listos.add(p); requestAnimationFrame(() => requestAnimationFrame(() => prepara(p))); });
