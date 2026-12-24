@@ -28,11 +28,7 @@ header>div{max-width:1800px;margin:auto;padding:0 var(--m);height:84px;display:g
 header .sig{justify-self:end}header .b{justify-self:end;min-height:46px;padding:0 22px}#abre{display:none}
 
 /* Cinta de lo último */
-.cinta{max-width:1800px;margin:0 auto 12px;padding:0 var(--m);display:flex;align-items:center;gap:16px;font-size:15px;height:40px}
 .vivo-tag{flex:none;display:flex;align-items:center;gap:8px;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.08em;color:var(--claro)}.vivo-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--azul);animation:late 2s ease-out infinite}
-.cinta-v{flex:1;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.cinta-r{display:flex;width:max-content;white-space:nowrap;color:#d7d9df}.cinta-r a{display:flex;align-items:center;gap:48px;padding-right:48px;transition:color .15s}.cinta-r a:hover{color:#fff}.cinta-r a::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--linea)}.cinta-r b{color:#fff;font-weight:650;margin-right:8px}
-.anim .cinta-r.corre{animation:cinta var(--t,40s) linear infinite}.cinta:hover .cinta-r{animation-play-state:paused}
 
 /* Portada */
 .mos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
@@ -344,14 +340,12 @@ dialog{color:#fff;border:0;padding:0}dialog::backdrop{background:#000c;backdrop-
 @keyframes aparece{from{opacity:0;transform:translateY(16px) scale(.96)}}
 @keyframes fondo{from{opacity:0}}
 @keyframes abre{from{opacity:0;transform:translateY(-8px)}}
-@keyframes cinta{to{transform:translateX(-50%)}}
 @keyframes llena{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes aurora{0%{transform:translate(-20%,0) scale(1)}50%{transform:translate(15%,10%) scale(1.2)}100%{transform:translate(25%,-5%) scale(.9)}}
 @keyframes tic{0%{transform:translateY(-40%);opacity:0}100%{transform:none;opacity:1}}
 @keyframes salta{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-8px);opacity:1}}
 @keyframes linea{from{transform:scaleX(0)}}
 .anim header{animation:baja .7s var(--ease) backwards}
-.anim .cinta{animation:fondo 1s .5s backwards}
 .anim header .escudo{animation:aparece .8s .3s var(--ease) backwards}
 .anim .mos>*{animation:sube .9s var(--ease) backwards}.anim .mos>:nth-child(2){animation-delay:.12s}.anim .mos>:nth-child(3){animation-delay:.24s}.anim .mos>:nth-child(4){animation-delay:.36s}
 .anim .vivo .s>img{transform:scale(1.12);transition:transform 1.6s var(--ease)}.anim .vivo .s.act>img{transform:none}
@@ -850,7 +844,6 @@ header.oculto{transform:translateY(-100%);transition-timing-function:var(--mov-s
 /* Fondos decorativos: se mueven una vez (ida y vuelta) y se quedan quietos */
 .anim .pase::before,.anim .premio-arte .pp,.anim .premio-arte .pb,.anim .premio-arte .pf,.anim .fondo-v i,.anim .fondo-v .lado,.anim .red-c::after,.anim .cab-img .fd-img,.anim .cab-ucl .estrellas{animation-iteration-count:2}
 /* Franja "Lo último": lenta y con pausa al pasar el cursor, enfocar o tocar */
-.cinta:hover .cinta-r,.cinta:focus-within .cinta-r,.cinta:active .cinta-r,.patro:focus-within .patro-riel,.patro:active .patro-riel{animation-play-state:paused}
 /* Carrusel: también se pausa unos segundos al tocarlo */
 .pase.tocado .puntos i::after{animation-play-state:paused}
 /* Respuesta de botones: rápida */
@@ -906,7 +899,6 @@ img.llega{animation:img-llega .4s ease-out}
    las tarjetas del Inicio suben poco y rápido. */
 .anim header{animation:fondo .3s ease-out backwards}
 .anim header .escudo{animation:none}
-.anim .cinta{animation:fondo .3s ease-out .2s backwards}
 .anim .mos>*{animation:hp-entra-k var(--mov-entrada) var(--mov-entra) backwards}
 .anim .mos>:nth-child(2){animation-delay:var(--mov-cascada)}
 @keyframes hp-entra-k{from{opacity:0;transform:translate3d(0,var(--mov-dist),0)}}
@@ -1152,3 +1144,9 @@ html.anim #portada .e-cta:not(.vista) .cta-corte{transform:translateY(-100%)}
   #portada .e-fondo-txt--cta{animation:cta-letras linear both;animation-timeline:--cta}
  }
 }
+/* ===== Mundial: fases eliminatorias debajo de los grupos (dic 2026) ===== */
+.elim{max-width:1280px;margin:clamp(36px,4vw,64px) auto 0}
+.elim .camino{justify-content:center}
+.elim .llaves{margin-bottom:0}
+.ll-ban{display:grid;place-items:center;background:none;border:0;font-size:20px;line-height:1}
+.ll-g{color:#fff}.ll-g::after{content:"✓";margin-left:auto;color:#f5c842}
