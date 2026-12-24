@@ -340,3 +340,6 @@ html{overflow-x:clip}
 /* Titular "Compite gratis por un Pase Estelar" (dic 2026): la primera parte más chica para que quepa en 4 renglones */
 .esp .hp-h1{font-size:clamp(28px,3.7vw,58px)}
 .esp .hp-h1 span{font-size:1.65em;margin-top:.04em}
+/* La imagen del premio entra solo con movimiento (sin aparecer desde transparente), así Google la cuenta desde el primer momento */
+@keyframes hp-arte-sube{from{transform:translate3d(0,var(--mov-dist,16px),0)}}
+.anim .esp .hp-arte{animation:hp-arte-sube .6s var(--mov-entra,ease-out) backwards}

@@ -103,10 +103,23 @@ if (campeones?.length) {
   /* Lista de campeones: el último arriba, destacado; los demás como línea de tiempo. "2.º título" sale cuando alguien repite */
   const veces = {}, nTit = new Map(); campeones.forEach(c => { veces[c.jugador] = (veces[c.jugador] || 0) + 1; nTit.set(c, veces[c.jugador]); });
   const tit = c => nTit.get(c) > 1 ? `<span class="cp-x">${nTit.get(c)}.º título</span>` : '';
-  const copa = '<svg class="cp-copa" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3a5 5 0 0 1-4.2 4.9A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1a5 5 0 0 1-2.8-3A5 5 0 0 1 4 8V5h3V3zm-1 4v1a3 3 0 0 0 1.2 2.4C7.1 10 7 9.5 7 9V7H6zm11 0v2c0 .5-.1 1-.2 1.4A3 3 0 0 0 18 8V7h-1z"/></svg>';
-  $('[data-lista]').innerHTML = C.map((c, i) => i === 0
-    ? `<li class="cp-top"><button type="button" data-i="0" aria-label="Último campeón: ${esc(c.jugador)}, torneo ${c.torneo}"><span class="cp-num" aria-hidden="true">${c.torneo}</span>${copa}<span class="cp-eti">Último campeón · Torneo ${c.torneo}</span><span class="cp-nom">${esc(c.jugador)}</span>${tit(c)}</button></li>`
-    : `<li><button type="button" data-i="${i}" aria-label="${esc(c.jugador)}, torneo ${c.torneo}"><span class="cp-n">${c.torneo}</span><span class="cp-nom">${esc(c.jugador)}</span>${tit(c)}</button></li>`).join('');
+  /* Recuadro del campeón elegido (con su póster de fondo) + línea de tiempo. Al tocar una fila, el recuadro cambia a ese campeón; tocar el recuadro abre el póster grande */
+  const ol = $('[data-lista]');
+  ol.insertAdjacentHTML('beforebegin', `<div class="cp-panel" aria-live="polite"><button type="button" class="cp-top" data-i="0"><img class="cp-cara" alt="" width="1752" height="2336" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cp-gigante" aria-hidden="true"></span><span class="cp-rayos" aria-hidden="true"><i></i><i></i><i></i></span><img class="cp-ilu" alt="" width="1752" height="2336" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cp-numfondo" aria-hidden="true"></span><span class="cp-firma"></span><span class="cp-nom"></span><span class="cp-info"><span class="cp-dato"></span><span class="cp-xs"></span></span></button></div>`);
+  ol.innerHTML = C.map((c, i) => `<li><button type="button" data-cp="${i}" aria-pressed="${i === 0}" aria-label="${esc(c.jugador)}, torneo ${c.torneo}"><span class="cp-n">${c.torneo}</span><span class="cp-nom">${esc(c.jugador)}</span>${tit(c)}</button></li>`).join('');
+  const cpPanel = $('.cp-panel'), cpTop = cpPanel.querySelector('.cp-top');
+  const eligeCampeon = (i, anima) => { const c = C[i], qui = i === 0 ? 'Último campeón' : 'Campeón';
+    cpTop.dataset.i = i; cpTop.setAttribute('aria-label', `${qui}: ${c.jugador}, torneo ${c.torneo}. Ver su póster`);
+    cpTop.querySelector('.cp-firma').textContent = qui; cpTop.querySelector('.cp-nom').textContent = c.jugador; cpTop.querySelector('.cp-gigante').textContent = c.jugador;
+    cpTop.querySelector('.cp-numfondo').textContent = c.torneo; cpTop.querySelector('.cp-xs').innerHTML = tit(c);
+    cpTop.querySelector('.cp-dato').textContent = `Torneo ${c.torneo}${c.jugadores ? ` · ${c.jugadores} jugadores` : ''}`;
+    cpTop.querySelectorAll('.cp-ilu,.cp-cara').forEach(im => { if (c.ilustracion) { im.src = c.ilustracion; im.hidden = false; } else im.hidden = true; });
+    ol.querySelectorAll('[data-cp]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.cp === i));
+    if (anima) { cpPanel.classList.remove('cambia'); void cpPanel.offsetWidth; cpPanel.classList.add('cambia'); } };
+  eligeCampeon(0);
+  ol.addEventListener('click', e => { const b = e.target.closest('[data-cp]'); if (b) eligeCampeon(+b.dataset.cp, true); });
+  const precarga = e => { const b = e.target.closest && e.target.closest('[data-cp]'), c = b && C[+b.dataset.cp]; if (c && c.ilustracion && !c._pre) { c._pre = 1; new Image().src = c.ilustracion; } };
+  ol.addEventListener('pointerover', precarga); ol.addEventListener('focusin', precarga);
   if ($('[data-tri]')) $('[data-tri]').innerHTML = C.slice(0, 3).map((c, i) => c.ilustracion
     ? `<button type="button" class="k tilt ilu" data-i="${i}"><img class="ilu-img" src="${esc(c.ilustracion)}" width="900" height="1200" alt="" loading="lazy" decoding="async" onerror="this.src='img/${FOTOS[i]}-900.webp';this.onerror=null;this.closest('.ilu').classList.add('sin')"><span class="ilu-tag">Ilustración creada con IA</span><div class="ilu-tx"><p>Torneo ${c.torneo}${c.apodo ? ` · ${esc(c.apodo)}` : ''}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></div></button>`
     : `<button type="button" class="k tilt" data-i="${i}">${foto(FOTOS[i], '(max-width:720px) 130vw,33vw')}<p>Torneo ${c.torneo}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></button>`).join('');
