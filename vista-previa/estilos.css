@@ -878,7 +878,6 @@ header.oculto{transform:translateY(-100%);transition-timing-function:var(--mov-s
   .dc-btn,.dc-btn::before{transition:none}
 }
 .sigue .av .dc-btn{text-decoration:none}
-=======
 /* ===== Transiciones: mismas reglas en todo el sitio =====
    Entradas de 180-450 ms con salida suave, una sola vez, solo opacidad y posición. */
 /* Revelado al bajar: más corto y con menos recorrido */
@@ -1033,7 +1032,7 @@ img.llega{animation:img-llega .4s ease-out}
 .cifras>div:hover::before{opacity:1}
 .cifras>div::after{content:'';position:absolute;top:0;left:clamp(22px,2.4vw,40px);width:56px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#4d6bff,#9fb0ff);transform-origin:left}
 .cf-v{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px;max-width:270px;position:relative}
-.cf-v li{transition:transform .45s var(--ease) calc(var(--n)*45ms + .2s),opacity .45s var(--ease) calc(var(--n)*45ms + .2s)}
+.cf-v li{transition:transform .4s var(--ease) calc(var(--n)*18ms + .1s),opacity .4s ease-out calc(var(--n)*18ms + .1s)}
 /* Torneos: un punto por torneo, el último en dorado y el siguiente punteado */
 .cf-tor li{width:10px;height:10px;border-radius:50%;background:#4d6bff;box-shadow:0 0 8px #4d6bff99}
 .cf-tor li:nth-last-child(2){background:#f5c842;box-shadow:0 0 10px #f5c842b3}
@@ -1057,7 +1056,7 @@ img.llega{animation:img-llega .4s ease-out}
 /* Al bajar: se encienden uno por uno */
 html.anim .cifras:not(.vista)>div::after{transform:scaleX(0)}
 html.anim .cifras>div::after{transition:transform .6s var(--ease) .1s}
-html.anim .cifras:not(.vista) .cf-tor li{transform:scale(0)}
+html.anim .cifras:not(.vista) .cf-tor li{opacity:0;transform:scale(.6)}
 html.anim .cifras:not(.vista) .cf-bar li{transform:scaleY(0)}
 html.anim .cifras:not(.vista) .cf-cop li,html.anim .cifras:not(.vista) .cf-red li{opacity:0;transform:translateY(8px)}
 /* Cifras: puntos, copas y redes en cuadrícula para que midan lo mismo que las barras */
@@ -1070,71 +1069,49 @@ html.anim .cifras:not(.vista) .cf-cop li,html.anim .cifras:not(.vista) .cf-red l
 @media(max-width:1000px){.cf-tor{gap:5px}.cf-cop{gap:2px 5px}.cf-red{grid-template-columns:repeat(4,minmax(0,34px));gap:5px}}
 .cf-cop{grid-template-columns:repeat(7,minmax(0,24px));gap:0 7px}.cf-cop svg{max-width:24px}
 @media(max-width:1000px){.cf-cop{gap:0 3px}}
-/* ===== Entrada suave de "El premio" y "Mejores videos" al bajar (dic 2026) ===== */
-/* Premio: se encienden los rayos, entra el pase y llegan el boleto y las fichas */
-html.anim #portada .premio-arte::before{transition:rotate 1.2s var(--ease),opacity .9s var(--ease) .1s,scale 1.2s var(--ease)}
-html.anim #portada .premio-arte::after{transition:opacity .9s var(--ease) .5s}
-html.anim #portada .premio-arte .pp{transition:transform .8s var(--ease) .15s,opacity .6s var(--ease) .15s,scale .5s var(--ease)}
-html.anim #portada .premio-arte .pb{transition:transform .9s var(--ease) .35s,opacity .6s var(--ease) .35s}
-html.anim #portada .premio-arte .pf{transition:transform .8s var(--ease) .45s,opacity .6s var(--ease) .45s}
-html.anim #portada .pr.azul:not(.vista) .premio-arte::before{opacity:0;rotate:-24deg;scale:.7}
-html.anim #portada .pr.azul:not(.vista) .premio-arte::after{opacity:0}
-html.anim #portada .pr.azul:not(.vista) .premio-arte .pp{opacity:0;transform:translateY(18px) scale(.82)}
-html.anim #portada .pr.azul:not(.vista) .premio-arte .pb{opacity:0;transform:translateX(-24px) rotate(-38deg)}
-html.anim #portada .pr.azul:not(.vista) .premio-arte .pf{opacity:0;transform:translateY(22px)}
-/* Videos: las portadas salen de atrás de la del centro y se abren en abanico */
-html.anim #portada .dos .retos-f::before{transition:opacity 1s var(--ease) .2s}
-html.anim #portada .dos:not(.vista) .retos-f::before{opacity:0}
-html.anim #portada .dos:not(.vista) .rf1{transform:translateX(42%) rotate(0)}
-html.anim #portada .dos:not(.vista) .rf3{transform:translateX(-42%) rotate(0)}
-html.anim #portada .dos:not(.vista) .rf2{transform:translateX(-50%) translateY(20px) scale(.94)}
-@keyframes rf-abre1{from{transform:translateX(42%) rotate(0)}}
-@keyframes rf-abre3{from{transform:translateX(-42%) rotate(0)}}
-@keyframes rf-sube{from{transform:translateX(-50%) translateY(20px) scale(.94)}}
-html.anim #portada .dos.vista .rf1{animation:rf-abre1 .9s var(--ease) .3s backwards}
-html.anim #portada .dos.vista .rf3{animation:rf-abre3 .9s var(--ease) .3s backwards}
-html.anim #portada .dos.vista .rf2{animation:rf-sube .7s var(--ease) .1s backwards}
+/* ===== Entrada de "El premio" y "Mejores videos": corta y suave (dic 2026) ===== */
+/* El pase ya no flota: esa animación chocaba con la de entrada y daba un salto */
+.anim #portada .premio-arte .pp,.anim #portada .premio-arte .pb,.anim #portada .premio-arte .pf{animation:none}
+html.anim #portada .premio-arte::before,html.anim #portada .premio-arte::after,html.anim #portada .dos .retos-f::before{transition:opacity .7s ease-out .15s}
+html.anim #portada .premio-arte>*{transition:transform .6s var(--mov-entra),opacity .45s ease-out}
+html.anim #portada .premio-arte .pb{transition-delay:.08s}
+html.anim #portada .premio-arte .pf{transition-delay:.14s}
+html.anim #portada .pr.azul:not(.vista) .premio-arte::before,html.anim #portada .pr.azul:not(.vista) .premio-arte::after,html.anim #portada .dos:not(.vista) .retos-f::before{opacity:0}
+html.anim #portada .pr.azul:not(.vista) .premio-arte>*{opacity:0;transform:translateY(12px)}
+/* Videos: las portadas de los lados se abren un poco */
+html.anim #portada .dos .rf{transition:transform .65s var(--mov-entra) .05s}
+html.anim #portada .dos:not(.vista) .rf1{transform:rotate(-5deg) translateX(8%)}
+html.anim #portada .dos:not(.vista) .rf3{transform:rotate(5deg) translateX(-8%)}
 /* ===== Carrusel de destacados: textos legibles, foto difuminada y más presencia (dic 2026) ===== */
 /* Foto un poco difuminada y más oscura, con sombra fuerte justo detrás del texto */
 #portada .pase .s>img{filter:blur(1.5px) brightness(.8) saturate(1.15)}
 #portada .pase .s::after{background:radial-gradient(ellipse 62% 58% at 50% 70%,#04050ad1 0,#04050a8c 48%,transparent 76%),linear-gradient(to top,#04050a 0%,#04050ae6 18%,#04050a4d 56%,#04050ab3 100%)}
+/* La foto se queda quieta: agrandar una imagen difuminada hacía trabajar de más al celular */
+.anim #portada .pase .s>img,.anim #portada .pase .s.act>img{transform:none;transition:none}
+.anim #portada .pase::before{animation:none}
 /* Luz azul desde abajo y trama de puntos como en los pósters */
 #portada .pase .s::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 55% 42% at 50% 108%,#1f3fff73,transparent 72%),radial-gradient(#ffffff14 1px,transparent 1.6px) 0 0/6px 6px;-webkit-mask-image:linear-gradient(to top,#000 0,#000 28%,transparent 68%);mask-image:linear-gradient(to top,#000 0,#000 28%,transparent 68%)}
 #portada .pase .s>div{z-index:2}
 /* Etiqueta de arriba en cápsula oscura con punto dorado */
-#portada .pase .s>div>p:first-child{display:inline-block;padding:7px 15px 7px 13px;border-radius:999px;background:#04050abf;border:1px solid #4d6bff8c;color:#d3d9ff;font-size:12.5px;letter-spacing:.14em;line-height:1.3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 26px #1f3fff47}
+#portada .pase .s>div>p:first-child{display:inline-block;padding:7px 15px 7px 13px;border-radius:999px;background:#04050ae0;border:1px solid #4d6bff8c;color:#d3d9ff;font-size:12.5px;letter-spacing:.14em;line-height:1.3;box-shadow:0 0 26px #1f3fff47}
 #portada .pase .s>div>p:first-child::before{content:'';display:inline-block;width:7px;height:7px;margin:0 9px 1px 0;border-radius:50%;background:#f5c842;box-shadow:0 0 8px #f5c842;vertical-align:middle}
 /* Título con sombra y una raya de color debajo */
 #portada .pase .s .a{text-shadow:0 2px 6px #000b,0 8px 30px #000d}
 #portada .pase .s .a::after{content:'';display:block;width:64px;height:4px;margin:14px auto 0;border-radius:4px;background:linear-gradient(90deg,#1f3fff,#8e9cff 60%,#f5c842)}
 #portada .pase .fecha-p{text-shadow:0 2px 10px #000}
 #portada .pase .s .b{box-shadow:0 12px 30px -10px #1f3fffd9}
-/* ===== Tarjetas "Explora": entrada al bajar y movimiento al pasar el mouse (dic 2026) ===== */
-/* Al bajar: la foto se acerca y se aclara, cruza un destello, suben los textos y entra la flecha */
-@keyframes ti-foto{from{scale:1.22;filter:brightness(.35) saturate(.6)}}
-@keyframes ti-sube{from{opacity:0;translate:0 26px}}
-@keyframes ti-flecha{from{opacity:0;translate:-18px 0;rotate:-90deg}}
-@keyframes ti-luz{from{translate:-130% 0}to{translate:330% 0}}
-.explora .tile::before{content:"";position:absolute;top:-10%;bottom:-10%;left:0;width:40%;z-index:-1;pointer-events:none;translate:-130% 0;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,#ffffff2e 45%,#8e9cff40 60%,transparent)}
-.explora .tile-t::after{content:"";display:block;width:56px;height:4px;margin-top:12px;border-radius:4px;background:linear-gradient(90deg,#1f3fff,#8e9cff 60%,#f5c842);transform-origin:left;transition:scale .45s var(--ease)}
-.explora .tile:hover .tile-t::after,.explora .tile:focus-visible .tile-t::after{scale:1.9 1}
-html.anim .explora .tile:not(.vista) .tile-tx>*,html.anim .explora .tile:not(.vista) .tile-ir{opacity:0}
-html.anim .explora .tile:not(.vista) .tile-t::after{scale:0 1}
-html.anim .explora .tile.vista>img{animation:ti-foto 1.3s var(--ease) var(--t,0s) backwards}
-html.anim .explora .tile.vista::before{animation:ti-luz 1.1s ease-in-out calc(var(--t,0s) + .35s)}
-html.anim .explora .tile.vista .tile-eti{animation:ti-sube .6s var(--ease) calc(var(--t,0s) + .25s) backwards}
-html.anim .explora .tile.vista .tile-t{animation:ti-sube .7s var(--ease) calc(var(--t,0s) + .35s) backwards}
-html.anim .explora .tile.vista .tile-t::after{transition-delay:calc(var(--t,0s) + .15s)}
-html.anim .explora .tile.vista .tile-ir{animation:ti-flecha .6s var(--ease) calc(var(--t,0s) + .5s) backwards}
-/* Mouse encima: borde azul con brillo, foto que se acerca despacio y flecha que avanza */
+/* ===== Tarjetas "Explora": entrada corta y movimiento al pasar el mouse (dic 2026) ===== */
+/* La tarjeta entra como el resto de la página; adentro solo se acomoda la foto y se dibuja la raya */
+.explora .tile>img{transition:transform .7s var(--mov-entra)}
+html.anim .explora .tile:not(.vista)>img{transform:scale(1.05)}
+.explora .tile-t::after{content:"";display:block;width:56px;height:4px;margin-top:12px;border-radius:4px;background:linear-gradient(90deg,#1f3fff,#8e9cff 60%,#f5c842);transform-origin:left;transition:transform .45s var(--mov-entra)}
+html.anim .explora .tile:not(.vista) .tile-t::after{transform:scaleX(0)}
 @media(hover:hover){
- .explora .tile{transition:border-color .25s var(--ease),box-shadow .35s var(--ease)}
- .explora .tile>img{transition:transform .9s var(--ease)}
- .explora .tile:hover{border-color:#4d6bff;box-shadow:0 0 0 1px #4d6bff80,0 18px 50px -18px #1f3fffb3}
- .explora .tile:hover>img{transform:scale(1.07)}
- .explora .tile-ir svg{transition:transform .3s var(--ease)}
- .explora .tile:hover .tile-ir svg{transform:translateX(4px)}
+ .explora .tile{transition:border-color .25s ease-out}
+ .explora .tile-ir svg{transition:transform .25s var(--mov-entra)}
+ .explora .tile:hover{border-color:#4d6bff}
+ .explora .tile:hover>img{transform:scale(1.03)}
+ .explora .tile:hover .tile-t::after{transform:scaleX(1.5)}
+ .explora .tile:hover .tile-ir svg{transform:translateX(3px)}
 }
 @media(prefers-reduced-motion:reduce){.explora .tile:hover>img,.explora .tile:hover .tile-ir svg{transform:none}}
-/* Escalón propio de cada tarjeta, para que ninguna dé un salto a media animación */
-.explora .tile:nth-child(2){--t:.1s}.explora .tile:nth-child(3){--t:.2s}.explora .tile:nth-child(4){--t:.3s}
