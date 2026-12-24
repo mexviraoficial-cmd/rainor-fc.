@@ -73,7 +73,7 @@ Los pósters de campeones (`ilustracion` en datos/campeones.json), el mosaico de
 
 ## Videos (YouTube, TikTok e Instagram)
 
-La sección Videos muestra los 8 videos más vistos de cada red, sin repetir el mismo video en dos redes. YouTube está en `datos/videos.json` (también llena el carrusel de Inicio) y TikTok e Instagram en `datos/videos-redes.json`. Al tocar cualquiera se abre el video en su red.
+**La sección Videos se quitó de la página (dic 2026); los datos se guardan por si vuelve.** Mostraba los 8 videos más vistos de cada red, sin repetir el mismo video en dos redes. YouTube está en `datos/videos.json` (también llena el carrusel de Inicio) y TikTok e Instagram en `datos/videos-redes.json`. Al tocar cualquiera se abre el video en su red.
 - YouTube: `"id"` es el código del short (youtube.com/shorts/CÓDIGO). La portada sale sola desde YouTube.
 - TikTok: el número largo del enlace (tiktok.com/@rainorhols4360/video/NÚMERO) va en `"id"`. TikTok no da su portada a otras páginas, así que se arma una con `"portada"` (líneas grandes, la última en azul), `"chip"` (texto chico), `"fondo"` (celular, corona, duelo, equipo, red o reto) y `"pos"` (qué parte se ve).
 - Instagram: el código del enlace (instagram.com/reel/CÓDIGO/) va en `"codigo"`. La portada real sale sola desde Instagram; si un día no carga, se usa la armada.
