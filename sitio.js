@@ -130,6 +130,15 @@ if (campeones?.length) {
   reales.forEach(c => cuenta[c.jugador] = (cuenta[c.jugador] || 0) + 1);
   const cifra = { torneos: campeones.length, participaciones: campeones.reduce((s, c) => s + (+c.jugadores || 0), 0), distintos: Object.keys(cuenta).length };
   $$('[data-cuenta]').forEach(b => { const k = b.dataset.cuenta; b.dataset.fin = cifra[k] ?? +k; b.textContent = (anim ? 0 : +b.dataset.fin).toLocaleString('es-MX') + (b.dataset.suf || ''); });
+  /* Cifras: debajo de cada número, un adorno hecho con los mismos datos reales */
+  { const cel = $$('.cifras>div'), orden = [...campeones].sort((a, b) => a.torneo - b.torneo), maxJ = Math.max(1, ...orden.map(c => +c.jugadores || 0));
+    const copa = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.4 12H8a4 4 0 0 1-4-4V5h3zM6 7v1a2 2 0 0 0 1 1.7V7zm11 0v2.7A2 2 0 0 0 18 8V7z"/></svg>';
+    const pinta = (i, cls, html) => cel[i]?.insertAdjacentHTML('beforeend', `<ol class="cf-v ${cls}" aria-hidden="true">${html}</ol>`);
+    pinta(0, 'cf-tor', orden.map((c, k) => `<li style="--n:${k}" title="Torneo ${c.torneo}"></li>`).join('') + `<li class="cf-prox" style="--n:${orden.length}" title="Torneo ${orden.length + 1}: fecha por anunciar"></li>`);
+    pinta(1, 'cf-bar', orden.map((c, k) => `<li style="--n:${k};--h:${((+c.jugadores || 0) / maxJ).toFixed(3)}" title="Torneo ${c.torneo} · ${+c.jugadores || 0} jugadores"></li>`).join(''));
+    pinta(2, 'cf-cop', Object.entries(cuenta).map(([j, v], k) => `<li style="--n:${k}"${v > 1 ? ' class="cf-oro"' : ''} title="${esc(j)}${v > 1 ? ` · ${v} títulos` : ''}">${copa}${v > 1 ? `<i>${v}</i>` : ''}</li>`).join(''));
+    cel[3]?.insertAdjacentHTML('beforeend', `<ul class="cf-v cf-red" aria-label="Redes de Rainor FC">${$$('.redes.en-cab li').map((li, k) => `<li style="--n:${k}">${li.innerHTML}</li>`).join('')}</ul>`);
+    const cf = $('.cifras'); if (cf && matchMedia('(hover:hover)').matches) cf.addEventListener('pointermove', e => { const d = e.target.closest('.cifras>div'); if (!d) return; const r = d.getBoundingClientRect(); d.style.setProperty('--x', e.clientX - r.left + 'px'); d.style.setProperty('--y', e.clientY - r.top + 'px'); }, { passive: true }); }
   /* Salón de la fama: los 5 primeros y un botón para ver a todos los campeones */
   const top = Object.entries(cuenta).sort((a, b) => b[1] - a[1] || reales.findLastIndex(c => c.jugador === b[0]) - reales.findLastIndex(c => c.jugador === a[0])), max = top[0]?.[1] || 1;
   const cuales = j => reales.filter(c => c.jugador === j).map(c => c.torneo);
