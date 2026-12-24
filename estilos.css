@@ -999,3 +999,31 @@ img.llega{animation:img-llega .4s ease-out}
 #portada .premio-arte .pp{width:27%;left:36.5%;top:4%}
 #portada .premio-arte .pb{width:17%;left:14%;top:14%}
 #portada .premio-arte .pf{width:42%;left:29%;bottom:0}
+/* ===== "El premio" y "Mejores videos": imágenes más grandes y llamativas (dic 2026) ===== */
+/* Premio: cada pieza más grande, centrada, con rayos de luz, brillo dorado y destellos */
+#portada .premio-arte .pp,#portada .premio-arte .pf{width:auto;left:0;right:0;margin-inline:auto}
+#portada .premio-arte .pp{height:94%;top:0;filter:drop-shadow(0 0 20px #f5c8427a) drop-shadow(0 16px 24px #000a)}
+#portada .premio-arte .pf{height:54%;bottom:-4%}
+#portada .premio-arte .pb{width:auto;height:62%;left:9%;top:6%}
+#portada .premio-arte::before{content:'';position:absolute;z-index:0;left:50%;top:44%;width:150%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#ffffff38 0 4deg,transparent 4deg 14deg);-webkit-mask-image:radial-gradient(closest-side,#000 8%,transparent 72%);mask-image:radial-gradient(closest-side,#000 8%,transparent 72%);transition:rotate 1.2s var(--ease)}
+#portada .pr.azul:hover .premio-arte::before{rotate:14deg}
+#portada .premio-arte::after{content:'';position:absolute;inset:-12% -6% -6%;z-index:0;background:
+ radial-gradient(circle at 21% 30%,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 80% 22%,#ffe9a8 0 2px,transparent 3px),
+ radial-gradient(circle at 86% 58%,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 13% 66%,#ffe9a8 0 1.5px,transparent 2.5px),
+ radial-gradient(circle at 70% 8%,#fff 0 1px,transparent 2px),radial-gradient(circle at 31% 10%,#ffe9a8 0 1px,transparent 2px),
+ radial-gradient(circle at 50% 44%,#f5c84270 0,#a35bff40 24%,transparent 48%)}
+@media (max-width:720px){#portada .pr.azul{min-height:380px}}
+/* Videos: portadas más grandes, más abiertas y con brillo azul y borde dorado */
+#portada .dos .retos-f::before{content:'';position:absolute;inset:-16% -12%;z-index:-1;background:radial-gradient(closest-side,#4d6bff80,#7a3cff2e 55%,transparent);pointer-events:none}
+#portada .dos .rf2{box-shadow:0 0 0 2px #f5c842b3,0 0 34px #4d6bffa6,0 28px 60px -20px #000}
+#portada .dos .rf1{transform:rotate(-10deg) translateX(-3%)}
+#portada .dos .rf3{transform:rotate(10deg) translateX(3%)}
+@media (min-width:721px){
+  #portada .dos .retos-f{right:clamp(14px,3%,44px);top:4%;height:92%;max-width:44%;aspect-ratio:1.15}
+  #portada .dos>p{max-width:15em;text-wrap:balance}
+}
+@media (max-width:720px){#portada .dos .retos-f{height:60%;top:14px}#portada .dos{min-height:500px}}
+#portada .premio-arte .pp{height:92%}
+@media (min-width:1700px){#portada .premio-arte .pp{height:96%}#portada .dos .retos-f{max-width:38%}}
+@media (min-width:1001px) and (max-width:1199px){#portada .premio-arte .pp{height:80%}#portada .premio-arte .pb{height:54%}#portada .premio-arte .pf{height:46%;bottom:2%}}
+#portada .dos>p{text-wrap:balance}
