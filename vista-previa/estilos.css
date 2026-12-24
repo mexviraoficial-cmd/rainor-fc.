@@ -1264,3 +1264,8 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 #champions .cab-img .a{font-size:clamp(32px,5.3vw,92px)}
 #grupos .par .eq,#champions td .eq{vertical-align:middle}
 @media(max-width:720px){.panel .cab-img{padding-bottom:84px}.cab-gig{opacity:.6}#champions .formato b{font-size:24px}#grupos .par li .eq{font-size:15px}}
+/* Mejores videos: portadas de TikTok (3:4) */
+#portada .dos .rf{aspect-ratio:3/4;height:76%;bottom:6%}
+#portada .dos .rf2{height:92%;bottom:0}
+@media(min-width:721px){#portada .dos .retos-f{aspect-ratio:1.36;max-width:none;height:84%;top:8%;right:8px}}
+@media(max-width:720px){#portada .dos .retos-f{aspect-ratio:auto;width:92%;height:56%}#portada .dos .rf{height:70%}#portada .dos .rf2{height:90%}}
