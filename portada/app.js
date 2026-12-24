@@ -21,7 +21,7 @@ introHero();
 
 /* ---------- 1. DATOS (los mismos archivos de /datos que usa sitio.js) ---------- */
 const lee = n => fetch('datos/' + n + '.json').then(r => r.ok ? r.json() : Promise.reject()).catch(() => (console.error('Revisa datos/' + n + '.json'), null));
-const [torneos, campeones, videos] = await Promise.all(['torneos', 'campeones', 'videos'].map(lee));
+const [torneos, campeones] = await Promise.all(['torneos', 'campeones'].map(lee)), videos = null;
 
 /* ---------- 2. PINTAR ---------- */
 const FOTOS = ['duelo', 'corona', 'reto', 'pase', 'celular', 'red'];
