@@ -1027,3 +1027,46 @@ img.llega{animation:img-llega .4s ease-out}
 @media (min-width:1700px){#portada .premio-arte .pp{height:96%}#portada .dos .retos-f{max-width:38%}}
 @media (min-width:1001px) and (max-width:1199px){#portada .premio-arte .pp{height:80%}#portada .premio-arte .pb{height:54%}#portada .premio-arte .pf{height:46%;bottom:2%}}
 #portada .dos>p{text-wrap:balance}
+/* ===== Cifras: marcador con adornos hechos con datos reales (dic 2026) ===== */
+.cifras>div{overflow:hidden}
+.cifras>div::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px circle at var(--x,50%) var(--y,0),#4d6bff2e,transparent 70%);opacity:0;transition:opacity .3s}
+.cifras>div:hover::before{opacity:1}
+.cifras>div::after{content:'';position:absolute;top:0;left:clamp(22px,2.4vw,40px);width:56px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#4d6bff,#9fb0ff);transform-origin:left}
+.cf-v{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px;max-width:270px;position:relative}
+.cf-v li{transition:transform .45s var(--ease) calc(var(--n)*45ms + .2s),opacity .45s var(--ease) calc(var(--n)*45ms + .2s)}
+/* Torneos: un punto por torneo, el último en dorado y el siguiente punteado */
+.cf-tor li{width:10px;height:10px;border-radius:50%;background:#4d6bff;box-shadow:0 0 8px #4d6bff99}
+.cf-tor li:nth-last-child(2){background:#f5c842;box-shadow:0 0 10px #f5c842b3}
+.cf-tor .cf-prox{background:none;box-shadow:none;border:1.5px dashed #9fb0ffb3}
+/* Participaciones: jugadores de cada torneo */
+.cf-bar{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;align-items:end;height:36px}
+.cf-bar li{height:calc(var(--h)*100%);min-height:3px;border-radius:4px 4px 1px 1px;background:linear-gradient(#9fb0ff,#4d6bff);transform-origin:bottom}
+.cf-bar li:last-child{background:linear-gradient(#ffe08a,#f5c842)}
+/* Campeones: una copa por campeón; doradas las de quienes tienen 2 títulos */
+.cf-cop{gap:4px}
+.cf-cop li{position:relative;color:#8e9cff;line-height:0}
+.cf-cop svg{width:16px;height:16px}
+.cf-cop .cf-oro{color:#f5c842;filter:drop-shadow(0 0 6px #f5c84299)}
+.cf-cop i{position:absolute;right:-6px;top:-7px;font:normal 800 9px/1 Archivo,sans-serif;color:#141414;background:#f5c842;border-radius:6px;padding:1px 3px}
+/* Seguidores: botones de cada red */
+.cf-red{gap:8px}
+.cf-red a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--linea);background:#ffffff0a;color:#e4e6ee;transition:background .2s,border-color .2s,transform .25s var(--ease)}
+.cf-red a:hover,.cf-red a:focus-visible{background:#1f3fff;border-color:#4d6bff;transform:translateY(-2px)}
+.cf-red svg{width:18px;height:18px}
+@media(max-width:1000px){.cf-red{gap:6px}.cf-red a{width:34px;height:34px}.cf-red svg{width:16px;height:16px}}
+/* Al bajar: se encienden uno por uno */
+html.anim .cifras:not(.vista)>div::after{transform:scaleX(0)}
+html.anim .cifras>div::after{transition:transform .6s var(--ease) .1s}
+html.anim .cifras:not(.vista) .cf-tor li{transform:scale(0)}
+html.anim .cifras:not(.vista) .cf-bar li{transform:scaleY(0)}
+html.anim .cifras:not(.vista) .cf-cop li,html.anim .cifras:not(.vista) .cf-red li{opacity:0;transform:translateY(8px)}
+/* Cifras: puntos, copas y redes en cuadrícula para que midan lo mismo que las barras */
+.cf-tor{display:grid;grid-template-columns:repeat(9,minmax(0,14px));gap:7px}
+.cf-tor li{width:auto;height:auto;aspect-ratio:1}
+.cf-cop{display:grid;grid-template-columns:repeat(7,minmax(0,20px));gap:2px 8px}
+.cf-cop svg{width:100%;height:auto;max-width:20px}
+.cf-red{display:grid;grid-template-columns:repeat(4,minmax(0,40px))}
+.cf-red a{width:auto;height:auto;aspect-ratio:1}
+@media(max-width:1000px){.cf-tor{gap:5px}.cf-cop{gap:2px 5px}.cf-red{grid-template-columns:repeat(4,minmax(0,34px));gap:5px}}
+.cf-cop{grid-template-columns:repeat(7,minmax(0,24px));gap:0 7px}.cf-cop svg{max-width:24px}
+@media(max-width:1000px){.cf-cop{gap:0 3px}}
