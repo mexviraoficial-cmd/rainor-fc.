@@ -90,7 +90,7 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
 
 /* Datos: si un archivo tiene un error, lo demás sigue funcionando */
 const lee = n => fetch('datos/' + n + '.json', { cache: 'no-cache' }).then(r => r.json()).catch(e => (console.error('Revisa datos/' + n + '.json:', e.message), null));
-let [torneos, grupos, campeones, videos, eventos, noticias, ucl, mundial] = await Promise.all(['torneos', 'grupos', 'campeones', 'videos', 'eventos', 'noticias', 'champions', 'mundial'].map(lee));
+let [torneos, grupos, campeones, eventos, noticias, ucl, mundial] = await Promise.all(['torneos', 'grupos', 'campeones', 'eventos', 'noticias', 'champions', 'mundial'].map(lee));
 
 /* Entre bloque y bloque se cede el turno al navegador: así la entrada de la página sigue fluida
    mientras se arman las secciones (antes se armaba todo de golpe, ~220 ms sin pintar) */
@@ -357,51 +357,6 @@ $$('.lado[data-local]').forEach(im => { const f = () => { im.src = `../img/${im.
 $$('.cab-img .fd-img[data-local]').forEach(im => { const f = () => { im.src = `../img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); im.nextElementSibling?.remove(); }; if (im.complete && !im.naturalWidth) f(); else im.addEventListener('error', f, { once: true }); });
 
 await pausa();
-/* Videos de YouTube: al tocarlos abren el short en YouTube */
-if (videos) {
-  const V = ['celular', 'duelo', 'red', 'corona', 'reto', 'equipo', 'celular', 'duelo'];
-  $('[data-videos]').innerHTML = videos.slice(0, 8).map((x, i) => { const id = encodeURIComponent(x.id); return `<a href="https://www.youtube.com/shorts/${id}" target="_blank" rel="noopener"><span class="k"><span class="brillo" aria-hidden="true"></span><span class="vk-red" aria-hidden="true"><svg width="20" height="20"><use href="#i-youtube"/></svg></span>${x.vistas ? `<span class="vk-vistas">${esc(x.vistas)} vistas</span>` : ''}<img src="https://i.ytimg.com/vi/${id}/oar2.jpg" width="1080" height="1920" loading="lazy" alt="" decoding="async" onerror="this.src='../img/${V[i]}-480.webp';this.onerror=null"><span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span></span>${esc(x.titulo)}</a>`; }).join('');
-}
-
-/* Videos de TikTok e Instagram: tarjeta con portada propia; al tocarla abre el video en la red */
-const PLAY = '<span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg></span>';
-const FONDOS = ['celular', 'corona', 'duelo', 'equipo', 'red', 'reto'];
-/* Tarjetas de video: se inclinan un poco siguiendo el mouse (solo con mouse y si no pediste menos movimiento) */
-const inclina = raiz => { if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  raiz.querySelectorAll('.vids .k').forEach(k => {
-    k.addEventListener('pointermove', e => { const r = k.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      k.style.transform = `perspective(900px) translateY(-6px) rotateX(${((.5 - y) * 6).toFixed(2)}deg) rotateY(${((x - .5) * 6).toFixed(2)}deg)`;
-      k.style.setProperty('--bx', (x * r.width).toFixed(0) + 'px'); k.style.setProperty('--by', (y * r.height).toFixed(0) + 'px'); });
-    k.addEventListener('pointerleave', () => { k.style.transform = ''; });
-  }); };
-inclina(document.getElementById('videos') || document);
-lee('videos-redes').then(r => {
-  const caja = $('[data-videos-redes]'); if (!r || !caja) return;
-  const tarjeta = (x, i, red, enlace) => { const f = FONDOS.includes(x.fondo) ? x.fondo : FONDOS[i % FONDOS.length], lineas = (x.portada || []).slice(0, 3), largo = Math.max(4, ...lineas.map(l => l.length));
-    return `<a href="${enlace}" target="_blank" rel="noopener"><span class="k vk vk--${red}"><span class="brillo" aria-hidden="true"></span><img src="../img/${f}-480.webp" srcset="../img/${f}-480.webp 480w,img/${f}-900.webp 900w,img/${f}-1200.webp 1200w" sizes="(max-width:720px) 90vw,40vw" width="480" height="315" loading="lazy" decoding="async" alt="" style="object-position:${/^\d{1,3}%$/.test(x.pos || '') ? x.pos : '50%'} 50%"><span class="vk-red" aria-hidden="true"><svg width="20" height="20"><use href="#i-${red}"/></svg></span>${x.vistas ? `<span class="vk-vistas">${esc(x.vistas)} vistas</span>` : ''}<span class="vk-txt" aria-hidden="true" style="--t:${Math.min(13, 84 / (largo * .9)).toFixed(2)}cqw">${x.chip ? `<small>${esc(x.chip)}</small>` : ''}${lineas.map(l => `<b>${esc(l)}</b>`).join('')}</span>${red === 'instagram' ? `<img class="vk-portada" src="https://www.instagram.com/p/${x.codigo}/media/?size=l" srcset="https://www.instagram.com/p/${x.codigo}/media/?size=m 320w,https://www.instagram.com/p/${x.codigo}/media/?size=l 640w" sizes="(max-width:720px) 46vw,330px" width="640" height="1136" loading="lazy" decoding="async" alt="" onerror="this.remove()">` : ''}${PLAY}</span>${esc(x.titulo)}</a>`; };
-  const fila = (nombre, red, perfil, txt, lista, enlace) => lista.length ? `<div class="vred"><h3 class="vred-t"><svg width="26" height="26" aria-hidden="true"><use href="#i-${red}"/></svg>${nombre}</h3><a class="vred-a" href="${perfil}" target="_blank" rel="noopener">${txt} <span aria-hidden="true">→</span></a></div><div class="vids">${lista.slice(0, 8).map((x, i) => tarjeta(x, i, red, enlace(x))).join('')}</div>` : '';
-  caja.innerHTML =
-    fila('TikTok', 'tiktok', 'https://www.tiktok.com/@rainorhols4360', 'Ver más en TikTok', (r.tiktok || []).filter(x => /^\d+$/.test(x.id)), x => `https://www.tiktok.com/@rainorhols4360/video/${x.id}`) +
-    fila('Instagram', 'instagram', 'https://www.instagram.com/fcrainor', 'Ver más en Instagram', (r.instagram || []).filter(x => /^[\w-]+$/.test(x.codigo)), x => `https://www.instagram.com/reel/${x.codigo}/`);
-  inclina(caja);
-  caja.querySelectorAll('.vids').forEach(carrusel);
-});
-
-/* Carrusel por red: se ven 4 (2 en celular) y las flechas avanzan de página en página */
-const FLECHA = d => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${d ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const carrusel = fila => { if (!fila || fila.dataset.carr) return; fila.dataset.carr = 1; fila.classList.add('carr');
-  const cab = fila.previousElementSibling; if (!cab?.classList.contains('vred')) return;
-  const red = cab.querySelector('.vred-t')?.textContent.trim() || 'videos', nav = document.createElement('div');
-  nav.className = 'vred-f';
-  nav.innerHTML = `<button type="button" class="vf" data-d="-1" aria-label="Videos anteriores de ${red}">${FLECHA(0)}</button><button type="button" class="vf" data-d="1" aria-label="Más videos de ${red}">${FLECHA(1)}</button>`;
-  cab.append(nav);
-  const [a, b] = nav.querySelectorAll('button'), suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-  const marca = () => { const max = fila.scrollWidth - fila.clientWidth - 2; a.disabled = fila.scrollLeft <= 2; b.disabled = fila.scrollLeft >= max; nav.hidden = max <= 0; };
-  nav.addEventListener('click', e => { const x = e.target.closest('button'); if (x) fila.scrollBy({ left: +x.dataset.d * fila.clientWidth, behavior: suave }); });
-  fila.addEventListener('scroll', marca, { passive: true }); addEventListener('resize', marca, { passive: true }); requestAnimationFrame(marca);
-};
-carrusel($('[data-videos]'));
-
 /* Imágenes: aparecen con un fundido corto al terminar de cargar, en vez de saltar de golpe */
 if (anim) {
   const suave = img => { if (img.complete || img.dataset.fundido) return; img.dataset.fundido = 1; if (img.closest('.e-hero,.pase .s,.cab-img,.lu,.fc-p')) return; img.classList.add('carga'); const listo = () => { img.classList.remove('carga'); img.classList.add('llega'); }; img.addEventListener('load', listo, { once: true }); img.addEventListener('error', () => img.classList.remove('carga'), { once: true }); };
