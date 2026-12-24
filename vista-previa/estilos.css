@@ -1070,3 +1070,27 @@ html.anim .cifras:not(.vista) .cf-cop li,html.anim .cifras:not(.vista) .cf-red l
 @media(max-width:1000px){.cf-tor{gap:5px}.cf-cop{gap:2px 5px}.cf-red{grid-template-columns:repeat(4,minmax(0,34px));gap:5px}}
 .cf-cop{grid-template-columns:repeat(7,minmax(0,24px));gap:0 7px}.cf-cop svg{max-width:24px}
 @media(max-width:1000px){.cf-cop{gap:0 3px}}
+/* ===== Entrada suave de "El premio" y "Mejores videos" al bajar (dic 2026) ===== */
+/* Premio: se encienden los rayos, entra el pase y llegan el boleto y las fichas */
+html.anim #portada .premio-arte::before{transition:rotate 1.2s var(--ease),opacity .9s var(--ease) .1s,scale 1.2s var(--ease)}
+html.anim #portada .premio-arte::after{transition:opacity .9s var(--ease) .5s}
+html.anim #portada .premio-arte .pp{transition:transform .8s var(--ease) .15s,opacity .6s var(--ease) .15s,scale .5s var(--ease)}
+html.anim #portada .premio-arte .pb{transition:transform .9s var(--ease) .35s,opacity .6s var(--ease) .35s}
+html.anim #portada .premio-arte .pf{transition:transform .8s var(--ease) .45s,opacity .6s var(--ease) .45s}
+html.anim #portada .pr.azul:not(.vista) .premio-arte::before{opacity:0;rotate:-24deg;scale:.7}
+html.anim #portada .pr.azul:not(.vista) .premio-arte::after{opacity:0}
+html.anim #portada .pr.azul:not(.vista) .premio-arte .pp{opacity:0;transform:translateY(18px) scale(.82)}
+html.anim #portada .pr.azul:not(.vista) .premio-arte .pb{opacity:0;transform:translateX(-24px) rotate(-38deg)}
+html.anim #portada .pr.azul:not(.vista) .premio-arte .pf{opacity:0;transform:translateY(22px)}
+/* Videos: las portadas salen de atrás de la del centro y se abren en abanico */
+html.anim #portada .dos .retos-f::before{transition:opacity 1s var(--ease) .2s}
+html.anim #portada .dos:not(.vista) .retos-f::before{opacity:0}
+html.anim #portada .dos:not(.vista) .rf1{transform:translateX(42%) rotate(0)}
+html.anim #portada .dos:not(.vista) .rf3{transform:translateX(-42%) rotate(0)}
+html.anim #portada .dos:not(.vista) .rf2{transform:translateX(-50%) translateY(20px) scale(.94)}
+@keyframes rf-abre1{from{transform:translateX(42%) rotate(0)}}
+@keyframes rf-abre3{from{transform:translateX(-42%) rotate(0)}}
+@keyframes rf-sube{from{transform:translateX(-50%) translateY(20px) scale(.94)}}
+html.anim #portada .dos.vista .rf1{animation:rf-abre1 .9s var(--ease) .3s backwards}
+html.anim #portada .dos.vista .rf3{animation:rf-abre3 .9s var(--ease) .3s backwards}
+html.anim #portada .dos.vista .rf2{animation:rf-sube .7s var(--ease) .1s backwards}
