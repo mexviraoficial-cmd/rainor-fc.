@@ -201,7 +201,7 @@ if (torneos) {
   const prox = () => torneos.filter(t => !t.fecha || hora(t.fecha) > Date.now()).sort((a, b) => (hora(a.fecha) ?? Infinity) - (hora(b.fecha) ?? Infinity));
   const caja = $('[data-prox]'), lista = prox(), t = lista[0];
   const tarjeta = t => { const f = hora(t.fecha), g = t.lugares % 4 ? '' : `${t.lugares / 4} grupos de 4`;
-    return `<article class="k tor"><div class="top"><span class="chip on">Próximo</span><span class="chip">${f ? diaH(f) : 'Fecha por anunciar'}</span></div><h3 class="a">Torneo ${esc(t.numero)}</h3>${f ? `<div class="reloj" data-reloj="${esc(t.fecha)}">${['Días', 'Horas', 'Min', 'Seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>` : '<p class="espera"><i><span></span></i>Fecha por anunciar. Te avisamos en Discord.</p>'}<dl>${[['Lugares', t.lugares], ['Entrada', t.entrada], ['Premio', t.premio], ['Formato', g]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl><a class="dc-btn dc-btn--chico" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete al Discord</a></article>`; };
+    return `<article class="k tor" data-n="${esc(t.numero)}"><img class="tor-pase" src="img/premio-pase.webp" width="431" height="478" alt="" loading="lazy" decoding="async"><div class="top"><span class="chip on">Próximo</span><span class="chip">${f ? diaH(f) : 'Fecha por anunciar'}</span></div><h3 class="a">Torneo ${esc(t.numero)}</h3>${f ? `<div class="reloj" data-reloj="${esc(t.fecha)}">${['Días', 'Horas', 'Min', 'Seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>` : '<p class="espera"><i><span></span></i>Fecha por anunciar. Te avisamos en Discord.</p>'}<dl>${[['Lugares', t.lugares], ['Entrada', t.entrada], ['Premio', t.premio], ['Formato', g]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl><a class="dc-btn dc-btn--chico" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete al Discord</a></article>`; };
   caja.innerHTML = (t ? tarjeta(t) : '') + (lista[1] ? lista.slice(1, 2).map(tarjeta).join('') : `<div class="k aviso"><div><h3 class="a">${t ? 'Después del ' + esc(t.numero) : 'Pronto, el siguiente'}</h3><p>Los torneos se anuncian primero en Discord. Activa las notificaciones para apartar tu lugar antes que nadie.</p></div><a class="dc-btn dc-btn--chico" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete al Discord</a></div>`);
   /* Portada: cuenta regresiva grande en la primera diapositiva */
   const rp = $('[data-reloj-portada]');
@@ -218,6 +218,7 @@ if (torneos) {
 }
 
 await pausa();
+const COPA = '<svg class="ll-copa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.4 12H8a4 4 0 0 1-4-4V5h3zM6 7v1a2 2 0 0 0 1 1.7V7zm11 0v2.7A2 2 0 0 0 18 8V7z"/></svg>';
 /* Grupos: la tabla sale de los marcadores */
 const aviso = '<li class="av"><h3 class="a">No te pierdas <em>un partido</em></h3><p>Avisos en Discord</p><a class="dc-btn dc-btn--chico" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete al Discord</a></li>';
 /* Equipo con su bandera a la izquierda, como los escudos en los calendarios de esports */
@@ -225,15 +226,16 @@ const eq = n => { const m = /^([^\p{L}\s]+)\s+(.+)$/u.exec(n); return m ? `<span
 $('[data-sigue]').innerHTML = aviso;
 if (grupos) {
   const PARES = [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2]], L = Object.keys(grupos), res = m => /^\s*(\d+)\s*-\s*(\d+)\s*$/.exec(m || ''), nom = (l, i) => grupos[l].jugadores[i] || `Lugar ${l}${i + 1}`;
-  $('[data-letras]').innerHTML = L.map(l => `<button type="button" aria-label="Grupo ${l}">${l}</button>`).join('');
+  $('[data-letras]').innerHTML = L.map(l => `<button type="button" aria-label="Grupo ${l}"><b>${l}</b><span aria-hidden="true">${[0, 1, 2, 3].map(i => /^[^\p{L}\s]+(?=\s)/u.exec(nom(l, i))?.[0] || '').join('')}</span></button>`).join('');
   const bl = $$('[data-letras] button'), pinta = l => {
     const t = [0, 1, 2, 3].map(i => ({ n: nom(l, i), i, pj: 0, g: 0, e: 0, d: 0, gf: 0, gc: 0, p: 0 }));
     const r = PARES.map(([a, b], k) => { const m = res(grupos[l].marcadores[k]); if (!m) return 0; const x = +m[1], z = +m[2], A = t[a], B = t[b]; A.pj++; B.pj++; A.gf += x; A.gc += z; B.gf += z; B.gc += x; if (x > z) { A.p += 3; A.g++; B.d++; } else if (z > x) { B.p += 3; B.g++; A.d++; } else { A.p++; B.p++; A.e++; B.e++; } return x + '-' + z; });
     t.sort((a, b) => b.p - a.p || (b.gf - b.gc) - (a.gf - a.gc) || b.gf - a.gf || a.i - b.i);
     pon('[data-gt]', 'Grupo ' + l);
-    $('[data-tabla]').innerHTML = t.map((j, i) => { const d = j.gf - j.gc; return `<tr><td>${i + 1}</td><td>${esc(j.n)}</td><td>${j.pj}</td><td>${j.g}</td><td>${j.e}</td><td>${j.d}</td><td>${j.gf}</td><td>${j.gc}</td><td>${d > 0 ? '+' : ''}${d}</td><td class="pts">${j.p}</td></tr>`; }).join('');
-    $('[data-partidos]').innerHTML = PARES.map(([a, b], k) => `<li><span>${esc(nom(l, a))}</span><b${r[k] ? ' class="ya"' : ''}>${r[k] || 'vs'}</b><span>${esc(nom(l, b))}</span></li>`).join('');
+    $('[data-tabla]').innerHTML = t.map((j, i) => { const d = j.gf - j.gc; return `<tr><td>${i + 1}</td><td>${eq(j.n)}</td><td>${j.pj}</td><td>${j.g}</td><td>${j.e}</td><td>${j.d}</td><td>${j.gf}</td><td>${j.gc}</td><td>${d > 0 ? '+' : ''}${d}</td><td class="pts">${j.p}</td></tr>`; }).join('');
+    $('[data-partidos]').innerHTML = PARES.map(([a, b], k) => `${k % 2 ? '' : `<li class="jor-g">Jornada ${k / 2 + 1}</li>`}<li>${eq(nom(l, a))}<b${r[k] ? ' class="ya"' : ''}>${r[k] || 'vs'}</b>${eq(nom(l, b))}</li>`).join('');
     bl.forEach((b, i) => b.setAttribute('aria-pressed', L[i] === l));
+    const par = $('#grupos .par'); par.style.setProperty('--letra', JSON.stringify(l)); if (anim) { par.classList.remove('cambia'); void par.offsetWidth; par.classList.add('cambia'); }
   };
   bl.forEach((b, i) => b.onclick = () => pinta(L[i])); pinta(L[0]);
   /* Fases eliminatorias: se llenan con datos/mundial.json → eliminatorias:
@@ -246,7 +248,7 @@ if (grupos) {
     const lado = (n, de, g) => { const [b, ...x] = (n || '').split(' '), ban = /\p{L}|\d/u.test(b) ? '' : b; return `<p class="ll-e${n ? '' : ' ll-pd'}${g ? ' ll-g' : ''}"><span class="ll-esc${ban ? ' ll-ban' : ''}" aria-hidden="true">${ban}</span>${n ? esc(ban ? x.join(' ') : n) : de ? `Ganador llave ${de}` : 'Por definir'}</p>`; };
     const ver = k => { const [, n, t, d] = F.find(f => f[0] === k); bs.forEach(b => b.setAttribute('aria-pressed', b.dataset.faseM === k)); caja.className = `llaves llaves--${n}`;
       caja.innerHTML = `<div class="ll-cab"><h3 class="a">${t}</h3><p>${d}</p></div>` + T[k].map((m, i) => { const r = res(m.marcador), p = res(m.penales), g = gana(m);
-        return `<article class="llave" style="--i:${Math.min(i, 7)}"><p class="ll-n">${n === 1 ? 'Final' : `Llave ${i + 1}`}</p>${lado(m.local, m.de?.[0], g && g === m.local)}<p class="ll-vs">${r ? `${r[1]} - ${r[2]}${p ? ` (${p[1]}-${p[2]} pen.)` : ''}` : 'vs'}</p>${lado(m.visitante, m.de?.[1], g && g === m.visitante)}</article>`; }).join(''); };
+        return `<article class="llave" style="--i:${Math.min(i, 7)}" data-n="${n === 1 ? '' : i + 1}">${n === 1 ? COPA : ''}<p class="ll-n">${n === 1 ? 'Final' : `Llave ${i + 1}`}</p>${lado(m.local, m.de?.[0], g && g === m.local)}<p class="ll-vs">${r ? `${r[1]} - ${r[2]}${p ? ` (${p[1]}-${p[2]} pen.)` : ''}` : 'vs'}</p>${lado(m.visitante, m.de?.[1], g && g === m.visitante)}</article>`; }).join(''); };
     bs.forEach(b => b.addEventListener('click', () => ver(b.dataset.faseM))); ver('dieciseisavos'); }
   const pend = []; PARES.forEach(([a, b], k) => L.forEach(l => { if (!res(grupos[l].marcadores[k])) pend.push([l, Math.floor(k / 2) + 1, nom(l, a), nom(l, b)]); }));
   /* Franja de partidos: Mundial, Champions y Torneo de creadores; cada tarjeta lleva a su competencia */
@@ -291,15 +293,10 @@ if (ucl?.equipos?.length) {
     bFase.forEach(b => b.setAttribute('aria-pressed', b.dataset.fase === k ? 'true' : 'false'));
     caja.className = `llaves llaves--${f.n}`;
     caja.innerHTML = `<div class="ll-cab"><h3 class="a">${f.t}</h3><p>${f.d}</p></div>` + Array.from({ length: f.n }, (_, i) => { const m = M[i] || {}, r = res(m.marcador);
-      return `<article class="llave" style="--i:${i}"><p class="ll-n">${f.n === 1 ? `Final${ucl.final ? ' · ' + esc(ucl.final) : ''}` : `Llave ${i + 1}`}</p>${equipo(m.local)}<p class="ll-vs">${r ? `${r[1]} - ${r[2]}` : 'vs'}</p>${equipo(m.visitante)}</article>`; }).join('');
+      return `<article class="llave" style="--i:${i}" data-n="${f.n === 1 ? '' : i + 1}">${f.n === 1 ? COPA : ''}<p class="ll-n">${f.n === 1 ? `Final${ucl.final ? ' · ' + esc(ucl.final) : ''}` : `Llave ${i + 1}`}</p>${equipo(m.local)}<p class="ll-vs">${r ? `${r[1]} - ${r[2]}` : 'vs'}</p>${equipo(m.visitante)}</article>`; }).join('');
   };
   bFase.forEach(b => b.addEventListener('click', () => verFase(b.dataset.fase)));
   verFase('playoffs');
-  /* Goleadores (Bota de oro): se llena con datos/champions.json → goleadores: [{ jugador, equipo, goles }] */
-  const G = (ucl.goleadores || []).filter(g => g.jugador && +g.goles > 0).sort((a, b) => b.goles - a.goles || a.jugador.localeCompare(b.jugador, 'es')).slice(0, 5);
-  $('[data-ucl-goleadores]').outerHTML = G.length
-    ? `<ol class="gol-l">${G.map((g, i) => `<li${i === 0 ? ' class="lider"' : ''}><span class="gol-n">${i + 1}</span><span class="gol-j"><b>${esc(g.jugador)}</b>${g.equipo ? `<small>${nombre(g.equipo)}</small>` : ''}</span><span class="gol-g">${+g.goles}<small>${+g.goles === 1 ? 'gol' : 'goles'}</small></span></li>`).join('')}</ol>`
-    : '<p class="gol-vacio">Aún no hay goles. Aquí saldrán los 5 máximos goleadores de la fase liga.</p>';
   $('[data-ucl-bombos]').innerHTML = [1, 2, 3, 4].map(b => `<div><p class="bom">Bombo ${b}</p><ul>${ucl.equipos.filter(e => e.bombo === b).map(e => `<li>${nombre(e.nombre)}</li>`).join('')}</ul></div>`).join('');
 }
 
