@@ -130,6 +130,15 @@ if (campeones?.length) {
   reales.forEach(c => cuenta[c.jugador] = (cuenta[c.jugador] || 0) + 1);
   const cifra = { torneos: campeones.length, participaciones: campeones.reduce((s, c) => s + (+c.jugadores || 0), 0), distintos: Object.keys(cuenta).length };
   $$('[data-cuenta]').forEach(b => { const k = b.dataset.cuenta; b.dataset.fin = cifra[k] ?? +k; b.textContent = (anim ? 0 : +b.dataset.fin).toLocaleString('es-MX') + (b.dataset.suf || ''); });
+  /* Cifras: debajo de cada número, un adorno hecho con los mismos datos reales */
+  { const cel = $$('.cifras>div'), orden = [...campeones].sort((a, b) => a.torneo - b.torneo), maxJ = Math.max(1, ...orden.map(c => +c.jugadores || 0));
+    const copa = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.4 12H8a4 4 0 0 1-4-4V5h3zM6 7v1a2 2 0 0 0 1 1.7V7zm11 0v2.7A2 2 0 0 0 18 8V7z"/></svg>';
+    const pinta = (i, cls, html) => cel[i]?.insertAdjacentHTML('beforeend', `<ol class="cf-v ${cls}" aria-hidden="true">${html}</ol>`);
+    pinta(0, 'cf-tor', orden.map((c, k) => `<li style="--n:${k}" title="Torneo ${c.torneo}"></li>`).join('') + `<li class="cf-prox" style="--n:${orden.length}" title="Torneo ${orden.length + 1}: fecha por anunciar"></li>`);
+    pinta(1, 'cf-bar', orden.map((c, k) => `<li style="--n:${k};--h:${((+c.jugadores || 0) / maxJ).toFixed(3)}" title="Torneo ${c.torneo} · ${+c.jugadores || 0} jugadores"></li>`).join(''));
+    pinta(2, 'cf-cop', Object.entries(cuenta).map(([j, v], k) => `<li style="--n:${k}"${v > 1 ? ' class="cf-oro"' : ''} title="${esc(j)}${v > 1 ? ` · ${v} títulos` : ''}">${copa}${v > 1 ? `<i>${v}</i>` : ''}</li>`).join(''));
+    cel[3]?.insertAdjacentHTML('beforeend', `<ul class="cf-v cf-red" aria-label="Redes de Rainor FC">${$$('.redes.en-cab li').map((li, k) => `<li style="--n:${k}">${li.innerHTML}</li>`).join('')}</ul>`);
+    const cf = $('.cifras'); if (cf && matchMedia('(hover:hover)').matches) cf.addEventListener('pointermove', e => { const d = e.target.closest('.cifras>div'); if (!d) return; const r = d.getBoundingClientRect(); d.style.setProperty('--x', e.clientX - r.left + 'px'); d.style.setProperty('--y', e.clientY - r.top + 'px'); }, { passive: true }); }
   /* Salón de la fama: los 5 primeros y un botón para ver a todos los campeones */
   const top = Object.entries(cuenta).sort((a, b) => b[1] - a[1] || reales.findLastIndex(c => c.jugador === b[0]) - reales.findLastIndex(c => c.jugador === a[0])), max = top[0]?.[1] || 1;
   const cuales = j => reales.filter(c => c.jugador === j).map(c => c.torneo);
@@ -404,9 +413,9 @@ if (anim) {
 if (anim && 'IntersectionObserver' in window) {
   /* Bloques que se activan una vez: líneas, barras y números */
   const una = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; una.unobserve(el); el.classList.add('vista');
-    el.querySelectorAll?.('[data-cuenta]').forEach(b => { const fin = +b.dataset.fin, suf = b.dataset.suf || '', t0 = performance.now(), paso = t => { const k = Math.min(1, (t - t0) / 600); b.textContent = Math.round(fin * (1 - (1 - k) ** 4)).toLocaleString('es-MX') + suf; if (k < 1) requestAnimationFrame(paso); }; b.textContent = '0' + suf; requestAnimationFrame(paso); });
-    if (el.matches('[data-resumen]')) { const fin = parseInt(el.textContent) || 0, t0 = performance.now(), paso = t => { const k = Math.min(1, (t - t0) / 500); el.textContent = `${Math.round(fin * (1 - (1 - k) ** 3))} torneos jugados`; if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); } }), { rootMargin: '0px 0px -12% 0px' });
-  $$('.cab,.pasos,.ev,.fama,.cifras,[data-resumen],#campeones').forEach(el => una.observe(el));
+    el.querySelectorAll?.('[data-cuenta]').forEach(b => { const fin = +b.dataset.fin, suf = b.dataset.suf || '', t0 = performance.now(), paso = t => { const k = Math.max(0, Math.min(1, (t - t0) / 600)); b.textContent = Math.round(fin * (1 - (1 - k) ** 4)).toLocaleString('es-MX') + suf; if (k < 1) requestAnimationFrame(paso); }; b.textContent = '0' + suf; requestAnimationFrame(paso); });
+    if (el.matches('[data-resumen]')) { const fin = parseInt(el.textContent) || 0, t0 = performance.now(), paso = t => { const k = Math.max(0, Math.min(1, (t - t0) / 500)); el.textContent = `${Math.round(fin * (1 - (1 - k) ** 3))} torneos jugados`; if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); } }), { rootMargin: '0px 0px -12% 0px' });
+  $$('.cab,.pasos,.ev,.fama,.cifras,[data-resumen],#campeones,#portada .mos>.pr').forEach(el => una.observe(el));
   const io = new IntersectionObserver(es => { let k = 0; es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el); el.style.setProperty('--d', Math.min(k++, 6) * .06 + 's'); el.classList.add('vis'); /* Al terminar se quitan las clases (también si la tarjeta tiene su propio movimiento, como las que se inclinan) */
     let listo = false; const fin = () => { if (listo) return; listo = true; el.classList.remove('rev', 'vis', 'zoom'); el.style.removeProperty('--d'); };
     el.addEventListener('transitionend', ev => { if (ev.target === el && (ev.propertyName === 'transform' || ev.propertyName === 'opacity')) fin(); }); setTimeout(fin, 1400); }); }, { rootMargin: '0px 0px -8% 0px' });
