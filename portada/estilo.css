@@ -55,8 +55,8 @@ html{overflow-x:clip}
 .esp .e-enlace span{transition:transform .25s var(--ease)}.esp .e-enlace:hover span{transform:translateX(6px)}
 
 /* ---------- 1. Hero ---------- */
-/* Alto = pantalla menos el encabezado y la cinta de "Lo último", y deja asomar la cinta azul */
-.esp .e-hero{position:relative;height:calc(100svh - 190px);min-height:520px;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;margin-top:-12px}
+/* Alto = pantalla menos el encabezado y deja asomar lo que sigue */
+.esp .e-hero{position:relative;height:calc(100svh - 138px);min-height:520px;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;margin-top:-12px}
 .esp .e-hero__media{position:absolute;inset:0;z-index:-1}
 .esp .e-hero__media img{width:100%;height:115%;object-fit:cover;object-position:50% 35%;max-width:none}
 .esp .e-hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--fondo) 0%,rgba(5,6,8,.78) 32%,rgba(5,6,8,.15) 62%,rgba(5,6,8,.55) 100%)}
@@ -75,12 +75,6 @@ html{overflow-x:clip}
 }
 
 /* ---------- 2. Cinta inclinada ---------- */
-.esp .e-cinta{position:relative;z-index:2;margin-top:calc(-1 * clamp(26px,3.4vw,52px));transform:rotate(-3deg);background:var(--azul);padding:clamp(12px,1.4vw,20px) 0;overflow:hidden;width:110vw;margin-left:calc(50% - 55vw)}
-.esp .e-cinta__riel{display:flex;width:max-content;align-items:center;gap:clamp(20px,2.4vw,40px);padding-right:clamp(20px,2.4vw,40px);animation:e-cinta 28s linear infinite}
-.esp .e-cinta span{font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(1.75rem,4.4vw,4.25rem);line-height:1;white-space:nowrap;letter-spacing:.01em}
-.esp .e-cinta i{width:clamp(14px,1.6vw,24px);height:clamp(14px,1.6vw,24px);background:#fff;clip-path:polygon(0 0,100% 0,100% 60%,60% 100%,0 100%);flex:none}
-.e-gsap .esp .e-cinta__riel{animation:none}
-@keyframes e-cinta{to{transform:translateX(-50%)}}
 
 /* ---------- Secciones ---------- */
 .esp .e-sec{position:relative;padding:var(--aire) 0}
@@ -200,7 +194,6 @@ html{overflow-x:clip}
 /* En celular la portada ocupa ~62 % de la pantalla para que asome lo siguiente */
 @media (max-width:719px){.esp .e-hero{height:62svh;min-height:430px}.esp .e-hero__media img{object-position:50% 30%}}
 /* Cinta azul fija (sin bucle infinito) */
-.esp .e-cinta__riel{animation:none}
 .esp .fila__fecha .vivo,.esp .e-pista span{animation:none}
 .esp .vid a:hover .vid__play::before,.esp .vid a:focus-visible .vid__play::before{animation:none}
 /* Videos: sin imagen de fondo pesada detrás de cada portada */
@@ -278,13 +271,6 @@ html{overflow-x:clip}
   .e-hero--premio .hp-arte .hp-fichas{height:min(20cqh,13cqw);right:1cqw;bottom:16cqh}
 }
 
-/* Cinta de Inicio discreta: sin fondo azul, texto tenue que avanza despacio */
-.esp .e-cinta{transform:none;background:transparent;margin-top:0;padding:clamp(12px,1.4vw,18px) 0;border-block:1px solid #ffffff12}
-.esp .e-cinta span{font-size:clamp(1.15rem,2.1vw,1.75rem);font-weight:800;color:#ffffff3d}
-.esp .e-cinta i{width:8px;height:8px;background:#4d6bff;clip-path:none;border-radius:2px;opacity:.8}
-.esp .e-cinta .e-cinta__riel,.e-gsap .esp .e-cinta .e-cinta__riel{animation:e-cinta 80s linear infinite}
-.esp .e-cinta:hover .e-cinta__riel{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.esp .e-cinta .e-cinta__riel,.e-gsap .esp .e-cinta .e-cinta__riel{animation:none}}
 
 /* ===== Llamado a Discord: una imagen del juego y una de la comunidad, unidas en diagonal ===== */
 .esp .e-cta{background:#0a0e2e}
@@ -319,8 +305,6 @@ html{overflow-x:clip}
 /* ===== Portada: línea que dice qué es Rainor FC ===== */
 .esp .hp-sub{margin:14px 0 0;max-width:36ch;color:#c9ccd6;font-size:clamp(16px,1.3vw,19px);line-height:1.5}
 .esp .e-hero .dc-btn{min-height:54px;padding:0 28px;font-size:.9375rem}
-/* Cinta azul: texto con contraste suficiente (antes 2:1) sin dejar de ser discreta */
-.esp .e-cinta span{color:#ffffff80}
 /* Movimientos de la portada: 3 veces y se detienen */
 .esp .fila__fecha .vivo,.esp .e-pista span,.esp .vid a:hover .vid__play::before,.esp .vid a:focus-visible .vid__play::before{animation-iteration-count:3}
 
@@ -335,7 +319,6 @@ html{overflow-x:clip}
 .anim .esp .hp-texto>:nth-child(3){animation-delay:.2s}
 .anim .esp .hp-texto>:nth-child(4){animation-delay:.26s}
 .anim .esp .hp-texto>:nth-child(5){animation-delay:.32s}
-.anim .esp .e-cinta{animation:hp-entra .45s var(--mov-entra,ease-out) .34s backwards}
 
 /* Titular "Compite gratis por un Pase Estelar" (dic 2026): la primera parte más chica para que quepa en 4 renglones */
 .esp .hp-h1{font-size:clamp(28px,3.7vw,58px)}

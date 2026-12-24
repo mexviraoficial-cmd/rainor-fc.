@@ -144,9 +144,6 @@ $$('.esp [data-palabras]').filter(enInicio).forEach(h => {
 $$('.esp .e-barra').filter(enInicio).forEach(b => G.from(b, { scaleX: 0, duration: D, ease: E, scrollTrigger: { trigger: b, start: 'top 92%', once: true } }));
 $$('.esp .e-eti').filter(enInicio).forEach(e => G.from(e, { opacity: 0, x: -16, duration: D, ease: E, scrollTrigger: { trigger: e, start: 'top 92%', once: true } }));
 
-/* Cinta azul: queda fija (sin bucle infinito); solo el texto repetido llena el ancho */
-{ const riel = $('[data-e-cinta]'); riel.innerHTML += riel.innerHTML; }
-
 /* Tarjetas de campeones: aparecen en cascada corta y la imagen se asienta */
 ST.batch('.esp .card', { start: 'top 90%', once: true, onEnter: els => {
   G.from(els, { y: 20, opacity: 0, duration: D, ease: E, stagger: S, clearProps: 'transform,opacity' });

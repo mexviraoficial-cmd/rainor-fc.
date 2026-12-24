@@ -10,6 +10,17 @@ En GitHub: abre el archivo, presiona el lápiz, cambia solo lo que va entre comi
 - Cada visitante ve la fecha en su propia hora, con cuenta regresiva.
 - Puedes poner varios torneos. El que ya empezó se quita solo de "Próximo".
 
+## datos/mundial.json (dieciseisavos, octavos, cuartos, semifinales y final)
+
+Cada fase es una lista de llaves, en orden. Mientras esté vacía, la página muestra "Por definir". Ejemplo:
+
+    "dieciseisavos": [
+      { "local": "🇲🇽 México", "visitante": "🇨🇦 Canadá", "marcador": "2-1" },
+      { "local": "🇧🇷 Brasil", "visitante": "🇨🇭 Suiza", "marcador": "1-1", "penales": "3-4" }
+    ]
+
+El ganador pasa solo a la siguiente fase: la llave 1 se cruza con la 2, la 3 con la 4, y así.
+
 ## datos/grupos.json
 - `jugadores`: los 4 equipos (o jugadores) del grupo. Puedes poner la bandera en emoji antes del nombre, como `"🇲🇽 México"`.
 - `marcadores`: goles de cada partido, como `"2-1"`. Vacío significa sin jugar.

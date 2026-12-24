@@ -90,7 +90,7 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
 
 /* Datos: si un archivo tiene un error, lo demás sigue funcionando */
 const lee = n => fetch('datos/' + n + '.json', { cache: 'no-cache' }).then(r => r.json()).catch(e => (console.error('Revisa datos/' + n + '.json:', e.message), null));
-let [torneos, grupos, campeones, videos, eventos, noticias, ucl] = await Promise.all(['torneos', 'grupos', 'campeones', 'videos', 'eventos', 'noticias', 'champions'].map(lee));
+let [torneos, grupos, campeones, videos, eventos, noticias, ucl, mundial] = await Promise.all(['torneos', 'grupos', 'campeones', 'videos', 'eventos', 'noticias', 'champions', 'mundial'].map(lee));
 
 /* Entre bloque y bloque se cede el turno al navegador: así la entrada de la página sigue fluida
    mientras se arman las secciones (antes se armaba todo de golpe, ~220 ms sin pintar) */
@@ -236,6 +236,18 @@ if (grupos) {
     bl.forEach((b, i) => b.setAttribute('aria-pressed', L[i] === l));
   };
   bl.forEach((b, i) => b.onclick = () => pinta(L[i])); pinta(L[0]);
+  /* Fases eliminatorias: se llenan con datos/mundial.json → eliminatorias:
+     { dieciseisavos: [{ local, visitante, marcador: "2-1", penales: "4-3" }, ...], octavos: [...], ... }
+     Los ganadores pasan solos a la fase siguiente (llaves 1 y 2 se cruzan, 3 y 4, etc.); si se escribe un equipo a mano, ese manda. */
+  { const F = [['dieciseisavos', 16, 'Dieciseisavos de final', '32 selecciones: los 2 primeros de cada grupo y los 8 mejores terceros.'], ['octavos', 8, 'Octavos de final', 'Los 16 ganadores de dieciseisavos.'], ['cuartos', 4, 'Cuartos de final', 'Los 8 ganadores de octavos.'], ['semifinales', 2, 'Semifinales', 'Los 4 ganadores de cuartos.'], ['final', 1, 'Final', 'El partido por el título.']];
+    const E = mundial?.eliminatorias || {}, gana = m => { const r = res(m.marcador), p = res(m.penales); if (!r || !m.local || !m.visitante) return ''; const d = r[1] - r[2] || (p ? p[1] - p[2] : 0); return d > 0 ? m.local : d < 0 ? m.visitante : ''; };
+    const T = {}; F.forEach(([k, n], f) => { const antes = f && T[F[f - 1][0]]; T[k] = Array.from({ length: n }, (_, i) => { const m = { ...(E[k] || [])[i] }; if (antes) { m.local ||= gana(antes[i * 2]); m.visitante ||= gana(antes[i * 2 + 1]); m.de = [i * 2 + 1, i * 2 + 2]; } return m; }); });
+    const caja = $('[data-llaves-m]'), bs = $$('[data-fase-m]');
+    const lado = (n, de, g) => { const [b, ...x] = (n || '').split(' '), ban = /\p{L}|\d/u.test(b) ? '' : b; return `<p class="ll-e${n ? '' : ' ll-pd'}${g ? ' ll-g' : ''}"><span class="ll-esc${ban ? ' ll-ban' : ''}" aria-hidden="true">${ban}</span>${n ? esc(ban ? x.join(' ') : n) : de ? `Ganador llave ${de}` : 'Por definir'}</p>`; };
+    const ver = k => { const [, n, t, d] = F.find(f => f[0] === k); bs.forEach(b => b.setAttribute('aria-pressed', b.dataset.faseM === k)); caja.className = `llaves llaves--${n}`;
+      caja.innerHTML = `<div class="ll-cab"><h3 class="a">${t}</h3><p>${d}</p></div>` + T[k].map((m, i) => { const r = res(m.marcador), p = res(m.penales), g = gana(m);
+        return `<article class="llave" style="--i:${Math.min(i, 7)}"><p class="ll-n">${n === 1 ? 'Final' : `Llave ${i + 1}`}</p>${lado(m.local, m.de?.[0], g && g === m.local)}<p class="ll-vs">${r ? `${r[1]} - ${r[2]}${p ? ` (${p[1]}-${p[2]} pen.)` : ''}` : 'vs'}</p>${lado(m.visitante, m.de?.[1], g && g === m.visitante)}</article>`; }).join(''); };
+    bs.forEach(b => b.addEventListener('click', () => ver(b.dataset.faseM))); ver('dieciseisavos'); }
   const pend = []; PARES.forEach(([a, b], k) => L.forEach(l => { if (!res(grupos[l].marcadores[k])) pend.push([l, Math.floor(k / 2) + 1, nom(l, a), nom(l, b)]); }));
   /* Franja de partidos: Mundial, Champions y Torneo de creadores; cada tarjeta lleva a su competencia */
   const m = pend[0], ir = (h, t) => `<a class="pt-ir" href="${h}" aria-label="${t}"><span>${t}</span></a>`;
@@ -272,7 +284,7 @@ if (ucl?.equipos?.length) {
     semifinales: { n: 2, t: 'Semifinales', d: 'Los 4 ganadores de cuartos.' },
     final: { n: 1, t: 'Final', d: `El partido por el título${ucl.final ? `, en ${esc(ucl.final)}` : ''}.` }
   };
-  const caja = $('[data-llaves]'), bFase = $$('.camino [data-fase]');
+  const caja = $('[data-llaves]'), bFase = $$('#champions .camino [data-fase]');
   const equipo = n => `<p class="ll-e${n ? '' : ' ll-pd'}"><span class="ll-esc" aria-hidden="true"></span>${n ? nombre(n) : 'Por definir'}</p>`;
   const verFase = k => {
     const f = FASES[k], M = (ucl.eliminatorias?.[k] || []);
@@ -341,15 +353,6 @@ if (noticias?.length) {
 
 /* Si el enlace apunta a una parte dentro de un apartado (como #noticias), bajar ahí cuando ya cargaron los datos */
 { const h = location.hash.slice(1), el = h && document.getElementById(h); if (el && !el.classList.contains('panel') && !el.closest('[hidden]')) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' })); }
-
-/* Cinta de lo último */
-{
-  const items = [...vivos.filter(e => e.ya).map(e => ({ t: e.titulo, h: '#eventos', b: 'En curso' })), ...vivos.filter(e => !e.ya && e.etiqueta).map(e => ({ t: e.titulo, h: e.enlace, b: e.etiqueta }))];
-  const num = $('[data-num]')?.textContent; items.unshift({ t: `Torneo ${num}: ${$('[data-fecha]')?.textContent || ''}`, h: '#torneos', b: 'Rainor FC' });
-  const r = $('[data-cinta]'), html = items.map(i => `<a href="${esc(i.h)}"><span><b>${esc(i.b)}</b>${esc(i.t)}</span></a>`).join('');
-  r.innerHTML = html + (anim ? `<span aria-hidden="true" style="display:contents">${html.replaceAll('<a ', '<a tabindex="-1" ')}</span>` : '');
-  if (anim) { r.style.setProperty('--t', Math.max(30, items.length * 9) + 's'); r.classList.add('corre'); }
-}
 
 /* Imágenes de internet del bloque de Comunidad: si no cargan, se usan las del sitio */
 $$('.lado[data-local]').forEach(im => { const f = () => { im.src = `img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); $('.fondo-v .cred')?.remove(); }; if (im.complete && !im.naturalWidth) f(); else im.addEventListener('error', f, { once: true }); });
