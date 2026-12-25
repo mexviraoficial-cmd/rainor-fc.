@@ -12,9 +12,9 @@
 <link rel="preload" href="fuentes/gaming-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:title" content="Rainor FC: la comunidad de FC Mobile"><meta property="og:description" content="Torneos gratis, eventos del juego y noticias de FC Mobile en un solo lugar."><meta property="og:url" content="https://mexviraoficial-cmd.github.io/rainor-fc./"><meta property="og:image" content="https://mexviraoficial-cmd.github.io/rainor-fc./img/compartir.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="estilos.css?v=202612242345">
-<link rel="stylesheet" href="portada/estilo.css?v=202612242345">
-<link rel="stylesheet" href="inicio.css?v=202612242345">
+<link rel="stylesheet" href="estilos.css?v=202612250430">
+<link rel="stylesheet" href="portada/estilo.css?v=202612250430">
+<link rel="stylesheet" href="inicio.css?v=202612250430">
 <!-- Al recargar: siempre se vuelve al Inicio, hasta arriba. Los enlaces directos y el botón "atrás" siguen igual -->
 <script>(function(){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],h=history;if(!("scrollRestoration" in h))return;if(n&&n.type==="reload"){h.scrollRestoration="manual";if(location.hash)h.replaceState(null,"",location.pathname+location.search);scrollTo(0,0);addEventListener("load",function(){setTimeout(function(){h.scrollRestoration="auto"},0)})}else h.scrollRestoration="auto"})()</script>
 <!-- Oculta los textos del hero que entran animados; si algo falla se quita a los 3 s -->
@@ -40,6 +40,7 @@
    <h1 class="ini-w" id="h1">¿Quién le gana a <span class="az"><span data-campeon>Katsu_rx</span>?</span></h1>
    <p class="ini-d">Compite gratis en FC Mobile por un Pase Estelar. Entran 48 jugadores y solo uno se queda con el título.</p>
    <div data-hp-cuenta></div>
+    <a class="ini-pa" href="#torneos"><span class="i" aria-hidden="true"><img src="img/premio-boleto.webp" width="333" height="361" alt=""><img src="img/premio-pase.webp" width="431" height="478" alt=""></span><span class="t"><small>Premio del campeón</small><b>Pase Estelar</b></span></a>
    <a class="dc-btn" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete a Discord</a>
   </div>
   <div class="ini-f" data-ini-hero><button type="button" class="ip rey" data-i="0" aria-label="Katsu_rx, campeón del torneo 16. Ver su póster"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213707_7d9eb3cf-dd1d-47f9-86a6-5f66861bb682.1419def12a4d54ba1f8bc0aab5a42247db55c512dc63eda1ec99831c55b73cb8.webp" width="864" height="1152" alt="" decoding="async" referrerpolicy="no-referrer" fetchpriority="high" onerror="this.onerror=null;this.src='img/duelo-900.webp'"><span class="ip-t"><b>Katsu_rx</b><small>Campeón actual</small></span></button><button type="button" class="ip " data-i="1" aria-label="brayanlmbp, campeón del torneo 15. Ver su póster"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213704_95f8b972-258f-4b4a-a1b9-92d7e50cb183.506cbfba3a69666ceb5ce3b8550ce6ec387f713ae3419f961cf234fa17e75119.webp" width="864" height="1152" alt="" decoding="async" referrerpolicy="no-referrer"  onerror="this.onerror=null;this.src='img/duelo-900.webp'"><span class="ip-t"><b>brayanlmbp</b><small>Torneo 15</small></span></button><button type="button" class="ip " data-i="2" aria-label="14 〆 D O U E ツ, campeón del torneo 14. Ver su póster"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213702_7c48e2be-a8e2-4c88-8ed7-98d3edcf99a2.2a96e2c4e06f0c4988296bfb33a60b006a96b2d0f973ea1edb582b6188516e9b.webp" width="864" height="1152" alt="" decoding="async" referrerpolicy="no-referrer"  onerror="this.onerror=null;this.src='img/duelo-900.webp'"><span class="ip-t"><b>14 〆 D O U E ツ</b><small>Torneo 14</small></span></button><a class="ip tu" href="https://discord.gg/4aphfzBJG"><span class="q" aria-hidden="true">?</span><span class="ip-t"><b>¿Tú?</b><small>Torneo <span data-num>17</span></small></span></a></div>
@@ -145,8 +146,8 @@
 </div><a class="arriba" href="#inicio" aria-label="Volver arriba"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M3 9l6-6 6 6" stroke="currentColor" stroke-width="2" fill="none"/></svg></a></footer>
 
 <dialog id="ficha" aria-labelledby="ft"><div class="fi"></div><div class="fd"><h2 class="a" id="ft"></h2><dl></dl><div class="fb"><button type="button" class="b" data-f="-1">Anterior</button><button type="button" class="b" data-f="1">Siguiente</button><button type="button" class="b" data-f="0">Cerrar</button></div></div></dialog>
-<script src="trofeos.js?v=202612212050"></script><script src="sitio.js?v=202612242345"></script>
+<script src="trofeos.js?v=202612212050"></script><script src="sitio.js?v=202612250430"></script>
 <!-- Imagen que sigue al mouse en las filas de torneos del Inicio -->
-<script src="portada/app.js?v=202612242345" defer></script>
+<script src="portada/app.js?v=202612250430" defer></script>
 </body>
 </html>
