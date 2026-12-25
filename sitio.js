@@ -90,11 +90,11 @@ if (campeones?.length) {
     : `<button type="button" class="k tilt" data-i="${i}">${foto(FOTOS[i], '(max-width:720px) 130vw,33vw')}<p>Torneo ${c.torneo}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></button>`).join('');
   const llena = () => { const c = C[n], o = campeones.filter(x => x.jugador === c.jugador && x !== c).map(x => x.torneo); d.querySelector('.fi').innerHTML = c.ilustracion ? `<img class="fi-ilu" src="${esc(c.ilustracion)}" width="864" height="1152" decoding="async" referrerpolicy="no-referrer" alt="Póster de ${esc(c.jugador)}, creado con IA" onerror="this.onerror=null;this.src='img/${FOTOS[n % 5]}-900.webp'">` : foto(FOTOS[n % 5], '520px'); $('#ft').textContent = 'Torneo ' + c.torneo; d.querySelector('dl').innerHTML = [['Campeón', c.jugador], ['Jugadores', c.jugadores], ['Premio', c.premio || '1 pase estelar'], ['También ganó', o.length && 'Torneo ' + y(o)]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join(''); d.querySelector('[data-f="-1"]').disabled = n === C.length - 1; d.querySelector('[data-f="1"]').disabled = n === 0; };
   $$('[data-i]').forEach(b => b.onclick = () => { n = +b.dataset.i; llena(); d.showModal(); });
-  /* Portada: carrusel de una sola imagen. Lámina 0 = Pase Estelar; después, del campeón actual al primero, con un fundido suave.
-     El avance automático lo marca la barra (animationend), así que pausar la barra pausa el carrusel. Con "reducir movimiento" solo avanza a mano */
+  /* Portada: carrusel de una sola imagen. Lámina 0 = Pase Estelar; lámina 1 = campeón actual. Alternan solas, con un fundido suave.
+     El tiempo lo marca un elemento invisible (.car-b, 5 s, animationend) para poder pausarlo con CSS. Con "reducir movimiento" solo cambia al deslizar */
   const car = $('[data-car]'), via = $('[data-ini-hero]');
   if (car && via) {
-    const L = C.length + 1, h = $('[data-car-h]'), txt = $('[data-car-d]'), eti = $('[data-hp-eti]'), barra = $('[data-car-b]'), bp = $('[data-car-p]');
+    const L = 2, h = $('[data-car-h]'), txt = $('[data-car-d]'), eti = $('[data-hp-eti]'), barra = $('[data-car-b]');
     const pase0 = { h: h.innerHTML, d: txt.textContent }, hojas = [via.querySelector('.cl-pase')];
     let k = 0, turno = 0, etiPase = null, fuera = false, toque = null, desliza = false;
     /* Cada lámina se crea (y su imagen se descarga) una antes de que toque */
@@ -107,19 +107,19 @@ if (campeones?.length) {
     const textos = () => { const c = C[k - 1];
       if (c && etiPase === null) etiPase = eti.innerHTML;
       if (!c) { h.innerHTML = pase0.h; txt.textContent = pase0.d; if (etiPase !== null) { eti.innerHTML = etiPase; etiPase = null; } }
-      else { eti.textContent = k === 1 ? `Campeón actual · Torneo ${c.torneo}` : `Campeón del torneo ${c.torneo}`;
-        h.innerHTML = `<span>${k === 1 ? '¿Quién le gana a' : 'Lo ganó'}</span> <span class="az">${esc(c.jugador)}${k === 1 ? '?' : ''}</span>`;
+      else { eti.textContent = `Campeón actual · Torneo ${c.torneo}`;
+        h.innerHTML = `<span>¿Quién le gana a</span> <span class="az">${esc(c.jugador)}?</span>`;
         txt.textContent = `Se quedó con el título entre ${c.jugadores} jugadores.${nTit.get(c) > 1 ? ` Fue su ${nTit.get(c)}.º título.` : ''}`; }
-      $('[data-car-n]').textContent = `${k + 1} de ${L}`; ajusta();
-      if (anim && !calma.matches) [eti, h, txt].forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateX(28px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: i * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })); };
+      ajusta();
+      if (anim && !calma.matches) [eti, h, txt].forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateX(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: i * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })); };
     const mueve = async p => { const mio = ++turno, sig = ((k + p) % L + L) % L, e = hoja(sig); k = sig;
       await Promise.race([Promise.all([...e.querySelectorAll('img')].map(x => x.decode().catch(() => { }))), new Promise(r => setTimeout(r, 1500))]);
       if (mio !== turno) return;
       hojas.forEach(x => { const on = x === e; if (!on && x === document.activeElement) x.blur(); x.classList.toggle('on', on); x.tabIndex = on ? 0 : -1; x.setAttribute('aria-hidden', !on); });
-      textos(); reinicia(); hoja(k + 1); };
+      if (anim && !calma.matches) { const sale = [eti, h, txt].map(x => x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-in', fill: 'forwards' }));
+        await new Promise(r => setTimeout(r, 330)); sale.forEach(x => x.cancel()); if (mio !== turno) return; }
+      textos(); reinicia(); };
     barra.onanimationend = () => mueve(1);
-    bp.onclick = () => bp.setAttribute('aria-label', car.classList.toggle('quieto') ? 'Reanudar el carrusel' : 'Pausar el carrusel');
-    $$('[data-car-ir]').forEach(b => b.onclick = () => mueve(+b.dataset.carIr));
     via.onclick = e => { if (desliza) { desliza = false; return e.preventDefault(); } if (k && e.target.closest('.cl')) { n = k - 1; llena(); d.showModal(); } };
     via.addEventListener('touchstart', e => { toque = [e.touches[0].clientX, e.touches[0].clientY]; desliza = false; }, { passive: true });
     via.addEventListener('touchend', e => { if (!toque) return; const dx = e.changedTouches[0].clientX - toque[0], dy = e.changedTouches[0].clientY - toque[1]; toque = null;
@@ -129,7 +129,7 @@ if (campeones?.length) {
     new IntersectionObserver(x => { fuera = !x.at(-1).isIntersecting; freno(); }, { threshold: .25 }).observe(car);
     document.addEventListener('visibilitychange', freno); new MutationObserver(freno).observe(d, { attributes: true, attributeFilter: ['open'] });
     addEventListener('resize', ajusta); document.fonts?.ready.then(ajusta);
-    hoja(1); $('[data-car-c]').hidden = false; $('[data-car-n]').textContent = `1 de ${L}`; car.classList.add('car-on');
+    hoja(1); car.classList.add('car-on');
   }
   d.onclick = e => { const f = e.target.closest('[data-f]')?.dataset.f; if (e.target === d || f === '0') d.close(); else if (f) { n = Math.max(0, Math.min(C.length - 1, n - f)); llena(); } };
   const reales = campeones.filter(c => c.jugador && !/por confirmar/i.test(c.jugador)), cuenta = {};
