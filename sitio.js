@@ -106,17 +106,18 @@ if (campeones?.length) {
     const reinicia = () => { barra.style.animation = 'none'; void barra.offsetWidth; barra.style.animation = ''; };
     const textos = () => { const c = C[k - 1];
       if (c && etiPase === null) etiPase = eti.innerHTML;
+      const num = $('[data-car-num]'); num.dataset.pase ??= num.textContent; num.textContent = c ? c.torneo : num.dataset.pase;
       if (!c) { h.innerHTML = pase0.h; txt.textContent = pase0.d; if (etiPase !== null) { eti.innerHTML = etiPase; etiPase = null; } }
       else { eti.textContent = `Campeón actual · Torneo ${c.torneo}`;
         h.innerHTML = `<span>¿Quién le gana a</span> <span class="az">${esc(c.jugador)}?</span>`;
         txt.textContent = `Se quedó con el título entre ${c.jugadores} jugadores.${nTit.get(c) > 1 ? ` Fue su ${nTit.get(c)}.º título.` : ''}`; }
       ajusta();
-      if (anim && !calma.matches) [eti, h, txt].forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateX(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: i * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })); };
+      if (anim && !calma.matches) [eti, h, txt, $('[data-car-num]')].forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateX(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: i * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })); };
     const mueve = async p => { const mio = ++turno, sig = ((k + p) % L + L) % L, e = hoja(sig); k = sig;
       await Promise.race([Promise.all([...e.querySelectorAll('img')].map(x => x.decode().catch(() => { }))), new Promise(r => setTimeout(r, 1500))]);
       if (mio !== turno) return;
       hojas.forEach(x => { const on = x === e; if (!on && x === document.activeElement) x.blur(); x.classList.toggle('on', on); x.tabIndex = on ? 0 : -1; x.setAttribute('aria-hidden', !on); });
-      if (anim && !calma.matches) { const sale = [eti, h, txt].map(x => x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-in', fill: 'forwards' }));
+      if (anim && !calma.matches) { const sale = [eti, h, txt, $('[data-car-num]')].map(x => x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-in', fill: 'forwards' }));
         await new Promise(r => setTimeout(r, 330)); sale.forEach(x => x.cancel()); if (mio !== turno) return; }
       textos(); reinicia(); };
     barra.onanimationend = () => mueve(1);
@@ -210,6 +211,7 @@ if (torneos) {
   const hp = $('[data-hp-cuenta]'), hpE = $('[data-hp-eti]');
   if (hpE && t) hpE.innerHTML = `Torneo <span data-num>${esc(t.numero)}</span> · ${esc(t.entrada || 'Gratis')} · ${esc(t.lugares)} lugares`;
   if (t) { pon('[data-ini-lug]', t.lugares); pon('[data-ini-ent]', t.entrada || 'Gratis'); if (!(t.lugares % 4)) { pon('[data-ini-fmt]', `${t.lugares / 4} grupos de 4`); const g = $('[data-ini-grupos]'); if (g && t.lugares <= 64) g.innerHTML = '<i></i>'.repeat(t.lugares / 4); } }
+  if (t && $('[data-car-num]')) { const x = $('[data-car-num]'); x.dataset.pase = t.numero; if (!$('.cl:not(.cl-pase).on')) x.textContent = t.numero; }
   if (hp && t && hora(t.fecha)) hp.innerHTML = `<div class="reloj reloj--portada" data-reloj="${esc(t.fecha)}">${['días', 'horas', 'min', 'seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>`;
   const relojes = $$('[data-reloj]'), late = () => relojes.forEach(r => { let s = Math.max(0, Math.floor((hora(r.dataset.reloj) - Date.now()) / 1000)); const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60]; r.querySelectorAll('b').forEach((b, i) => { const x = String(v[i]).padStart(2, '0'); if (b.textContent !== x) { b.textContent = x; if (anim) { b.classList.remove('tic'); void b.offsetWidth; b.classList.add('tic'); } } }); });
   if (relojes.length) { late(); setInterval(late, 1000); }
