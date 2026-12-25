@@ -209,7 +209,7 @@ if (torneos) {
   /* Portada: cuenta regresiva del premio cuando el torneo tiene fecha */
   const hp = $('[data-hp-cuenta]'), hpE = $('[data-hp-eti]');
   if (hpE && t) hpE.innerHTML = `Torneo <span data-num>${esc(t.numero)}</span> · ${esc(t.entrada || 'Gratis')} · ${esc(t.lugares)} lugares`;
-  if (t) { pon('[data-ini-lug]', t.lugares); pon('[data-ini-ent]', t.entrada || 'Gratis'); if (!(t.lugares % 4)) pon('[data-ini-fmt]', `${t.lugares / 4} grupos de 4`); }
+  if (t) { pon('[data-ini-lug]', t.lugares); pon('[data-ini-ent]', t.entrada || 'Gratis'); if (!(t.lugares % 4)) { pon('[data-ini-fmt]', `${t.lugares / 4} grupos de 4`); const g = $('[data-ini-grupos]'); if (g && t.lugares <= 64) g.innerHTML = '<i></i>'.repeat(t.lugares / 4); } }
   if (hp && t && hora(t.fecha)) hp.innerHTML = `<div class="reloj reloj--portada" data-reloj="${esc(t.fecha)}">${['días', 'horas', 'min', 'seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>`;
   const relojes = $$('[data-reloj]'), late = () => relojes.forEach(r => { let s = Math.max(0, Math.floor((hora(r.dataset.reloj) - Date.now()) / 1000)); const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60]; r.querySelectorAll('b').forEach((b, i) => { const x = String(v[i]).padStart(2, '0'); if (b.textContent !== x) { b.textContent = x; if (anim) { b.classList.remove('tic'); void b.offsetWidth; b.classList.add('tic'); } } }); });
   if (relojes.length) { late(); setInterval(late, 1000); }
