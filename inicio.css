@@ -19,7 +19,7 @@ body:has(#portada:not([hidden])) header:not(.solido):not(.abierto){background:no
 .rey .ip-t{left:40px}.rey .ip-t b,.tu .ip-t b{font-stretch:125%;font-size:clamp(24px,2.4vw,42px)}.rey .ip-t small{color:#f5c842;font-weight:700;font-size:16px}
 .ip.tu{flex:1.35;background:radial-gradient(#ffffff30 1.2px,transparent 1.8px) 0 0/8px 8px,linear-gradient(180deg,#4a66ff,#1f3fff 60%,#0b1cb5)}.ip.tu::after{background:none}.ip.tu small{color:#fff}
 .tu .q{position:absolute;left:33%;top:56%;translate:-50% -50%;transform:skewX(9deg);font-stretch:62%;font-weight:900;line-height:.84;font-size:clamp(110px,11.5vw,210px)}
-@media(hover:hover){.ip:not(.rey):not(.tu):hover{flex:2}.ip:hover img{filter:brightness(1.15)}}
+@media(hover:hover){.ini-h .ip:not(.rey):not(.tu):hover{flex:2}.ip:hover img{filter:brightness(1.15)}}
 .ini-bar{display:grid;grid-template-columns:repeat(4,1fr);margin-block:0;background:#1f3fff}.ini-bar div{padding:22px var(--mi);border-right:1px solid #ffffff33}.ini-bar dt{font-size:14px}.ini-bar dd{margin:2px 0 0;font-size:20px;font-weight:850;line-height:1.2}
 /* Fila con todos los campeones */
 .ini-s{padding-top:clamp(70px,8vw,130px);scroll-margin-top:0}.ini-s h2{font-size:clamp(30px,4vw,68px);padding:0 var(--mi);margin-bottom:34px}
@@ -56,4 +56,4 @@ body:has(#portada:not([hidden])) header:not(.solido):not(.abierto){background:no
 .ini-t{width:100vw;margin-left:calc(50% - 50vw);padding-inline:max(var(--mi),calc(50vw - 900px))}
 .ik.ib-m td,.ik.ib-m td .eq{color:#fff;white-space:nowrap}.ik.ib-m td:nth-child(2),.ik.ib-m td:nth-child(3){color:#d9d8f0;font-weight:500}
 .ip-t small{white-space:nowrap}
-@media(max-width:820px){.rey .ip-t{left:clamp(66px,19vw,96px)}.rey .ip-t b{font-size:clamp(15px,4vw,22px)}.ini-h .rey .ip-t small{font-size:13px}.ini-h .tu .ip-t{left:16px}.tu .ip-t b{font-size:clamp(17px,4.6vw,24px)}}
+@media(max-width:820px){.rey .ip-t{left:clamp(78px,23vw,118px)}.rey .ip-t b{font-size:clamp(15px,4vw,22px)}.ini-h .rey .ip-t small{font-size:13px}.ini-h .tu .ip-t{left:16px}.tu .ip-t b{font-size:clamp(17px,4.6vw,24px)}}

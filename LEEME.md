@@ -86,3 +86,6 @@ Cada torneo tiene su propio trofeo, dibujado en `trofeos.js` (cambian la copa, l
 ## Champions: llaves y goleadores
 - En `datos/champions.json`, `eliminatorias` guarda las llaves de cada fase (`playoffs`, `octavos`, `cuartos`, `semifinales`, `final`). Cada llave es `{ "local": "Equipo", "visitante": "Equipo", "marcador": "2-1" }`. Mientras estén vacías, el sitio muestra "Por definir".
 - `goleadores` es una lista `{ "jugador": "Nick", "equipo": "Equipo", "goles": 3 }`. La tarjeta "Goleadores · Bota de oro" muestra a los 5 con más goles; si no hay ninguno, muestra un aviso.
+
+## Inicio (diciembre de 2026)
+El Inicio usa `inicio.css`. Al agregar un campeón a `datos/campeones.json`, la portada ("¿Quién le gana a...?"), los tres paneles y la fila de campeones cambian solos. El tablero toma el evento activo de `datos/eventos.json`, las 4 noticias más recientes y el primer grupo del Mundial con partidos pendientes.

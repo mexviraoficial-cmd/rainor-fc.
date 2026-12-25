@@ -67,27 +67,6 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
   addEventListener('keydown', e => { if (e.key === 'Escape') cierra(); });
 }
 
-/* Portada: se desliza con el dedo, el mouse, los puntos o las flechas, y avanza sola */
-{
-  const riel = $('.riel'), sl = $$('.s'), n = sl.length, pts = $$('.puntos button'), pase = $('.pase'); let act = 0, x0 = null, l0 = 0, movio = false;
-  const ir = i => riel.scrollTo({ left: ((i % n) + n) % n * riel.clientWidth, behavior: calma.matches ? 'auto' : 'smooth' });
-  /* Si el Inicio estaba oculto al cargar (se abrió otra sección), el carrusel mide 0 de ancho: se espera a que se vea */
-  const mira = () => { if (!riel.clientWidth) return; const a = Math.max(0, Math.min(n - 1, Math.round(riel.scrollLeft / riel.clientWidth))); if (a === act && sl[a].classList.contains('act')) return; act = a; pts.forEach((b, i) => b.setAttribute('aria-current', i === act)); sl.forEach((s, i) => s.classList.toggle('act', i === act)); };
-  riel.addEventListener('scroll', mira, { passive: true }); act = -1; mira(); riel.classList.add('vivo');
-  /* Cuando el carrusel vuelve a verse (al regresar al Inicio) se marca otra vez la foto activa, con sus letras */
-  if ('ResizeObserver' in window) new ResizeObserver(() => { if (riel.clientWidth && !riel.querySelector('.s.act')) { act = -1; mira(); } }).observe(riel);
-  pts.forEach((b, i) => { b.onclick = () => ir(i); b.querySelector('i').addEventListener('animationend', () => { if (b.getAttribute('aria-current') === 'true') ir(act + 1); }); });
-  /* Se detiene cuando la portada no se ve o la pestaña está oculta */
-  new IntersectionObserver(e => pase.classList.toggle('quieto', !e[0].isIntersecting)).observe(pase);
-  { let tt; pase.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; pase.classList.add('tocado'); clearTimeout(tt); tt = setTimeout(() => pase.classList.remove('tocado'), 6000); }, { passive: true }); }
-  document.addEventListener('visibilitychange', () => pase.classList.toggle('quieto', document.hidden));
-  riel.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && e.target === riel) { e.preventDefault(); ir(act + d); } };
-  riel.onpointerdown = e => { if (e.pointerType !== 'mouse' || e.button) return; x0 = e.clientX; l0 = riel.scrollLeft; movio = false; };
-  addEventListener('pointermove', e => { if (x0 === null) return; const d = e.clientX - x0; if (!movio && Math.abs(d) > 6) { movio = true; riel.classList.add('jala'); } if (movio) riel.scrollLeft = l0 - d; });
-  addEventListener('pointerup', e => { if (x0 === null) return; const d = e.clientX - x0, i = Math.round(l0 / riel.clientWidth); x0 = null; if (!movio) return; ir(Math.abs(d) > 60 ? Math.max(0, Math.min(n - 1, i - Math.sign(d))) : i); setTimeout(() => riel.classList.remove('jala'), calma.matches ? 0 : 600); });
-  riel.addEventListener('click', e => { if (movio) { e.preventDefault(); movio = false; } }, true); riel.addEventListener('dragstart', e => e.preventDefault());
-}
-
 /* Datos: si un archivo tiene un error, lo demás sigue funcionando */
 const lee = n => fetch('datos/' + n + '.json', { cache: 'no-cache' }).then(r => r.json()).catch(e => (console.error('Revisa datos/' + n + '.json:', e.message), null));
 let [torneos, grupos, campeones, eventos, noticias, ucl, mundial] = await Promise.all(['torneos', 'grupos', 'campeones', 'eventos', 'noticias', 'champions', 'mundial'].map(lee));
@@ -102,24 +81,12 @@ if (campeones?.length) {
   pon('[data-campeon]', C[0].jugador); pon('[data-campeon-num]', C[0].torneo); pon('[data-resumen]', `${C.length} torneos jugados`);
   /* Lista de campeones: el último arriba, destacado; los demás como línea de tiempo. "2.º título" sale cuando alguien repite */
   const veces = {}, nTit = new Map(); campeones.forEach(c => { veces[c.jugador] = (veces[c.jugador] || 0) + 1; nTit.set(c, veces[c.jugador]); });
-  const tit = c => nTit.get(c) > 1 ? `<span class="cp-x">${nTit.get(c)}.º título</span>` : '';
-  /* Recuadro del campeón elegido (con su póster de fondo) + línea de tiempo. Al tocar una fila, el recuadro cambia a ese campeón; tocar el recuadro abre el póster grande */
-  const ol = $('[data-lista]');
-  ol.insertAdjacentHTML('beforebegin', `<div class="cp-panel" aria-live="polite"><button type="button" class="cp-top" data-i="0"><img class="cp-cara" alt="" width="1752" height="2336" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cp-gigante" aria-hidden="true"></span><span class="cp-rayos" aria-hidden="true"><i></i><i></i><i></i></span><img class="cp-ilu" alt="" width="1752" height="2336" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="cp-numfondo" aria-hidden="true"></span><span class="cp-firma"></span><span class="cp-nom"></span><span class="cp-info"><span class="cp-dato"></span><span class="cp-xs"></span></span></button></div>`);
-  ol.innerHTML = C.map((c, i) => `<li><button type="button" data-cp="${i}" aria-pressed="${i === 0}" aria-label="${esc(c.jugador)}, torneo ${c.torneo}"><span class="cp-n">${c.torneo}</span><span class="cp-nom">${esc(c.jugador)}</span>${tit(c)}</button></li>`).join('');
-  const cpPanel = $('.cp-panel'), cpTop = cpPanel.querySelector('.cp-top');
-  const eligeCampeon = (i, anima) => { const c = C[i], qui = i === 0 ? 'Último campeón' : 'Campeón';
-    cpTop.dataset.i = i; cpTop.setAttribute('aria-label', `${qui}: ${c.jugador}, torneo ${c.torneo}. Ver su póster`);
-    cpTop.querySelector('.cp-firma').textContent = qui; cpTop.querySelector('.cp-nom').textContent = c.jugador; cpTop.querySelector('.cp-gigante').textContent = c.jugador;
-    cpTop.querySelector('.cp-numfondo').textContent = c.torneo; cpTop.querySelector('.cp-xs').innerHTML = tit(c);
-    cpTop.querySelector('.cp-dato').textContent = `Torneo ${c.torneo}${c.jugadores ? ` · ${c.jugadores} jugadores` : ''}`;
-    cpTop.querySelectorAll('.cp-ilu,.cp-cara').forEach(im => { if (c.ilustracion) { im.src = c.ilustracion; im.hidden = false; } else im.hidden = true; });
-    ol.querySelectorAll('[data-cp]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.cp === i));
-    if (anima) { cpPanel.classList.remove('cambia'); void cpPanel.offsetWidth; cpPanel.classList.add('cambia'); } };
-  eligeCampeon(0);
-  ol.addEventListener('click', e => { const b = e.target.closest('[data-cp]'); if (b) eligeCampeon(+b.dataset.cp, true); });
-  const precarga = e => { const b = e.target.closest && e.target.closest('[data-cp]'), c = b && C[+b.dataset.cp]; if (c && c.ilustracion && !c._pre) { c._pre = 1; new Image().src = c.ilustracion; } };
-  ol.addEventListener('pointerover', precarga); ol.addEventListener('focusin', precarga);
+  
+  /* Inicio: los tres últimos campeones en la portada y todos los demás en la fila; al tocar uno se abre su póster */
+  const pan = (c, i) => `<button type="button" class="ip" data-i="${i}" aria-label="${esc(c.jugador)}, campeón del torneo ${c.torneo}. Ver su póster"><img src="${esc(c.ilustracion || 'img/duelo-900.webp')}" width="864" height="1152" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/duelo-900.webp'"><span class="ip-t"><b>${esc(c.jugador)}</b><small>Torneo ${c.torneo}${nTit.get(c) > 1 ? ` · ${nTit.get(c)}.º título` : ''}</small></span></button>`;
+  $$('[data-ini-hero] .ip[data-i]').forEach((b, i) => { const c = C[i], im = b.querySelector('img'); if (!c) return b.remove(); if (c.ilustracion && im.getAttribute('src') !== c.ilustracion) im.src = c.ilustracion;
+    b.querySelector('b').textContent = c.jugador; if (i) b.querySelector('small').textContent = `Torneo ${c.torneo}`; b.setAttribute('aria-label', `${c.jugador}, campeón del torneo ${c.torneo}. Ver su póster`); });
+  $('[data-ini-todos]').innerHTML = C.slice(3).map((c, i) => pan(c, i + 3)).join('');
   if ($('[data-tri]')) $('[data-tri]').innerHTML = C.slice(0, 3).map((c, i) => c.ilustracion
     ? `<button type="button" class="k tilt ilu" data-i="${i}"><img class="ilu-img" src="${esc(c.ilustracion)}" width="900" height="1200" alt="" loading="lazy" decoding="async" onerror="this.src='img/${FOTOS[i]}-900.webp';this.onerror=null;this.closest('.ilu').classList.add('sin')"><span class="ilu-tag">Ilustración creada con IA</span><div class="ilu-tx"><p>Torneo ${c.torneo}${c.apodo ? ` · ${esc(c.apodo)}` : ''}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></div></button>`
     : `<button type="button" class="k tilt" data-i="${i}">${foto(FOTOS[i], '(max-width:720px) 130vw,33vw')}<p>Torneo ${c.torneo}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></button>`).join('');
@@ -130,15 +97,6 @@ if (campeones?.length) {
   reales.forEach(c => cuenta[c.jugador] = (cuenta[c.jugador] || 0) + 1);
   const cifra = { torneos: campeones.length, participaciones: campeones.reduce((s, c) => s + (+c.jugadores || 0), 0), distintos: Object.keys(cuenta).length };
   $$('[data-cuenta]').forEach(b => { const k = b.dataset.cuenta; b.dataset.fin = cifra[k] ?? +k; b.textContent = (anim ? 0 : +b.dataset.fin).toLocaleString('es-MX') + (b.dataset.suf || ''); });
-  /* Cifras: debajo de cada número, un adorno hecho con los mismos datos reales */
-  { const cel = $$('.cifras>div'), orden = [...campeones].sort((a, b) => a.torneo - b.torneo), maxJ = Math.max(1, ...orden.map(c => +c.jugadores || 0));
-    const copa = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.4 12H8a4 4 0 0 1-4-4V5h3zM6 7v1a2 2 0 0 0 1 1.7V7zm11 0v2.7A2 2 0 0 0 18 8V7z"/></svg>';
-    const pinta = (i, cls, html) => cel[i]?.insertAdjacentHTML('beforeend', `<ol class="cf-v ${cls}" aria-hidden="true">${html}</ol>`);
-    pinta(0, 'cf-tor', orden.map((c, k) => `<li style="--n:${k}" title="Torneo ${c.torneo}"></li>`).join('') + `<li class="cf-prox" style="--n:${orden.length}" title="Torneo ${orden.length + 1}: fecha por anunciar"></li>`);
-    pinta(1, 'cf-bar', orden.map((c, k) => `<li style="--n:${k};--h:${((+c.jugadores || 0) / maxJ).toFixed(3)}" title="Torneo ${c.torneo} · ${+c.jugadores || 0} jugadores"></li>`).join(''));
-    pinta(2, 'cf-cop', Object.entries(cuenta).map(([j, v], k) => `<li style="--n:${k}"${v > 1 ? ' class="cf-oro"' : ''} title="${esc(j)}${v > 1 ? ` · ${v} títulos` : ''}">${copa}${v > 1 ? `<i>${v}</i>` : ''}</li>`).join(''));
-    cel[3]?.insertAdjacentHTML('beforeend', `<ul class="cf-v cf-red" aria-label="Redes de Rainor FC">${$$('.redes.en-cab li').map((li, k) => `<li style="--n:${k}">${li.innerHTML}</li>`).join('')}</ul>`);
-    const cf = $('.cifras'); if (cf && matchMedia('(hover:hover)').matches) cf.addEventListener('pointermove', e => { const d = e.target.closest('.cifras>div'); if (!d) return; const r = d.getBoundingClientRect(); d.style.setProperty('--x', e.clientX - r.left + 'px'); d.style.setProperty('--y', e.clientY - r.top + 'px'); }, { passive: true }); }
   /* Salón de la fama: los 5 primeros y un botón para ver a todos los campeones */
   const top = Object.entries(cuenta).sort((a, b) => b[1] - a[1] || reales.findLastIndex(c => c.jugador === b[0]) - reales.findLastIndex(c => c.jugador === a[0])), max = top[0]?.[1] || 1;
   const cuales = j => reales.filter(c => c.jugador === j).map(c => c.torneo);
@@ -203,12 +161,10 @@ if (torneos) {
   const tarjeta = t => { const f = hora(t.fecha), g = t.lugares % 4 ? '' : `${t.lugares / 4} grupos de 4`;
     return `<article class="k tor" data-n="${esc(t.numero)}"><img class="tor-pase" src="img/premio-pase.webp" width="431" height="478" alt="" loading="lazy" decoding="async"><div class="top"><span class="chip on">Próximo</span><span class="chip">${f ? diaH(f) : 'Fecha por anunciar'}</span></div><h3 class="a">Torneo ${esc(t.numero)}</h3>${f ? `<div class="reloj" data-reloj="${esc(t.fecha)}">${['Días', 'Horas', 'Min', 'Seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>` : '<p class="espera"><i><span></span></i>Fecha por anunciar. Te avisamos en Discord.</p>'}<dl>${[['Lugares', t.lugares], ['Entrada', t.entrada], ['Premio', t.premio], ['Formato', g]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl><a class="dc-btn dc-btn--chico" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete a Discord</a></article>`; };
   caja.innerHTML = (t ? tarjeta(t) : '') + (lista[1] ? lista.slice(1, 2).map(tarjeta).join('') : `<div class="k aviso"><div><h3 class="a">${t ? 'Después del ' + esc(t.numero) : 'Pronto, el siguiente'}</h3><p>Los torneos se anuncian primero en Discord. Activa las notificaciones para apartar tu lugar antes que nadie.</p></div><a class="dc-btn dc-btn--chico" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete a Discord</a></div>`);
-  /* Portada: cuenta regresiva grande en la primera diapositiva */
-  const rp = $('[data-reloj-portada]');
-  if (rp) rp.innerHTML = t && hora(t.fecha) ? `<div class="reloj reloj--portada" data-reloj="${esc(t.fecha)}">${['días', 'horas', 'min', 'seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>` : '<p class="fecha-p">Fecha por anunciar</p>';
   /* Portada: cuenta regresiva del premio cuando el torneo tiene fecha */
   const hp = $('[data-hp-cuenta]'), hpE = $('[data-hp-eti]');
   if (hpE && t) hpE.innerHTML = `Torneo <span data-num>${esc(t.numero)}</span> · ${esc(t.entrada || 'Gratis')} · ${esc(t.lugares)} lugares`;
+  if (t) { pon('[data-ini-lug]', t.lugares); pon('[data-ini-ent]', t.entrada || 'Gratis'); if (!(t.lugares % 4)) pon('[data-ini-fmt]', `${t.lugares / 4} grupos de 4`); }
   if (hp && t && hora(t.fecha)) hp.innerHTML = `<div class="reloj reloj--portada" data-reloj="${esc(t.fecha)}">${['días', 'horas', 'min', 'seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>`;
   const relojes = $$('[data-reloj]'), late = () => relojes.forEach(r => { let s = Math.max(0, Math.floor((hora(r.dataset.reloj) - Date.now()) / 1000)); const v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60]; r.querySelectorAll('b').forEach((b, i) => { const x = String(v[i]).padStart(2, '0'); if (b.textContent !== x) { b.textContent = x; if (anim) { b.classList.remove('tic'); void b.offsetWidth; b.classList.add('tic'); } } }); });
   if (relojes.length) { late(); setInterval(late, 1000); }
@@ -220,10 +176,8 @@ if (torneos) {
 await pausa();
 const COPA = '<svg class="ll-copa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.4 12H8a4 4 0 0 1-4-4V5h3zM6 7v1a2 2 0 0 0 1 1.7V7zm11 0v2.7A2 2 0 0 0 18 8V7z"/></svg>';
 /* Grupos: la tabla sale de los marcadores */
-const aviso = '<li class="av"><h3 class="a">No te pierdas <em>un partido</em></h3><p>Avisos en Discord</p><a class="dc-btn dc-btn--chico" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete a Discord</a></li>';
 /* Equipo con su bandera a la izquierda, como los escudos en los calendarios de esports */
 const eq = n => { const m = /^([^\p{L}\s]+)\s+(.+)$/u.exec(n); return m ? `<span class="eq"><i aria-hidden="true">${m[1]}</i>${esc(m[2])}</span>` : `<span class="eq">${esc(n)}</span>`; };
-$('[data-sigue]').innerHTML = aviso;
 if (grupos) {
   const PARES = [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2]], L = Object.keys(grupos), res = m => /^\s*(\d+)\s*-\s*(\d+)\s*$/.exec(m || ''), nom = (l, i) => grupos[l].jugadores[i] || `Lugar ${l}${i + 1}`;
   $('[data-letras]').innerHTML = L.map(l => `<button type="button" aria-label="Grupo ${l}"><b>${l}</b><span aria-hidden="true">${[0, 1, 2, 3].map(i => /^[^\p{L}\s]+(?=\s)/u.exec(nom(l, i))?.[0] || '').join('')}</span></button>`).join('');
@@ -250,19 +204,9 @@ if (grupos) {
       caja.innerHTML = `<div class="ll-cab"><h3 class="a">${t}</h3><p>${d}</p></div>` + T[k].map((m, i) => { const r = res(m.marcador), p = res(m.penales), g = gana(m);
         return `<article class="llave" style="--i:${Math.min(i, 7)}" data-n="${n === 1 ? '' : i + 1}">${n === 1 ? COPA : ''}<p class="ll-n">${n === 1 ? 'Final' : `Llave ${i + 1}`}</p>${lado(m.local, m.de?.[0], g && g === m.local)}<p class="ll-vs">${r ? `${r[1]} - ${r[2]}${p ? ` (${p[1]}-${p[2]} pen.)` : ''}` : 'vs'}</p>${lado(m.visitante, m.de?.[1], g && g === m.visitante)}</article>`; }).join(''); };
     bs.forEach(b => b.addEventListener('click', () => ver(b.dataset.faseM))); ver('dieciseisavos'); }
-  const pend = []; PARES.forEach(([a, b], k) => L.forEach(l => { if (!res(grupos[l].marcadores[k])) pend.push([l, Math.floor(k / 2) + 1, nom(l, a), nom(l, b)]); }));
-  /* Franja de partidos: Mundial, Champions y Torneo de creadores; cada tarjeta lleva a su competencia */
-  const m = pend[0], ir = (h, t) => `<a class="pt-ir" href="${h}" aria-label="${t}"><span>${t}</span></a>`;
-  const ucP = (ucl?.partidos || []).find(x => x.local && x.visitante && !/^\s*\d+\s*-\s*\d+\s*$/.test(x.marcador || ''));
-  const ucE = n => { const e = (ucl?.equipos || []).find(x => x.nombre === n); return eq(e?.bandera ? `${e.bandera} ${n}` : n); };
-  const tarjetas = [
-    m ? `<li class="pt" data-grupo="${esc(m[0])}"><p class="liga"><b>Mundial 2026</b><span> · Grupo ${esc(m[0])}</span></p><p class="cuando">Jornada ${m[1]}</p>${eq(m[2])}${eq(m[3])}${ir('#grupos', 'Ver grupos del Mundial')}</li>`
-      : `<li class="pt"><p class="liga"><b>Mundial 2026</b><span> · Grupos</span></p><p class="cuando">Todos los partidos jugados</p>${ir('#grupos', 'Ver grupos del Mundial')}</li>`,
-    ucP ? `<li class="pt"><p class="liga"><b>Champions ${esc(ucl.temporada || '')}</b><span> · Fase liga</span></p><p class="cuando">Jornada ${esc(ucP.jornada || 1)}</p>${ucE(ucP.local)}${ucE(ucP.visitante)}${ir('#champions', 'Ver tabla de Champions')}</li>`
-      : `<li class="pt"><p class="liga"><b>Champions ${esc(ucl?.temporada || '')}</b><span> · Fase liga</span></p><p class="cuando">Partidos por anunciar</p><p class="pt-d"><b>${(ucl?.equipos || []).length || 36} equipos</b> en una sola tabla${ucl?.final ? `, final en ${esc(ucl.final)}` : ''}</p>${ir('#champions', 'Ver tabla de Champions')}</li>`,
-    `<li class="pt"><p class="liga"><b>Torneo de creadores</b><span> · Próximamente</span></p><p class="cuando">Fecha por anunciar</p><p class="pt-d"><b>Creadores de contenido</b> de FC Mobile, frente a frente</p>${ir('#creadores', 'Ver torneo de creadores')}</li>`];
-  $('[data-sigue]').innerHTML = tarjetas.join('') + aviso;
-  $$('[data-sigue] [data-grupo] .pt-ir').forEach(a => a.addEventListener('click', () => { const g = a.closest('[data-grupo]').dataset.grupo; setTimeout(() => $(`[data-letras] button[aria-label="Grupo ${CSS.escape(g)}"]`)?.click(), 60); }));
+  /* Tablero del Inicio: tabla corta del primer grupo que aún tiene partidos por jugar */
+  { const l = L.find(l => PARES.some((_, k) => !res(grupos[l].marcadores[k]))) || L[0]; pinta(l); pon('[data-ib-gr]', ', grupo ' + l);
+    $('[data-ib-tabla]').innerHTML = $$('[data-tabla] tr').map(r => { const c = r.cells; return `<tr><td>${c[1].innerHTML}</td><td>${c[2].textContent}</td><td>${c[8].textContent}</td><td><b>${c[9].textContent}</b></td></tr>`; }).join(''); pinta(L[0]); }
 }
 
 await pausa();
@@ -304,6 +248,8 @@ await pausa();
 /* Eventos de FC Mobile: activos, próximos y los que terminaron en el último mes */
 const ahora = Date.now(), vivos = [], DIA = 864e5;
 if (eventos) {
+  /* Tablero del Inicio: el evento que está activo hoy */
+  { const a = eventos.find(e => e.inicio && e.imagen_url && hora(e.inicio) <= Date.now() && (!e.fin || hora(e.fin) > Date.now())), k = $('[data-ib-ev]'); if (a) { k.querySelector('img').src = a.imagen_url; k.querySelector('h3').textContent = a.titulo; k.querySelector('p').textContent = a.cuando || a.tipo || ''; } else k.querySelector('small').textContent = 'Eventos de FC Mobile'; }
   const fuente = u => /ea\.com/.test(u) ? 'Ver en EA' : 'Ver fuente';
   const E = eventos.map(e => { const i = hora(e.inicio), f = hora(e.fin), fin = e.estado === 'terminado' || (f && f <= ahora); return { ...e, i, f, fin, ya: !fin && i && i <= ahora }; })
     .filter(e => !e.fin || (ahora - (e.f || e.i || 0)) < 45 * DIA);
@@ -345,6 +291,7 @@ if (noticias?.length) {
   fb.onclick = e => { const b = e.target.closest('button'); if (!b) return; cat = b.textContent; todas = false; fb.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); caja.classList.add('sale'); setTimeout(() => { muestra(); caja.classList.remove('sale'); }, anim ? 220 : 0); };
   mas.onclick = () => { todas = !todas; muestra(); if (!todas) caja.scrollIntoView({ behavior: calma.matches ? 'auto' : 'smooth', block: 'start' }); };
   muestra();
+  $('[data-ib-not]').innerHTML = N.slice(0, 4).map((n, i) => { const loc = FOTOS.includes(n.imagen) ? n.imagen : FOTOS[i % FOTOS.length], ext = /^https?:/.test(n.enlace || ''); return `<li><a href="${esc(n.enlace || '#noticias')}"${ext ? ' target="_blank" rel="noopener"' : ''}><img src="${esc(n.imagen_url || `img/${loc}-480.webp`)}" width="160" height="90" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/${loc}-480.webp'"><span><b>${esc(n.titulo)}</b>${n.fecha ? `<small>${dia(hora(n.fecha))}</small>` : ''}</span></a></li>`; }).join('');
   N.slice(0, 4).forEach(n => vivos.push({ titulo: n.titulo, enlace: '#noticias', etiqueta: n.categoria }));
 }
 
@@ -359,7 +306,7 @@ $$('.cab-img .fd-img[data-local]').forEach(im => { const f = () => { im.src = `i
 await pausa();
 /* Imágenes: aparecen con un fundido corto al terminar de cargar, en vez de saltar de golpe */
 if (anim) {
-  const suave = img => { if (img.complete || img.dataset.fundido) return; img.dataset.fundido = 1; if (img.closest('.e-hero,.pase .s,.cab-img,.lu,.fc-p')) return; img.classList.add('carga'); const listo = () => { img.classList.remove('carga'); img.classList.add('llega'); }; img.addEventListener('load', listo, { once: true }); img.addEventListener('error', () => img.classList.remove('carga'), { once: true }); };
+  const suave = img => { if (img.complete || img.dataset.fundido) return; img.dataset.fundido = 1; if (img.closest('.ini-h,.cab-img,.lu,.fc-p')) return; img.classList.add('carga'); const listo = () => { img.classList.remove('carga'); img.classList.add('llega'); }; img.addEventListener('load', listo, { once: true }); img.addEventListener('error', () => img.classList.remove('carga'), { once: true }); };
   $$('img').forEach(suave);
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && (n.tagName === 'IMG' ? suave(n) : n.querySelectorAll?.('img').forEach(suave))))).observe(document.body, { childList: true, subtree: true });
 }
@@ -377,14 +324,14 @@ if (anim && 'IntersectionObserver' in window) {
   const una = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; una.unobserve(el); conFotos(el, () => { el.classList.add('vista');
     el.querySelectorAll?.('[data-cuenta]').forEach(b => { const fin = +b.dataset.fin, suf = b.dataset.suf || '', t0 = performance.now(), paso = t => { const k = Math.max(0, Math.min(1, (t - t0) / 600)); b.textContent = Math.round(fin * (1 - (1 - k) ** 4)).toLocaleString('es-MX') + suf; if (k < 1) requestAnimationFrame(paso); }; b.textContent = '0' + suf; requestAnimationFrame(paso); });
     if (el.matches('[data-resumen]')) { const fin = parseInt(el.textContent) || 0, t0 = performance.now(), paso = t => { const k = Math.max(0, Math.min(1, (t - t0) / 500)); el.textContent = `${Math.round(fin * (1 - (1 - k) ** 3))} torneos jugados`; if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); } }); }), { rootMargin: '0px 0px -6% 0px' });
-  $$('.cab,.pasos,.ev,.fama,.cifras,[data-resumen],#campeones,#portada .mos>.pr,#portada .explora .tile,#portada .e-cta').forEach(el => { pide.observe(el); una.observe(el); });
+  $$('.cab,.pasos,.ev,.fama,.ib-n,#portada .e-cta').forEach(el => { pide.observe(el); una.observe(el); });
   const io = new IntersectionObserver(es => { let k = 0; es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el); const d = Math.min(k++, 5) * .05 + 's'; conFotos(el, () => { el.style.setProperty('--d', d); el.classList.add('vis'); /* Al terminar se quitan las clases (también si la tarjeta tiene su propio movimiento, como las que se inclinan) */
     let listo = false; const fin = () => { if (listo) return; listo = true; el.classList.remove('rev', 'vis', 'zoom'); el.style.removeProperty('--d'); };
     el.addEventListener('transitionend', ev => { if (ev.target === el && (ev.propertyName === 'transform' || ev.propertyName === 'opacity')) fin(); }); setTimeout(fin, 1400); }); }); }, { rootMargin: '0px 0px -4% 0px' });
   /* Se preparan solo los bloques que están abajo de la pantalla. Los apartados ocultos se preparan
      la primera vez que se abren (antes no se animaban porque al cargar no se veían) */
   /* Incluye los bloques del Inicio (carrusel, tarjetas, mosaico, patrocinadores y Discord) para que todas las secciones entren igual */
-  const SEL = '.cifras>div,.cab,.prox>*,.pasos li,.sub,.tri>.k,.banda,.letras,.par>.k,.nota,.ev,.filtros,.nt,.com>a,.fama,.vids>a,details,footer>div>*,#portada .mos>.pase,#portada .mos>.lista,#portada .mos>.pr,#portada .explora .tile,#portada .patro,#portada .e-cta';
+  const SEL = '.cab,.prox>*,.pasos li,.sub,.tri>.k,.banda,.letras,.par>.k,.nota,.ev,.filtros,.nt,.com>a,.fama,.vids>a,details,footer>div>*,#portada .ini-s,#portada .ini-pr>*,#portada .ini-t>h2,#portada .ib>*,#portada .patro,#portada .e-cta';
   /* Bloques de los apartados nuevos que no tienen regla propia: entran completos */
   const generico = el => el.matches('.sec.panel>*') && !el.matches(SEL) && !el.querySelector(SEL);
   const prepara = raiz => $$(SEL + ',.sec.panel>*').filter(el => raiz.contains(el) && !el.closest('[hidden]') && (el.matches(SEL) || generico(el))).forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight || r.left >= el.parentElement.getBoundingClientRect().right - 8) return; /* los que están a la derecha de un carrusel ya quedan visibles */ el.classList.add('rev'); if (el.matches('.nt,.ev,.com>a,.tri>.k')) el.classList.add('zoom'); pide.observe(el); io.observe(el); });
