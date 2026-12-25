@@ -84,24 +84,23 @@ if (campeones?.length) {
   
   /* Inicio: la fila de campeones; al tocar uno se abre su póster. La portada (carrusel) va más abajo */
   const pan = (c, i) => `<button type="button" class="ip" data-i="${i}" aria-label="${esc(c.jugador)}, campeón del torneo ${c.torneo}. Ver su póster"><img src="${esc(c.ilustracion || 'img/duelo-900.webp')}" width="864" height="1152" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/duelo-900.webp'"><span class="ip-t"><b>${esc(c.jugador)}</b><small>Torneo ${c.torneo}${nTit.get(c) > 1 ? ` · ${nTit.get(c)}.º título` : ''}</small></span></button>`;
-  $('[data-ini-todos]').innerHTML = C.slice(3).map((c, i) => pan(c, i + 3)).join('');
+  $('[data-ini-todos]').innerHTML = C.map(pan).join('');
   if ($('[data-tri]')) $('[data-tri]').innerHTML = C.slice(0, 3).map((c, i) => c.ilustracion
     ? `<button type="button" class="k tilt ilu" data-i="${i}"><img class="ilu-img" src="${esc(c.ilustracion)}" width="900" height="1200" alt="" loading="lazy" decoding="async" onerror="this.src='img/${FOTOS[i]}-900.webp';this.onerror=null;this.closest('.ilu').classList.add('sin')"><span class="ilu-tag">Ilustración creada con IA</span><div class="ilu-tx"><p>Torneo ${c.torneo}${c.apodo ? ` · ${esc(c.apodo)}` : ''}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></div></button>`
     : `<button type="button" class="k tilt" data-i="${i}">${foto(FOTOS[i], '(max-width:720px) 130vw,33vw')}<p>Torneo ${c.torneo}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></button>`).join('');
   const llena = () => { const c = C[n], o = campeones.filter(x => x.jugador === c.jugador && x !== c).map(x => x.torneo); d.querySelector('.fi').innerHTML = c.ilustracion ? `<img class="fi-ilu" src="${esc(c.ilustracion)}" width="864" height="1152" decoding="async" referrerpolicy="no-referrer" alt="Póster de ${esc(c.jugador)}, creado con IA" onerror="this.onerror=null;this.src='img/${FOTOS[n % 5]}-900.webp'">` : foto(FOTOS[n % 5], '520px'); $('#ft').textContent = 'Torneo ' + c.torneo; d.querySelector('dl').innerHTML = [['Campeón', c.jugador], ['Jugadores', c.jugadores], ['Premio', c.premio || '1 pase estelar'], ['También ganó', o.length && 'Torneo ' + y(o)]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join(''); d.querySelector('[data-f="-1"]').disabled = n === C.length - 1; d.querySelector('[data-f="1"]').disabled = n === 0; };
   $$('[data-i]').forEach(b => b.onclick = () => { n = +b.dataset.i; llena(); d.showModal(); });
-  /* Portada: carrusel. Lámina 0 = Pase Estelar; después, del campeón actual al primero. El panel grande sale, el siguiente crece y entra otro al final.
+  /* Portada: carrusel de una sola imagen. Lámina 0 = Pase Estelar; después, del campeón actual al primero, con un fundido suave.
      El avance automático lo marca la barra (animationend), así que pausar la barra pausa el carrusel. Con "reducir movimiento" solo avanza a mano */
   const car = $('[data-car]'), via = $('[data-ini-hero]');
   if (car && via) {
-    const L = C.length + 1, h = $('[data-car-h]'), txt = $('[data-car-d]'), eti = $('[data-hp-eti]'), barra = $('[data-car-b]'), bp = $('[data-car-p]'), tu = via.querySelector('.tu');
-    const pase = via.querySelector('.pase').cloneNode(true), pase0 = { h: h.innerHTML, d: txt.textContent }; pase.classList.remove('rey');
-    let k = 0, etiPase = null, fuera = false, toque = null, desliza = false;
-    const hoja = i => { i = (i % L + L) % L; let e;
-      if (!i) e = pase.cloneNode(true);
-      else { const t = document.createElement('template'); t.innerHTML = pan(C[i - 1], i - 1).replace('data-i=', 'data-s=').replace('loading="lazy" ', ''); e = t.content.firstChild; if (i === 1) e.querySelector('small').textContent = 'Campeón actual'; }
-      e.dataset.s = i; return e; };
-    const vivas = () => [...via.querySelectorAll('.ip:not(.tu):not(.fuera)')];
+    const L = C.length + 1, h = $('[data-car-h]'), txt = $('[data-car-d]'), eti = $('[data-hp-eti]'), barra = $('[data-car-b]'), bp = $('[data-car-p]');
+    const pase0 = { h: h.innerHTML, d: txt.textContent }, hojas = [via.querySelector('.cl-pase')];
+    let k = 0, turno = 0, etiPase = null, fuera = false, toque = null, desliza = false;
+    /* Cada lámina se crea (y su imagen se descarga) una antes de que toque */
+    const hoja = i => { i = (i % L + L) % L; if (!hojas[i]) { const c = C[i - 1], t = document.createElement('template');
+        t.innerHTML = `<button type="button" class="cl" tabindex="-1" aria-hidden="true" aria-label="${esc(c.jugador)}, campeón del torneo ${c.torneo}. Ver su póster"><img src="${esc(c.ilustracion || 'img/duelo-900.webp')}" width="864" height="1152" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/duelo-900.webp'"></button>`;
+        via.append(hojas[i] = t.content.firstChild); } return hojas[i]; };
     /* Los apodos largos bajan de tamaño para caber en un renglón */
     const ajusta = () => { const az = h.querySelector('.az'); az.style.fontSize = ''; const w = h.parentElement.clientWidth - parseFloat(getComputedStyle(h.parentElement).paddingLeft) * (innerWidth > 820 ? 1.9 : 2); if (az.offsetWidth > w && w > 0) az.style.fontSize = `${(w / az.offsetWidth * .98).toFixed(3)}em`; };
     const reinicia = () => { barra.style.animation = 'none'; void barra.offsetWidth; barra.style.animation = ''; };
@@ -113,18 +112,15 @@ if (campeones?.length) {
         txt.textContent = `Se quedó con el título entre ${c.jugadores} jugadores.${nTit.get(c) > 1 ? ` Fue su ${nTit.get(c)}.º título.` : ''}`; }
       $('[data-car-n]').textContent = `${k + 1} de ${L}`; ajusta();
       if (anim && !calma.matches) [eti, h, txt].forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateX(28px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: i * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })); };
-    const mueve = p => { via.classList.add('viva'); via.querySelectorAll('.fuera').forEach(e => e.remove());
-      const v = vivas(), nuevos = [], salen = [];
-      for (let j = 0; j < Math.abs(p); j++) { const e = hoja(p > 0 ? k + v.length + j : k - 1 - j); e.classList.add('cero'); nuevos.push(e); p > 0 ? tu.before(e) : via.prepend(e); salen.push(p > 0 ? v[j] : v[v.length - 1 - j]); }
-      void via.offsetWidth; k = ((k + p) % L + L) % L;
-      nuevos.forEach(e => e.classList.remove('cero'));
-      salen.forEach(e => { if (e.contains(document.activeElement)) via.focus({ preventScroll: true }); e.classList.add('fuera', 'cero'); e.inert = true; setTimeout(() => e.remove(), 800); });
-      vivas().forEach((e, i) => e.classList.toggle('rey', !i)); textos(); reinicia(); };
+    const mueve = async p => { const mio = ++turno, sig = ((k + p) % L + L) % L, e = hoja(sig); k = sig;
+      await Promise.race([Promise.all([...e.querySelectorAll('img')].map(x => x.decode().catch(() => { }))), new Promise(r => setTimeout(r, 1500))]);
+      if (mio !== turno) return;
+      hojas.forEach(x => { const on = x === e; if (!on && x === document.activeElement) x.blur(); x.classList.toggle('on', on); x.tabIndex = on ? 0 : -1; x.setAttribute('aria-hidden', !on); });
+      textos(); reinicia(); hoja(k + 1); };
     barra.onanimationend = () => mueve(1);
     bp.onclick = () => bp.setAttribute('aria-label', car.classList.toggle('quieto') ? 'Reanudar el carrusel' : 'Pausar el carrusel');
     $$('[data-car-ir]').forEach(b => b.onclick = () => mueve(+b.dataset.carIr));
-    via.onclick = e => { const p = e.target.closest('.ip'); if (desliza) { desliza = false; return e.preventDefault(); } if (!p || p === tu) return;
-      const j = vivas().indexOf(p); if (j > 0) { e.preventDefault(); mueve(j); } else if (!j && k) { n = k - 1; llena(); d.showModal(); } };
+    via.onclick = e => { if (desliza) { desliza = false; return e.preventDefault(); } if (k && e.target.closest('.cl')) { n = k - 1; llena(); d.showModal(); } };
     via.addEventListener('touchstart', e => { toque = [e.touches[0].clientX, e.touches[0].clientY]; desliza = false; }, { passive: true });
     via.addEventListener('touchend', e => { if (!toque) return; const dx = e.changedTouches[0].clientX - toque[0], dy = e.changedTouches[0].clientY - toque[1]; toque = null;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { desliza = true; setTimeout(() => desliza = false, 400); mueve(dx < 0 ? 1 : -1); } }, { passive: true });
@@ -133,8 +129,7 @@ if (campeones?.length) {
     new IntersectionObserver(x => { fuera = !x.at(-1).isIntersecting; freno(); }, { threshold: .25 }).observe(car);
     document.addEventListener('visibilitychange', freno); new MutationObserver(freno).observe(d, { attributes: true, attributeFilter: ['open'] });
     addEventListener('resize', ajusta); document.fonts?.ready.then(ajusta);
-    vivas().slice(1).forEach((b, i) => { const e = C[i] && hoja(i + 1); if (!e) b.remove(); else if (b.querySelector('img').getAttribute('src') !== e.querySelector('img').getAttribute('src') || b.querySelector('b').textContent !== C[i].jugador) b.replaceWith(e); });
-    via.tabIndex = -1; $('[data-car-c]').hidden = false; $('[data-car-n]').textContent = `1 de ${L}`; car.classList.add('car-on');
+    hoja(1); $('[data-car-c]').hidden = false; $('[data-car-n]').textContent = `1 de ${L}`; car.classList.add('car-on');
   }
   d.onclick = e => { const f = e.target.closest('[data-f]')?.dataset.f; if (e.target === d || f === '0') d.close(); else if (f) { n = Math.max(0, Math.min(C.length - 1, n - f)); llena(); } };
   const reales = campeones.filter(c => c.jugador && !/por confirmar/i.test(c.jugador)), cuenta = {};
