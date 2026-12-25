@@ -1,0 +1,79 @@
+/* Inicio: portada de campeones (paneles inclinados) + tablero de tarjetas */
+#portada{--co:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%);--mi:clamp(18px,3.4vw,60px)}
+.ini-full{width:100vw;margin-left:calc(50% - 50vw);margin-right:0}
+.ini-w{font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.94;letter-spacing:-.02em;text-wrap:balance;margin:0}
+/* El menú va encima de la portada, sin fondo, hasta que bajas */
+body:has(#portada:not([hidden])) header:not(.solido):not(.abierto){background:none}
+.ini-h{position:relative;isolation:isolate;height:100svh;min-height:660px;margin-top:-84px;overflow:hidden;background:radial-gradient(ellipse 50% 80% at 0 100%,#1f3fff4d,transparent 70%)}
+.ini-x{position:relative;z-index:3;width:min(46vw,740px);height:100%;padding:84px 0 0 var(--mi);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.ini-e{margin:0;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#f5c842}
+.ini-h h1{font-size:clamp(38px,4.3vw,76px);margin:18px 0 22px}.ini-h h1 .az{display:block;color:#6b83ff}
+.ini-d{margin:0 0 30px;font-size:clamp(17px,1.35vw,21px);color:#d3d6e0;max-width:26em}
+.ip{position:relative;flex:1;min-width:0;padding:0;border:0;color:#fff;font:inherit;text-align:left;text-decoration:none;cursor:pointer;overflow:hidden;transform:skewX(-9deg);background:#0d1020;transition:flex .45s var(--mov-entra)}
+.ip img{position:absolute;top:3%;left:50%;height:100%;width:max(100%,72svh);max-width:none;translate:-50% 0;object-fit:cover;object-position:58% 0;transform:skewX(9deg) scale(1.12);filter:brightness(.82) saturate(.8);transition:filter .3s}
+.ip::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050608f2 4%,#1f3fff3d 34%,transparent 62%)}
+.ip.rey{flex:2.3}.ip.rey img{object-position:50% 0;filter:brightness(1.18)}.ip.rey::after{box-shadow:inset 0 5px #f5c842}
+.ip:focus-visible{outline:0}.ip:focus-visible::after{box-shadow:inset 0 0 0 5px #f5c842}
+.ip-t{position:absolute;z-index:2;left:22px;right:8px;bottom:34px;transform:skewX(9deg);display:grid;gap:4px}.ip-t b{font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(15px,1.25vw,21px);line-height:1.05;white-space:nowrap}.ip-t small{font-size:14px;color:#c4c9da}
+.rey .ip-t{left:40px}.rey .ip-t b,.tu .ip-t b{font-stretch:125%;font-size:clamp(24px,2.4vw,42px)}.rey .ip-t small{color:#f5c842;font-weight:700;font-size:16px}
+.ip.tu{flex:1.35;background:radial-gradient(#ffffff30 1.2px,transparent 1.8px) 0 0/8px 8px,linear-gradient(180deg,#4a66ff,#1f3fff 60%,#0b1cb5)}.ip.tu::after{background:none}.ip.tu small{color:#fff}
+.tu .q{position:absolute;left:33%;top:56%;translate:-50% -50%;transform:skewX(9deg);font-stretch:62%;font-weight:900;line-height:.84;font-size:clamp(110px,11.5vw,210px)}
+@media(hover:hover){.ini-h .ip:not(.rey):not(.tu):hover{flex:2}.ip:hover img{filter:brightness(1.15)}}
+.ini-bar{display:grid;grid-template-columns:repeat(4,1fr);margin-block:0;background:#1f3fff}.ini-bar div{padding:22px var(--mi);border-right:1px solid #ffffff33}.ini-bar dt{font-size:14px}.ini-bar dd{margin:2px 0 0;font-size:20px;font-weight:850;line-height:1.2}
+/* Fila con todos los campeones */
+.ini-s{padding-top:clamp(70px,8vw,130px);scroll-margin-top:0}.ini-s h2{font-size:clamp(30px,4vw,68px);padding:0 var(--mi);margin-bottom:34px}
+.ini-r{display:flex;gap:7px;overflow-x:auto;padding:0 clamp(44px,4.4vw,70px) 14px;scrollbar-width:thin;scrollbar-color:#1f3fff transparent}
+.ini-r .ip{flex:0 0 clamp(128px,12.5vw,200px);height:clamp(300px,31vw,480px);transition:flex-basis .4s var(--mov-entra)}.ini-r .ip img{width:max(100%,380px);top:0}.ini-r .ip-t{bottom:20px;left:28px}@media(hover:hover){.ini-r .ip:hover{flex:0 0 clamp(200px,20vw,320px)}}
+/* Premio */
+.ini-pr{position:relative;margin-top:clamp(70px,8vw,130px);overflow:hidden;clip-path:polygon(0 0,100% 9%,100% 100%,0 91%);padding:clamp(80px,9vw,150px) var(--mi);display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:30px;background:radial-gradient(#ffffff22 1.2px,transparent 1.8px) 0 0/8px 8px,linear-gradient(110deg,#0b1cb5,#1f3fff 50%,#6a35e0)}
+.ini-pr h2{font-size:clamp(40px,6.6vw,120px)}.ini-pr p{font-size:20px;margin:18px 0 28px;max-width:26em}
+.ini-b{display:inline-block;padding:19px 32px;background:#fff;color:#0b1cb5;font-stretch:118%;font-weight:850;text-transform:uppercase;font-size:16px;text-decoration:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%);transition:background .2s}.ini-b:hover{background:#dfe5ff}
+.ini-pr .i{position:relative;height:clamp(260px,30vw,480px)}.ini-pr .i img{position:absolute;width:auto;filter:drop-shadow(0 30px 40px #0009)}.ini-pr .i img:nth-child(1){height:58%;left:0;top:4%;rotate:-12deg}.ini-pr .i img:nth-child(2){height:100%;left:22%}
+/* También en Rainor FC: cuatro paneles inclinados y los números */
+.ini-g{display:flex;gap:8px;height:clamp(340px,40vw,620px);padding-left:4.6vw;overflow:hidden}.ini-g .ip:last-child{margin-right:-6vw}
+.ini-g .ip img{width:max(100%,900px);top:0;object-position:50% 50%}.ini-g .ip-t{left:46px;right:20px}.ini-g .ip-t b{font-stretch:125%;font-size:clamp(18px,1.9vw,32px);white-space:normal}.ini-g .ip-t small{font-size:16px;white-space:normal}
+@media(hover:hover){.ini-g .ip:hover{flex:1.5}}
+@media(max-width:820px){
+ .ini-h{height:auto;min-height:0;display:flex;flex-direction:column}.ini-x{order:2;width:auto;height:auto;padding:26px 18px 44px}
+ .ini-h .ip img{top:12%;width:max(100%,45svh)}.ip.rey{flex:2.6}.rey .ip-t{left:96px}.rey .ip-t b{font-size:19px}.tu .ip-t b{font-size:22px}.ini-h .ip-t{bottom:18px}.ini-h .ip:not(.rey):not(.tu) .ip-t b{font-size:12px}.ip-t small{font-size:12px}.rey .ip-t small{font-size:14px}.tu .q{left:34%;font-size:100px}
+ .ini-h h1{font-size:clamp(34px,9.6vw,52px)}.ini-bar{grid-template-columns:1fr 1fr}.ini-bar div{padding:16px 18px;border-bottom:1px solid #ffffff33}.ini-bar dd{font-size:17px}
+ .ini-pr{grid-template-columns:1fr;clip-path:polygon(0 0,100% 4%,100% 100%,0 96%)}
+}
+@media(prefers-reduced-motion:no-preference){.ini-h .ip{animation:ini-en .5s var(--mov-entra) backwards}.ini-h .ip:nth-child(2){animation-delay:.07s}.ini-h .ip:nth-child(3){animation-delay:.14s}.ini-h .ip:nth-child(4){animation-delay:.21s}@keyframes ini-en{from{opacity:0;transform:skewX(-9deg) translateY(40px)}}}
+@media(prefers-reduced-motion:reduce){.ip,.ip img{transition:none}}
+.ip-t small{white-space:nowrap}
+@media(max-width:820px){.rey .ip-t{left:clamp(78px,23vw,118px)}.rey .ip-t b{font-size:clamp(15px,4vw,22px)}.ini-h .rey .ip-t small{font-size:13px}.ini-h .tu .ip-t{left:16px}.tu .ip-t b{font-size:clamp(17px,4.6vw,24px)}}
+
+/* Portada en carrusel: primero el Pase Estelar y luego, campeón por campeón */
+.ini-h h1{min-height:1.72em}.ini-h h1 span{display:block}.ini-h h1 span:first-child{font-size:.6em;margin-bottom:.14em;white-space:nowrap}.ini-h h1 .az{white-space:nowrap;width:max-content;line-height:1}.ini-d{min-height:3em}
+.car-b{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.car-on .car-b{animation:car-b 5s linear forwards}.espera .car-b,.ini-h:has(.esc :focus-visible) .car-b{animation-play-state:paused}}
+@keyframes car-b{to{translate:1px}}
+@media(prefers-reduced-motion:reduce){.cl,.cl>*{transition:none}}
+@media(min-width:821px){.ini-h:has([data-hp-cuenta]:not(:empty)){min-height:780px}}
+/* Una sola imagen a la vez: se funde con la siguiente */
+.esc{position:absolute;z-index:1;inset:0 0 0 40%;background:radial-gradient(ellipse 52% 56% at 52% 52%,#1f3fffb3,#1f3fff4d 52%,transparent 80%)}
+.cl{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;border-radius:0;background:none;cursor:pointer;opacity:0;visibility:hidden;transition:opacity 1s ease-in-out,visibility 0s 1s}
+.cl.on{opacity:1;visibility:visible;transition:opacity 1s ease-in-out}
+.cl>*{scale:1.05;transition:scale 1.6s var(--mov-entra)}.cl.on>*{scale:1}
+.cl>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;transform-origin:50% 30%;-webkit-mask:linear-gradient(90deg,transparent,#000 34%),linear-gradient(0deg,transparent,#000 26%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 34%),linear-gradient(0deg,transparent,#000 26%);mask-composite:intersect}
+.cl:focus-visible{outline:0}.cl:focus-visible>*{outline:4px solid #f5c842;outline-offset:-8px}
+.pz{position:absolute;left:50%;top:53%;translate:-50% -50%;width:min(88%,96svh);aspect-ratio:760/582}
+.pz img{position:absolute;height:auto;filter:drop-shadow(0 18px 26px #0008)}
+.pz img:nth-child(1){left:0;top:8%;width:34%}.pz img:nth-child(2){z-index:1;left:21%;top:0;width:63%}.pz img:nth-child(3){left:54%;top:68%;width:46%}
+@media(max-width:820px){.esc{position:relative;inset:auto;width:100%;height:56svh;min-height:380px;touch-action:pan-y}.cl>img{object-position:50% 0;-webkit-mask:linear-gradient(0deg,transparent,#000 30%);mask:linear-gradient(0deg,transparent,#000 30%)}.pz{top:56%;width:min(90%,56svh)}.ini-d{min-height:4.7em}}
+@media(max-width:820px){.ini-g{flex-direction:column;height:auto;padding:0;gap:6px}.ini-g .ip,.ini-g .ip:hover{flex:none;height:170px;transform:none}.ini-g .ip:last-child{margin:0}.ini-g .ip img{width:100%;transform:none}.ini-g .ip-t{left:18px;bottom:18px;transform:none}}
+@media(max-width:820px){.ini-g .ip::after{background:linear-gradient(0deg,#050608f5 18%,#050608a6 48%,transparent 82%)}}
+/* Números: un solo bloque inclinado con cuatro piezas */
+.ini-n{padding:clamp(70px,7vw,110px) 0;overflow:hidden}
+.nu{--al:clamp(270px,21vw,400px);display:grid;grid-template-columns:repeat(20,1fr);gap:8px;width:112%;margin-left:-6%;transform:skewX(-9deg)}
+.nu-c{position:relative;overflow:hidden;height:var(--al);background:#0d1020}.nu-t{grid-column:span 8;background:radial-gradient(#ffffff26 1.2px,transparent 1.8px) 0 0/8px 8px,linear-gradient(120deg,#0b1cb5,#1f3fff 70%)}.nu-p{grid-column:span 12}.nu-k{grid-column:span 12}.nu-s{grid-column:span 8;background:radial-gradient(#ffffff26 1.2px,transparent 1.8px) 0 0/8px 8px,linear-gradient(120deg,#6a35e0,#3a1c9e)}
+.nu-x{position:absolute;z-index:1;inset:0;transform:skewX(9deg);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 7vw 0 4vw}.nu-t .nu-x{padding-left:calc(4.3vw + var(--mi))}.nu-k .nu-x{padding-left:calc(7.7vw + var(--mi))}
+.nu b{font-stretch:62%;font-weight:900;font-size:clamp(84px,10.4vw,196px);line-height:.8;text-transform:uppercase;white-space:nowrap;color:#fff;font-variant-numeric:tabular-nums}
+.nu p{margin:18px 0 0;font-stretch:112%;font-weight:800;font-size:clamp(18px,1.45vw,25px);line-height:1.2;color:#fff}.nu p span{display:block;margin-top:5px;font-stretch:100%;font-weight:500;font-size:16px;color:#cfd4ea}
+.nu-r{display:flex;gap:6px;margin-top:20px}.nu-r i{width:9px;height:26px;background:#fff;transform:skewX(-9deg)}.nu-r .sig17{background:none;box-shadow:inset 0 0 0 2px #f5c842}
+.nu-d{position:absolute;z-index:-1;top:50%;right:calc(6vw + var(--mi));width:min(52%,calc(var(--al)*1.75));translate:0 -50%}.nu-d svg{display:block;width:100%}.nu-d path{stroke:#6b83ff;stroke-width:5.4;stroke-linecap:round;fill:none}
+.nu-f{position:absolute;inset:0 0 0 42%;display:grid;grid-template:repeat(2,1fr)/repeat(7,1fr);gap:4px}.nu-f i{position:relative;overflow:hidden}.nu-f img{position:absolute;left:50%;top:-4%;height:215%;width:auto;max-width:none;translate:-50% 0;transform:skewX(9deg);object-fit:cover}.nu-f::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d1020,transparent 22%)}
+.nu-i{display:flex;gap:10px;margin-top:20px}.nu-i a{display:grid;place-items:center;width:46px;height:46px;color:#fff;background:#ffffff24;transform:skewX(-9deg);transition:background .2s,color .2s}.nu-i svg{transform:skewX(9deg)}.nu-i a:focus-visible{outline:3px solid #f5c842;outline-offset:3px}@media(hover:hover){.nu-i a:hover{background:#fff;color:#4a22b8}}
+@media(max-width:820px){.nu{display:flex;flex-direction:column;gap:6px;width:auto;margin:0;transform:none}.nu-c{height:auto;min-height:230px}.nu .nu-x{position:relative;min-height:230px;transform:none;padding:26px 18px}.nu-d{top:26px;right:18px;width:46%;translate:0}.nu-f{position:relative;inset:auto;height:200px}.nu-f img{transform:none}.nu-f::after{content:none}.nu .nu-k .nu-x{min-height:0}}
+@media(min-width:821px) and (max-width:1250px){.nu-d{width:36%}}
