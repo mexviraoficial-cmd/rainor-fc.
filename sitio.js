@@ -244,8 +244,6 @@ if (grupos) {
         return `<article class="llave" style="--i:${Math.min(i, 7)}" data-n="${n === 1 ? '' : i + 1}">${n === 1 ? COPA : ''}<p class="ll-n">${n === 1 ? 'Final' : `Llave ${i + 1}`}</p>${lado(m.local, m.de?.[0], g && g === m.local)}<p class="ll-vs">${r ? `${r[1]} - ${r[2]}${p ? ` (${p[1]}-${p[2]} pen.)` : ''}` : 'vs'}</p>${lado(m.visitante, m.de?.[1], g && g === m.visitante)}</article>`; }).join(''); };
     bs.forEach(b => b.addEventListener('click', () => ver(b.dataset.faseM))); ver('dieciseisavos'); }
   /* Tablero del Inicio: tabla corta del primer grupo que aún tiene partidos por jugar */
-  { const l = L.find(l => PARES.some((_, k) => !res(grupos[l].marcadores[k]))) || L[0]; pinta(l); pon('[data-ib-gr]', ', grupo ' + l);
-    $('[data-ib-tabla]').innerHTML = $$('[data-tabla] tr').map(r => { const c = r.cells; return `<tr><td>${c[1].innerHTML}</td><td>${c[2].textContent}</td><td>${c[8].textContent}</td><td><b>${c[9].textContent}</b></td></tr>`; }).join(''); pinta(L[0]); }
 }
 
 await pausa();
@@ -288,7 +286,7 @@ await pausa();
 const ahora = Date.now(), vivos = [], DIA = 864e5;
 if (eventos) {
   /* Tablero del Inicio: el evento que está activo hoy */
-  { const a = eventos.find(e => e.inicio && e.imagen_url && hora(e.inicio) <= Date.now() && (!e.fin || hora(e.fin) > Date.now())), k = $('[data-ib-ev]'); if (a) { k.querySelector('img').src = a.imagen_url; k.querySelector('h3').textContent = a.titulo; k.querySelector('p').textContent = a.cuando || a.tipo || ''; } else k.querySelector('small').textContent = 'Eventos de FC Mobile'; }
+  { const a = eventos.find(e => e.inicio && e.imagen_url && hora(e.inicio) <= Date.now() && (!e.fin || hora(e.fin) > Date.now())); if (a) $('[data-ini-ev] img').src = a.imagen_url; }
   const fuente = u => /ea\.com/.test(u) ? 'Ver en EA' : 'Ver fuente';
   const E = eventos.map(e => { const i = hora(e.inicio), f = hora(e.fin), fin = e.estado === 'terminado' || (f && f <= ahora); return { ...e, i, f, fin, ya: !fin && i && i <= ahora }; })
     .filter(e => !e.fin || (ahora - (e.f || e.i || 0)) < 45 * DIA);
@@ -330,7 +328,6 @@ if (noticias?.length) {
   fb.onclick = e => { const b = e.target.closest('button'); if (!b) return; cat = b.textContent; todas = false; fb.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); caja.classList.add('sale'); setTimeout(() => { muestra(); caja.classList.remove('sale'); }, anim ? 220 : 0); };
   mas.onclick = () => { todas = !todas; muestra(); if (!todas) caja.scrollIntoView({ behavior: calma.matches ? 'auto' : 'smooth', block: 'start' }); };
   muestra();
-  $('[data-ib-not]').innerHTML = N.slice(0, 4).map((n, i) => { const loc = FOTOS.includes(n.imagen) ? n.imagen : FOTOS[i % FOTOS.length], ext = /^https?:/.test(n.enlace || ''); return `<li><a href="${esc(n.enlace || '#noticias')}"${ext ? ' target="_blank" rel="noopener"' : ''}><img src="${esc(n.imagen_url || `img/${loc}-480.webp`)}" width="160" height="90" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/${loc}-480.webp'"><span><b>${esc(n.titulo)}</b>${n.fecha ? `<small>${dia(hora(n.fecha))}</small>` : ''}</span></a></li>`; }).join('');
   N.slice(0, 4).forEach(n => vivos.push({ titulo: n.titulo, enlace: '#noticias', etiqueta: n.categoria }));
 }
 
@@ -363,7 +360,7 @@ if (anim && 'IntersectionObserver' in window) {
   const una = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; una.unobserve(el); conFotos(el, () => { el.classList.add('vista');
     el.querySelectorAll?.('[data-cuenta]').forEach(b => { const fin = +b.dataset.fin, suf = b.dataset.suf || '', t0 = performance.now(), paso = t => { const k = Math.max(0, Math.min(1, (t - t0) / 600)); b.textContent = Math.round(fin * (1 - (1 - k) ** 4)).toLocaleString('es-MX') + suf; if (k < 1) requestAnimationFrame(paso); }; b.textContent = '0' + suf; requestAnimationFrame(paso); });
     if (el.matches('[data-resumen]')) { const fin = parseInt(el.textContent) || 0, t0 = performance.now(), paso = t => { const k = Math.max(0, Math.min(1, (t - t0) / 500)); el.textContent = `${Math.round(fin * (1 - (1 - k) ** 3))} torneos jugados`; if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); } }); }), { rootMargin: '0px 0px -6% 0px' });
-  $$('.cab,.pasos,.ev,.fama,.ib-n,#portada .e-cta').forEach(el => { pide.observe(el); una.observe(el); });
+  $$('.cab,.pasos,.ev,.fama,.ini-n,#portada .e-cta').forEach(el => { pide.observe(el); una.observe(el); });
   const io = new IntersectionObserver(es => { let k = 0; es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el); const d = Math.min(k++, 5) * .05 + 's'; conFotos(el, () => { el.style.setProperty('--d', d); el.classList.add('vis'); /* Al terminar se quitan las clases (también si la tarjeta tiene su propio movimiento, como las que se inclinan) */
     let listo = false; const fin = () => { if (listo) return; listo = true; el.classList.remove('rev', 'vis', 'zoom'); el.style.removeProperty('--d'); };
     el.addEventListener('transitionend', ev => { if (ev.target === el && (ev.propertyName === 'transform' || ev.propertyName === 'opacity')) fin(); }); setTimeout(fin, 1400); }); }); }, { rootMargin: '0px 0px -4% 0px' });
