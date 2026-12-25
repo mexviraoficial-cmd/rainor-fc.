@@ -135,6 +135,12 @@ if (campeones?.length) {
   const reales = campeones.filter(c => c.jugador && !/por confirmar/i.test(c.jugador)), cuenta = {};
   reales.forEach(c => cuenta[c.jugador] = (cuenta[c.jugador] || 0) + 1);
   const cifra = { torneos: campeones.length, participaciones: campeones.reduce((s, c) => s + (+c.jugadores || 0), 0), distintos: Object.keys(cuenta).length };
+  /* Números del Inicio: una raya por torneo (la dorada es el siguiente), un punto por participación y la cara de cada campeón distinto */
+  if ($('.nu')) { const N = cifra.participaciones, col = 44, unicos = [...new Map([...campeones].reverse().map(c => [c.jugador, c])).values()], rep = unicos.filter(c => cuenta[c.jugador] > 1).map(c => c.jugador);
+    $('[data-nu-rayas]').innerHTML = '<i></i>'.repeat(cifra.torneos) + '<i class="sig17"></i>';
+    $('[data-nu-puntos]').innerHTML = `<svg viewBox="0 0 ${col * 10} ${Math.ceil(N / col) * 10}"><path d="${Array.from({ length: N }, (_, i) => `M${i % col * 10 + 5} ${Math.floor(i / col) * 10 + 5}h0`).join('')}"/></svg>`;
+    $('[data-nu-caras]').innerHTML = unicos.map(c => `<i><img src="${esc(c.ilustracion || 'img/duelo-480.webp')}" width="864" height="1152" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/duelo-480.webp'"></i>`).join('');
+    if (rep.length) $('[data-nu-rep]').textContent = `${rep.join(' y ')} ya ${rep.length > 1 ? 'repitieron' : 'repitió'}`; }
   $$('[data-cuenta]').forEach(b => { const k = b.dataset.cuenta; b.dataset.fin = cifra[k] ?? +k; b.textContent = (anim ? 0 : +b.dataset.fin).toLocaleString('es-MX') + (b.dataset.suf || ''); });
   /* Salón de la fama: los 5 primeros y un botón para ver a todos los campeones */
   const top = Object.entries(cuenta).sort((a, b) => b[1] - a[1] || reales.findLastIndex(c => c.jugador === b[0]) - reales.findLastIndex(c => c.jugador === a[0])), max = top[0]?.[1] || 1;
