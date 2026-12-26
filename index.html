@@ -12,9 +12,9 @@
 <link rel="preload" href="fuentes/gaming-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:title" content="Rainor FC: la comunidad de FC Mobile"><meta property="og:description" content="Torneos gratis, eventos del juego y noticias de FC Mobile en un solo lugar."><meta property="og:url" content="https://mexviraoficial-cmd.github.io/rainor-fc./"><meta property="og:image" content="https://mexviraoficial-cmd.github.io/rainor-fc./img/compartir.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="estilos.css?v=202612251900">
-<link rel="stylesheet" href="portada/estilo.css?v=202612251900">
-<link rel="stylesheet" href="inicio.css?v=202612251900">
+<link rel="stylesheet" href="estilos.css?v=202612251930">
+<link rel="stylesheet" href="portada/estilo.css?v=202612251930">
+<link rel="stylesheet" href="inicio.css?v=202612251930">
 <!-- Al recargar: siempre se vuelve al Inicio, hasta arriba. Los enlaces directos y el botón "atrás" siguen igual -->
 <script>(function(){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],h=history;if(!("scrollRestoration" in h))return;if(n&&n.type==="reload"){h.scrollRestoration="manual";if(location.hash)h.replaceState(null,"",location.pathname+location.search);scrollTo(0,0);addEventListener("load",function(){setTimeout(function(){h.scrollRestoration="auto"},0)})}else h.scrollRestoration="auto"})()</script>
 <!-- Oculta los textos del hero que entran animados; si algo falla se quita a los 3 s -->
@@ -45,12 +45,12 @@
   </div>
   <div class="esc" data-ini-hero><a class="cl cl-pase on" href="#torneos" aria-label="Pase Estelar, el premio del campeón. Ver próximos torneos"><span class="pz"><img src="img/premio-boleto.webp" width="333" height="361" alt=""><img src="img/premio-pase.webp" width="431" height="478" alt="" fetchpriority="high"><img src="img/premio-fichas-600.webp" alt=""></span></a></div>
  </section>
- <div class="ini-full ini-bar"><dl>
-   <div class="ba-n"><dt>Próximo torneo</dt><dd>Torneo <span data-num>17</span></dd></div>
-   <div class="ba-f"><dt>Cuándo</dt><dd data-fecha>Fecha por anunciar</dd></div>
-   <div><dt>Lugares</dt><dd><span data-ini-lug>48</span> jugadores</dd></div>
-   <div><dt>Formato</dt><dd data-ini-fmt>12 grupos de 4</dd></div>
-   <div><dt>Entrada</dt><dd data-ini-ent>Gratis</dd></div>
+ <div class="ini-full ini-bar" data-ba><dl>
+   <div class="ba-n act"><dt>Próximo torneo</dt><dd>Torneo <span data-num>17</span><small>Ya se jugaron <span data-ba-ya>16</span> torneos</small></dd><span class="ba-v" aria-hidden="true"><span class="v-r" data-ba-r></span></span></div>
+   <div class="ba-f"><dt>Cuándo</dt><dd><span data-fecha>Fecha por anunciar</span><small>Te avisamos en Discord</small></dd><span class="ba-v" aria-hidden="true"><span class="v-c"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><path d="M8 16h48v40H8zM8 28h48M20 8v13M44 8v13"/><g class="dias" stroke="none" fill="#6b83ff"><rect x="15" y="34" width="6" height="6" style="--i:0"/><rect x="24" y="34" width="6" height="6" style="--i:1"/><rect x="34" y="34" width="6" height="6" style="--i:2"/><rect x="43" y="34" width="6" height="6" style="--i:3"/><rect x="15" y="45" width="6" height="6" style="--i:4"/><rect x="24" y="45" width="6" height="6" style="--i:5"/><rect x="34" y="45" width="6" height="6" style="--i:6"/><rect x="43" y="45" width="6" height="6" style="--i:7"/></g></svg></span></span></div>
+   <div class="ba-l"><dt>Lugares</dt><dd><span data-ini-lug>48</span> jugadores<small>Uno gana el título</small></dd><span class="ba-v" aria-hidden="true"><span class="v-l" data-ba-l></span></span></div>
+   <div class="ba-g"><dt>Formato</dt><dd><span data-ini-fmt>12 grupos de 4</span><small>Primero, fase de grupos</small></dd><span class="ba-v" aria-hidden="true"><span class="v-g" data-ba-g></span></span></div>
+   <div class="ba-e"><dt>Entrada</dt><dd><span data-ini-ent>Gratis</span><small>Te inscribes en Discord</small></dd><span class="ba-v" aria-hidden="true"><span class="v-b"><svg viewBox="0 0 96 60" fill="none" stroke="#fff" stroke-width="3"><path d="M4 6h88v16a8 8 0 0 0 0 16v16H4V38a8 8 0 0 0 0-16z"/><path d="M66 10v40" stroke-dasharray="4 5"/><text x="34" y="40" text-anchor="middle" fill="#f5c842" stroke="none" font-size="27" font-weight="800">$0</text></svg></span></span></div>
   </dl><a class="ba-a" href="#torneos">Ver detalles<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
  <section class="ini-full ini-s" id="campeones"><h2 class="ini-w">Todos los campeones</h2><div class="ini-r" data-ini-todos tabindex="0" aria-label="Campeones, desliza para ver más"></div></section>
  <section class="ini-full ini-pr"><div><h2 class="ini-w">Pase Estelar</h2><p>Es el premio del campeón, junto con más recompensas del juego.</p><a class="ini-b" href="#torneos">Ver próximos torneos</a></div><div class="i" aria-hidden="true"><img src="img/premio-boleto.webp" width="333" height="361" alt="" loading="lazy"><img src="img/premio-pase.webp" width="431" height="478" alt="" loading="lazy"></div></section>
@@ -150,8 +150,8 @@
 </div><a class="arriba" href="#inicio" aria-label="Volver arriba"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M3 9l6-6 6 6" stroke="currentColor" stroke-width="2" fill="none"/></svg></a></footer>
 
 <dialog id="ficha" aria-labelledby="ft"><div class="fi"></div><div class="fd"><h2 class="a" id="ft"></h2><dl></dl><div class="fb"><button type="button" class="b" data-f="-1">Anterior</button><button type="button" class="b" data-f="1">Siguiente</button><button type="button" class="b" data-f="0">Cerrar</button></div></div></dialog>
-<script src="trofeos.js?v=202612212050"></script><script src="sitio.js?v=202612251900"></script>
+<script src="trofeos.js?v=202612212050"></script><script src="sitio.js?v=202612251930"></script>
 <!-- Imagen que sigue al mouse en las filas de torneos del Inicio -->
-<script src="portada/app.js?v=202612251900" defer></script>
+<script src="portada/app.js?v=202612251930" defer></script>
 </body>
 </html>
