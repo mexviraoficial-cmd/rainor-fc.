@@ -112,3 +112,4 @@ body:has(#portada:not([hidden])) header:not(.solido):not(.abierto){background:no
 @media(min-width:1241px) and (max-width:1500px){.ini-bar .act{flex-grow:3}}
 .ini-bar dd{text-wrap:balance}
 .nu-f .sig{display:grid;place-items:center;background:linear-gradient(160deg,#1f3fff,#3a1c9e)}.nu .nu-f .sig b{font-size:clamp(48px,4.6vw,84px);transform:skewX(9deg)}@media(max-width:820px){.nu .nu-f .sig b{font-size:52px;transform:none}}
+.ini-g .ip[data-ini-ev] img{object-position:80% 50%}
