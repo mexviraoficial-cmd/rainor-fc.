@@ -3,7 +3,8 @@
     "torneo": 1,
     "jugador": "dzlxn",
     "jugadores": 48,
-    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213707_044a53d1-573f-474b-a193-6184a42a4552.3afefa2df8c64264ffb33f5b8d961bf44849b43c540f218e04c387dd707dd836.webp"
+    "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213707_044a53d1-573f-474b-a193-6184a42a4552.3afefa2df8c64264ffb33f5b8d961bf44849b43c540f218e04c387dd707dd836.webp",
+    "trofeo": "img/trofeos/torneo-1.webp"
   },
   {
     "torneo": 2,
@@ -76,20 +77,23 @@
     "jugador": "14 〆 D O U E ツ",
     "jugadores": 48,
     "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213702_7c48e2be-a8e2-4c88-8ed7-98d3edcf99a2.2a96e2c4e06f0c4988296bfb33a60b006a96b2d0f973ea1edb582b6188516e9b.webp",
-    "apodo": "El capitán"
+    "apodo": "El capitán",
+    "trofeo": "img/trofeos/torneo-13.webp"
   },
   {
     "torneo": 14,
     "jugador": "brayanlmbp",
     "jugadores": 48,
     "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213704_95f8b972-258f-4b4a-a1b9-92d7e50cb183.506cbfba3a69666ceb5ce3b8550ce6ec387f713ae3419f961cf234fa17e75119.webp",
-    "apodo": "El rayo"
+    "apodo": "El rayo",
+    "trofeo": "img/trofeos/torneo-14.webp"
   },
   {
     "torneo": 15,
     "jugador": "Katsu_rx",
     "jugadores": 28,
     "ilustracion": "https://d8j0ntlcm91z4.cloudfront.net/user_3LaEpgu8Dh40EanCZTC2tsOpZiJ/hf_20261221_213707_7d9eb3cf-dd1d-47f9-86a6-5f66861bb682.1419def12a4d54ba1f8bc0aab5a42247db55c512dc63eda1ec99831c55b73cb8.webp",
-    "apodo": "El central"
+    "apodo": "El central",
+    "trofeo": "img/trofeos/torneo-15.webp"
   }
 ]

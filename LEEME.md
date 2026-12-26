@@ -81,6 +81,8 @@ Los pósters de campeones (`ilustracion` en datos/campeones.json), el mosaico de
 
 ## Trofeos y gráfica del Salón de la fama
 
+**Trofeos con foto:** en `datos/campeones.json`, agrega al torneo `"trofeo": "img/trofeos/torneo-N.webp"`. La foto sale en la vitrina de Comunidad, junto al campeón y en la ficha del torneo. Los torneos sin foto usan el dibujo.
+
 Cada torneo tiene su propio trofeo, dibujado en `trofeos.js` (cambian la copa, las asas, la base, el metal y el emblema, y lleva grabado el número del torneo). Salen junto a cada campeón en "Más títulos" y en el centro de la gráfica de pastel cuando eliges a un campeón. Todo se arma solo con `datos/campeones.json`: al agregar el Torneo 16, su trofeo y su rebanada aparecen solos.
 
 ## Champions: llaves y goleadores
