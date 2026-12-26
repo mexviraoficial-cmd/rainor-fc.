@@ -136,10 +136,10 @@ if (campeones?.length) {
   reales.forEach(c => cuenta[c.jugador] = (cuenta[c.jugador] || 0) + 1);
   const cifra = { torneos: campeones.length, participaciones: campeones.reduce((s, c) => s + (+c.jugadores || 0), 0), distintos: Object.keys(cuenta).length };
   /* Números del Inicio: una raya por torneo (la dorada es el siguiente), un punto por participación y la cara de cada campeón distinto */
-  if ($('.nu')) { const N = cifra.participaciones, col = 44, unicos = [...new Map([...campeones].reverse().map(c => [c.jugador, c])).values()], rep = unicos.filter(c => cuenta[c.jugador] > 1).map(c => c.jugador);
+  if ($('.nu')) { const N = cifra.participaciones, col = [50, 48, 44, 46, 52, 42, 54, 56, 40].find(n => !(N % n)) || 48, unicos = [...new Map([...campeones].reverse().map(c => [c.jugador, c])).values()], rep = unicos.filter(c => cuenta[c.jugador] > 1).map(c => c.jugador);
     $('[data-nu-rayas]').innerHTML = '<i></i>'.repeat(cifra.torneos) + '<i class="sig17"></i>';
     $('[data-nu-puntos]').innerHTML = `<svg viewBox="0 0 ${col * 10} ${Math.ceil(N / col) * 10}"><path d="${Array.from({ length: N }, (_, i) => `M${i % col * 10 + 5} ${Math.floor(i / col) * 10 + 5}h0`).join('')}"/></svg>`;
-    $('[data-nu-caras]').innerHTML = unicos.map(c => `<i><img src="${esc(c.ilustracion || 'img/duelo-480.webp')}" width="864" height="1152" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/duelo-480.webp'"></i>`).join('');
+    $('[data-nu-caras]').innerHTML = unicos.map(c => `<i><img src="${esc(c.ilustracion || 'img/duelo-480.webp')}" width="864" height="1152" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/duelo-480.webp'"></i>`).join('') + (unicos.length % 2 ? '<i class="sig"><b>?</b></i>' : '');
     if (rep.length) $('[data-nu-rep]').textContent = `${rep.join(' y ')} ya ${rep.length > 1 ? 'repitieron' : 'repitió'}`; }
   $$('[data-cuenta]').forEach(b => { const k = b.dataset.cuenta; b.dataset.fin = cifra[k] ?? +k; b.textContent = (anim ? 0 : +b.dataset.fin).toLocaleString('es-MX') + (b.dataset.suf || ''); });
   /* Salón de la fama: los 5 primeros y un botón para ver a todos los campeones */
@@ -210,7 +210,7 @@ if (torneos) {
   /* Franja del próximo torneo: los datos se activan de uno en uno (5 s, los cuenta la línea de arriba) y el activo muestra su dibujo */
   const ba = $('[data-ba]');
   if (ba && t) { const cel = [...ba.querySelectorAll('dl>div')], L = +t.lugares || 48, tag = (n, x = '') => Array.from({ length: n }, (_, i) => `<i style="--i:${i}">${x}</i>`).join('');
-    $('[data-ba-r]').innerHTML = tag(+t.numero || 17); $('[data-ba-ya]').textContent = campeones.length; $('[data-ba-l]').innerHTML = tag(Math.min(L, 96));
+    $('[data-ba-r]').innerHTML = tag(+t.numero || 16); $('[data-ba-ya]').textContent = campeones.length; $('[data-ba-l]').innerHTML = tag(Math.min(L, 96));
     if (!(L % 4) && L <= 64) $('[data-ba-g]').innerHTML = tag(L / 4, '<u></u><u></u><u></u><u></u>');
     const activa = c => { if (c.classList.contains('act')) return; cel.forEach(x => x.classList.toggle('act', x === c)); };
     cel.forEach((c, i) => { const l = document.createElement('i'); l.className = 'ba-t'; l.setAttribute('aria-hidden', 'true'); c.append(l); l.onanimationend = e => { e.stopPropagation(); activa(cel[(i + 1) % cel.length]); }; c.onpointerenter = e => e.pointerType === 'mouse' && activa(c); c.onclick = () => activa(c); });

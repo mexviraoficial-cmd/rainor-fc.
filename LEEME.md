@@ -81,7 +81,7 @@ Los pósters de campeones (`ilustracion` en datos/campeones.json), el mosaico de
 
 ## Trofeos y gráfica del Salón de la fama
 
-Cada torneo tiene su propio trofeo, dibujado en `trofeos.js` (cambian la copa, las asas, la base, el metal y el emblema, y lleva grabado el número del torneo). Salen junto a cada campeón en "Más títulos" y en el centro de la gráfica de pastel cuando eliges a un campeón. Todo se arma solo con `datos/campeones.json`: al agregar el Torneo 17, su trofeo y su rebanada aparecen solos.
+Cada torneo tiene su propio trofeo, dibujado en `trofeos.js` (cambian la copa, las asas, la base, el metal y el emblema, y lleva grabado el número del torneo). Salen junto a cada campeón en "Más títulos" y en el centro de la gráfica de pastel cuando eliges a un campeón. Todo se arma solo con `datos/campeones.json`: al agregar el Torneo 16, su trofeo y su rebanada aparecen solos.
 
 ## Champions: llaves y goleadores
 - En `datos/champions.json`, `eliminatorias` guarda las llaves de cada fase (`playoffs`, `octavos`, `cuartos`, `semifinales`, `final`). Cada llave es `{ "local": "Equipo", "visitante": "Equipo", "marcador": "2-1" }`. Mientras estén vacías, el sitio muestra "Por definir".
