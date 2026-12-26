@@ -1269,3 +1269,11 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 #portada .dos .rf2{height:92%;bottom:0}
 @media(min-width:721px){#portada .dos .retos-f{aspect-ratio:1.36;max-width:none;height:84%;top:8%;right:8px}}
 @media(max-width:720px){#portada .dos .retos-f{aspect-ratio:auto;width:92%;height:56%}#portada .dos .rf{height:70%}#portada .dos .rf2{height:90%}}
+
+/* Trofeos con foto: vitrina en Comunidad, junto a cada campeón y en su póster */
+.trofeo-f{object-fit:contain}
+.vitrina{grid-column:1/-1;margin-top:clamp(28px,3vw,44px)}.vitrina ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.fama .vitrina li{margin:0;border:0;border-radius:var(--r);cursor:default;display:flex;gap:0;flex-direction:column;align-items:center;padding:28px 14px 22px;text-align:center;background:radial-gradient(ellipse 75% 48% at 50% 44%,#1f3fff66,transparent 75%),#050608}.vitrina img{width:auto;height:clamp(230px,24vw,360px);max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 22px #000a);transition:translate .35s var(--mov-entra)}
+.fama .vitrina li b{margin-top:18px;font-size:20px;font-weight:800;color:#fff}.fama .vitrina li span{margin-top:3px;font-size:16px;color:#c4c9da}@media(hover:hover){.vitrina li:hover img{translate:0 -8px}}
+#ficha .fi .fi-tr{position:absolute;inset:auto 14px 10px auto;width:auto;height:62%;object-fit:contain;filter:drop-shadow(0 10px 16px #000)}
+@media(max-width:720px){.vitrina ul{grid-template-columns:1fr 1fr;gap:8px}.fama .vitrina li{padding:20px 8px 16px}}
