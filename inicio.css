@@ -10,7 +10,7 @@ body:has(#portada:not([hidden])) header:not(.solido):not(.abierto){background:no
 .ini-h h1{font-size:clamp(38px,4.3vw,76px);margin:18px 0 22px}.ini-h h1 .az{display:block;color:#6b83ff}
 .ini-d{margin:0 0 30px;font-size:clamp(17px,1.35vw,21px);color:#d3d6e0;max-width:26em}
 .ip{position:relative;flex:1;min-width:0;padding:0;border:0;color:#fff;font:inherit;text-align:left;text-decoration:none;cursor:pointer;overflow:hidden;transform:skewX(-9deg);background:#0d1020;transition:flex .45s var(--mov-entra)}
-.ip img{position:absolute;top:3%;left:50%;height:100%;width:max(100%,72svh);max-width:none;translate:-50% 0;object-fit:cover;object-position:50% 35%;transform:skewX(9deg) scale(1.04);filter:brightness(.82) saturate(.8);transition:filter .3s}
+.ip img{position:absolute;top:3%;left:50%;height:100%;width:max(100%,72svh);max-width:none;translate:-50% 0;object-fit:contain;object-position:50% 50%;transform:skewX(9deg) scale(1);filter:brightness(.82) saturate(.8);transition:filter .3s}
 .ip::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050608f2 4%,#1f3fff3d 34%,transparent 62%)}
 .ip.rey{flex:2.3}.ip.rey img{object-position:50% 0;filter:brightness(1.18)}.ip.rey::after{box-shadow:inset 0 5px #f5c842}
 .ip:focus-visible{outline:0}.ip:focus-visible::after{box-shadow:inset 0 0 0 5px #f5c842}
