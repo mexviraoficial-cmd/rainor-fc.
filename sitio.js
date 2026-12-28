@@ -272,8 +272,7 @@ if (torneos) {
     $('[data-pd-l]').innerHTML = Array.from({ length: Math.min(L, 96) }, (_, i) => `<i style="--i:${i}"></i>`).join('');
     if (L !== 48) pd.querySelectorAll('[data-pd-48]').forEach(e => { e.hidden = true; });
     const elige = b => bs.forEach(x => { const s = x === b; x.setAttribute('aria-selected', s); x.tabIndex = s ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !s; });
-    bs.forEach((b, i) => { b.onclick = () => elige(b); b.onkeydown = e => { const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: bs.length - 1 }[e.key]; if (n == null) return; e.preventDefault(); const c = bs[(n + bs.length) % bs.length]; elige(c); c.focus(); }; });
-    $$('[data-pd-ir]').forEach(a => a.addEventListener('click', () => elige(bs[+a.dataset.pdIr]))); /* los botones de Inicio abren aquí el mismo dato */ }
+    bs.forEach((b, i) => { b.onclick = () => elige(b); b.onkeydown = e => { const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: bs.length - 1 }[e.key]; if (n == null) return; e.preventDefault(); const c = bs[(n + bs.length) % bs.length]; elige(c); c.focus(); }; }); }
   const hp = $('[data-hp-cuenta]'), hpE = $('[data-hp-eti]');
   if (hpE && t) hpE.innerHTML = `Torneo <span data-num>${esc(t.numero)}</span> · ${esc(t.entrada || 'Gratis')} · ${esc(t.lugares)} lugares`;
   if (t) { pon('[data-ini-lug]', t.lugares); pon('[data-ini-ent]', t.entrada || 'Gratis'); if (!(t.lugares % 4)) { pon('[data-ini-fmt]', `${t.lugares / 4} grupos de 4`); } }
