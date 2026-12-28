@@ -156,7 +156,10 @@ if (campeones?.length) {
   const FT = Object.fromEntries(campeones.filter(c => c.trofeo).map(c => [c.torneo, c.trofeo]));
   const copas = (j, t) => hayT ? `<span class="tr">${cuales(j).map(n => FT[n] ? `<img class="trofeo trofeo-f" src="${esc(FT[n])}" width="34" height="80" alt="${t ? `Trofeo del Torneo ${n}` : ''}" loading="lazy" decoding="async">` : TROFEOS.trofeo(n, t ? `Trofeo del Torneo ${n}` : '')).join('')}</span>` : '';
   const vit = C.filter(c => c.trofeo);
-  if (vit.length) fama.insertAdjacentHTML('beforeend', `<div class="vitrina"><p class="ceja">Trofeos de Rainor FC</p><ul>${vit.map(c => `<li><img src="${esc(c.trofeo)}" width="340" height="900" alt="Trofeo del Torneo ${c.torneo}" loading="lazy" decoding="async"><b>Torneo ${c.torneo}</b><span>${esc(c.jugador)}</span></li>`).join('')}</ul></div>`);
+  const trofeoLi = c => `<li><img src="${esc(c.trofeo)}" width="340" height="900" alt="Trofeo del Torneo ${c.torneo}" loading="lazy" decoding="async"><b>Torneo ${c.torneo}</b><span>${esc(c.jugador)}</span></li>`;
+  /* Vitrina: los 5 más recientes a la vista; los anteriores en un carrusel horizontal con flechas */
+  if (vit.length) fama.insertAdjacentHTML('beforeend', `<div class="vitrina"><p class="ceja">Trofeos de Rainor FC</p><ul>${vit.slice(0, 5).map(trofeoLi).join('')}</ul>${vit.length > 5 ? `<p class="vit-mas">Torneos anteriores</p><div class="vit-car"><button type="button" class="vit-p" data-vit="-1" aria-label="Ver trofeos anteriores">‹</button><ul class="vit-l">${vit.slice(5).map(trofeoLi).join('')}</ul><button type="button" class="vit-n" data-vit="1" aria-label="Ver más trofeos">›</button></div>` : ''}</div>`);
+  document.querySelectorAll('[data-vit]').forEach(b => b.onclick = () => { const l = b.closest('.vit-car').querySelector('.vit-l'); l.scrollBy({ left: +b.dataset.vit * l.clientWidth * .8, behavior: 'smooth' }); });
   filas.forEach((li, i) => { li.dataset.i = i; li.tabIndex = 0; li.querySelector(':scope>b').insertAdjacentHTML('beforebegin', copas(top[i][0], 1)); });
   /* Gráfica de pastel: una rebanada por torneo, juntas por campeón; al elegir un campeón (en la lista o en la gráfica) se resalta */
   const pastel = $('[data-pastel]');

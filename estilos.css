@@ -1281,3 +1281,13 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 .ba-n{background-image:linear-gradient(#050608b3,#050608e0),url(img/torneos-fondo.webp);background-size:cover;background-position:center}
 .ba-n dt,.ba-n dd{font-family:Gaming,Archivo,sans-serif;text-transform:uppercase}
 .ba-n dd{font-weight:700;letter-spacing:.02em}
+
+/* Vitrina: torneos anteriores en carrusel */
+.vitrina .vit-mas{margin:28px 0 0;font-family:Gaming,Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:#9aa3bd}
+.vitrina .vit-car{position:relative}
+.vitrina .vit-l{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;list-style:none;margin:16px 0 0;padding:0 0 8px}
+.vitrina .vit-l::-webkit-scrollbar{display:none}
+.vitrina .vit-l li{flex:0 0 calc((100% - 36px)/4);scroll-snap-align:start}
+.vitrina .vit-p,.vitrina .vit-n{position:absolute;top:45%;translate:0 -50%;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#050608e6;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.vitrina .vit-p{left:-10px}.vitrina .vit-n{right:-10px}
+@media(max-width:720px){.vitrina .vit-l li{flex-basis:calc((100% - 8px)/2)}}
