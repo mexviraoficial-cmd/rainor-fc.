@@ -1274,9 +1274,6 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 .fama .vitrina li b{margin-top:18px;font-size:20px;font-weight:800;color:#fff}.fama .vitrina li span{margin-top:3px;font-size:16px;color:#c4c9da}@media(hover:hover){.vitrina li:hover img{translate:0 -8px}}
 @media(max-width:1000px){.vitrina ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.vitrina ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vitrina li:first-child{grid-column:1/-1}.fama .vitrina li{padding:20px 8px 16px}}
-.ba-n{background-image:linear-gradient(#050608b3,#050608e0),url(img/torneos-fondo.webp);background-size:cover;background-position:center}
-.ba-n dt,.ba-n dd{font-family:Gaming,Archivo,sans-serif;text-transform:uppercase}
-.ba-n dd{font-weight:700;letter-spacing:.02em}
 
 /* Vitrina: una sola fila en carrusel */
 .vitrina.vit-car{min-width:0}
