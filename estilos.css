@@ -1278,3 +1278,6 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 #ficha .fi .fi-tr{position:absolute;inset:auto 14px 10px auto;width:auto;height:62%;object-fit:contain;filter:drop-shadow(0 10px 16px #000)}
 @media(max-width:1000px){.vitrina ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.vitrina ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vitrina li:first-child{grid-column:1/-1}.fama .vitrina li{padding:20px 8px 16px}}
+.ba-n{background-image:linear-gradient(#050608b3,#050608e0),url(img/torneos-fondo.webp);background-size:cover;background-position:center}
+.ba-n dt,.ba-n dd{font-family:Gaming,Archivo,sans-serif;text-transform:uppercase}
+.ba-n dd{font-weight:700;letter-spacing:.02em}
