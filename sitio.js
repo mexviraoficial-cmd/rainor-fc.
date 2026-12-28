@@ -111,6 +111,15 @@ if (campeones?.length) {
   };
   const ultimo = j => C.findIndex(c => c.jugador === j), colorDe = j => { const x = C[ultimo(j)].color; return /^#[0-9a-f]{6}$/i.test(x) ? x : '#4d6bff'; };
   const deTorneo = t => C.findIndex(c => c.torneo === t);
+  /* Torneos finalizados (en Torneos): trofeo, número y fecha aproximada; al tocar se abre la historia del trofeo con su campeón */
+  const finC = $('[data-fin]');
+  if (finC) {
+    const fch = f => new Date(f + 'T12:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }), VE = 6, lis = $('[data-fin-l]'), mb = $('[data-fin-mas]');
+    lis.innerHTML = C.map((c, i) => `<li class="fin-t${i >= VE ? ' fin-x' : ''}" style="--ac:${/^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#4d6bff'}">${c.trofeo ? `<img src="${esc(c.trofeo)}" width="340" height="900" alt="" loading="lazy" decoding="async">` : ''}<div><span class="fin-e">Finalizado</span><b>Torneo ${c.torneo}</b>${c.fin_aprox ? `<small>${fch(c.fin_aprox)}</small>` : ''}<small>${esc(c.jugadores)} jugadores</small></div><button type="button" class="fm-b" aria-haspopup="dialog" aria-label="Ver el Torneo ${c.torneo}, finalizado"></button></li>`).join('');
+    lis.querySelectorAll('.fm-b').forEach((b, i) => b.onclick = () => abre(i, 'trofeo'));
+    if (C.length > VE) { mb.hidden = false; const txt = mb.querySelector('span'), pon1 = ab => { finC.classList.toggle('todos', ab); mb.setAttribute('aria-expanded', ab); txt.textContent = ab ? 'Ver menos' : `Ver los ${C.length} torneos`; }; pon1(false); mb.onclick = () => { const ab = !finC.classList.contains('todos'); pon1(ab); if (!ab) finC.scrollIntoView({ block: 'start' }); }; }
+    finC.hidden = false;
+  }
   window.fichaCampeon = t => abre(deTorneo(t)); /* la usa portada/app.js */
   const abre = (i, m = 'campeon') => { n = i; modo = m; llena(); if (!d.open) d.showModal(); d.focus({ preventScroll: true }); d.scrollTop = 0; };
   $$('[data-i]').forEach(b => b.onclick = () => abre(+b.dataset.i));

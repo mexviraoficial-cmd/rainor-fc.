@@ -20,7 +20,8 @@
       "Estrella de cristal",
       "Columna transparente",
       "Línea dorada"
-    ]
+    ],
+    "fin_aprox": "2026-07-05"
   },
   {
     "torneo": 2,
@@ -43,7 +44,8 @@
       "Brazo plateado",
       "Brazo dorado",
       "Una sola pelota"
-    ]
+    ],
+    "fin_aprox": "2026-07-25"
   },
   {
     "torneo": 3,
@@ -66,7 +68,8 @@
       "Estrella dorada",
       "Columnas negras",
       "Filos de oro"
-    ]
+    ],
+    "fin_aprox": "2026-08-02"
   },
   {
     "torneo": 4,
@@ -89,7 +92,8 @@
       "Llama dorada",
       "Columna azul",
       "Cinta que sube"
-    ]
+    ],
+    "fin_aprox": "2026-08-06"
   },
   {
     "torneo": 5,
@@ -112,7 +116,8 @@
       "Cristal verde",
       "Estrella al centro",
       "Marco plateado"
-    ]
+    ],
+    "fin_aprox": "2026-08-08"
   },
   {
     "torneo": 6,
@@ -135,7 +140,8 @@
       "Arcos cruzados",
       "Esfera oscura",
       "Oro completo"
-    ]
+    ],
+    "fin_aprox": "2026-08-10"
   },
   {
     "torneo": 7,
@@ -158,7 +164,8 @@
       "Pelota dorada",
       "Anillo negro",
       "Base de cristal"
-    ]
+    ],
+    "fin_aprox": "2026-08-12"
   },
   {
     "torneo": 8,
@@ -181,7 +188,8 @@
       "Espiral turquesa",
       "Interior dorado",
       "Forma de ola"
-    ]
+    ],
+    "fin_aprox": "2026-08-14"
   },
   {
     "torneo": 9,
@@ -205,7 +213,8 @@
       "Cristal rosa",
       "Corte inclinado"
     ],
-    "portada": "img/portada-09.webp"
+    "portada": "img/portada-09.webp",
+    "fin_aprox": "2026-08-16"
   },
   {
     "torneo": 10,
@@ -229,7 +238,8 @@
       "Cinta de cobre",
       "Base negra"
     ],
-    "portada": "img/portada-10.webp"
+    "portada": "img/portada-10.webp",
+    "fin_aprox": "2026-08-29"
   },
   {
     "torneo": 11,
@@ -252,7 +262,8 @@
       "Torres moradas",
       "Estrellas afiladas",
       "Toques dorados"
-    ]
+    ],
+    "fin_aprox": "2026-09-02"
   },
   {
     "torneo": 12,
@@ -275,7 +286,8 @@
       "Velas blancas",
       "Filos azules",
       "Esfera dorada"
-    ]
+    ],
+    "fin_aprox": "2026-09-29"
   },
   {
     "torneo": 13,
@@ -299,7 +311,8 @@
       "Cintas plateadas",
       "Giro completo"
     ],
-    "portada": "img/portada-13.webp"
+    "portada": "img/portada-13.webp",
+    "fin_aprox": "2026-10-31"
   },
   {
     "torneo": 14,
@@ -323,7 +336,8 @@
       "Torres moradas",
       "Estrellas alrededor"
     ],
-    "portada": "img/portada-14.webp"
+    "portada": "img/portada-14.webp",
+    "fin_aprox": "2026-11-04"
   },
   {
     "torneo": 15,
@@ -347,6 +361,7 @@
       "Cinta dorada",
       "Columna azul"
     ],
-    "portada": "img/portada-15.webp"
+    "portada": "img/portada-15.webp",
+    "fin_aprox": "2026-12-01"
   }
 ]
