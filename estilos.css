@@ -1417,3 +1417,11 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 .fin .mas{margin-top:18px}
 @media(max-width:1000px){.fin ul{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.fin ul{grid-template-columns:1fr}.fin-t{padding:12px 18px}.fin-t img{height:104px;width:48px}}
+/* Créditos de fotos plegados: se abren solo al tocarlos */
+footer details.cred-d{grid-column:1/-1;order:9;margin-top:-22px;padding:0;border:0;background:none;box-shadow:none}
+footer .cred-d>summary{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0;cursor:pointer;list-style:none;font-size:12px;font-weight:500;color:var(--suave);text-decoration:underline;text-underline-offset:3px}
+footer .cred-d>summary::-webkit-details-marker{display:none}
+footer .cred-d>summary::before,footer .cred-d>summary::after{content:none;display:none}
+footer .cred-d>summary:hover{color:#fff}footer .cred-d>summary:focus-visible{outline:2px solid #8b9bff;outline-offset:3px;border-radius:4px}
+footer .cred-d>.creditos{max-width:none;margin:4px 0 0;padding:0 64px 0 0;font-size:11px}
+@media(max-width:720px){.legal{font-size:11px;line-height:1.45}}
