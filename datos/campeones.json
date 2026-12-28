@@ -6,14 +6,15 @@
     "ilustracion": "img/campeon-01.webp",
     "trofeo": "img/trofeos/torneo-1.webp",
     "color": "#e9c46a",
-    "historia": "Con él empezó todo. 48 jugadores entraron al primer torneo de Rainor FC sin saber qué esperar, y dzlxn se quedó con la copa. Es el primer nombre de la lista y ese lugar ya nadie se lo quita.",
+    "historia": "Cuando nadie sabía cómo iba a salir esto, dzlxn se metió entre 48 jugadores y se llevó el primer torneo de Rainor FC, así que todos los campeones que siguen vienen detrás de él",
     "estilo": [
       "Pionero",
       "Valiente",
       "Primer campeón"
     ],
-    "trofeo_nombre": "La Primera Estrella",
-    "trofeo_historia": "Una columna de cristal que sube directo hasta una estrella. Representa el comienzo: Rainor FC era apenas una idea y alguien tenía que llegar primero hasta arriba. La línea dorada es el camino que abrió para todos."
+    "trofeo_nombre": "Copa Origen",
+    "trofeo_historia": "La estrella va hasta arriba de una columna de cristal porque así se sentía ganar el primero, como llegar a un lugar donde no había nadie, y la línea dorada marca el camino para los que vinieron después",
+    "apodo": "El primero"
   },
   {
     "torneo": 2,
@@ -22,14 +23,15 @@
     "ilustracion": "img/campeon-02.webp",
     "trofeo": "img/trofeos/torneo-2.webp",
     "color": "#f2b84b",
-    "historia": "El segundo torneo ya venía con presión: todos querían repetir lo que hizo el primer campeón. Ney.10 jugó suelto, con confianza y con la pelota en los pies hasta levantar el trofeo.",
+    "historia": "Ney.10 juega como si estuviera en la calle con sus amigos, la pide, encara y se inventa algo, y con eso le alcanzó para quedarse con la segunda copa",
     "estilo": [
       "Creativo",
       "Desequilibrante",
       "Sin miedo"
     ],
-    "trofeo_nombre": "El Abrazo",
-    "trofeo_historia": "Dos brazos, uno plateado y uno dorado, sostienen la misma pelota. Significa que aquí se compite en serio, pero lo que nos une es el juego. Rivales durante el partido, comunidad después."
+    "trofeo_nombre": "Copa Rivales",
+    "trofeo_historia": "El brazo plateado y el dorado cargan la misma pelota, igual que dos rivales que se dan con todo en el partido y luego siguen platicando en el Discord",
+    "apodo": "El mago"
   },
   {
     "torneo": 3,
@@ -38,14 +40,15 @@
     "ilustracion": "img/campeon-03.webp",
     "trofeo": "img/trofeos/torneo-3.webp",
     "color": "#ffd166",
-    "historia": "No hay camino fácil entre 48 jugadores. mamilaf.c se lo tomó partido por partido, peleó cada balón y terminó con la estrella dorada en las manos.",
+    "historia": "mamilaf.c es de los que te complican el partido hasta el último minuto porque nunca da una pelota por perdida, y a puro aguante se ganó el Torneo 3",
     "estilo": [
       "Luchador",
       "Constante",
       "Gran corazón"
     ],
-    "trofeo_nombre": "La Estrella Negra",
-    "trofeo_historia": "Tres columnas oscuras levantan una estrella dorada. Habla de los que ganan sin hacer ruido: cuando todo se pone difícil, es cuando más se nota quién brilla."
+    "trofeo_nombre": "Copa Estrella Negra",
+    "trofeo_historia": "Es negra casi por completo para que la estrella dorada se vea desde lejos, como el jugador que nadie traía en la mira y terminó ganando",
+    "apodo": "El guerrero"
   },
   {
     "torneo": 4,
@@ -54,14 +57,15 @@
     "ilustracion": "img/campeon-04.webp",
     "trofeo": "img/trofeos/torneo-4.webp",
     "color": "#ff9f43",
-    "historia": "El trofeo del cuarto torneo es una llama y le queda bien. JosuElGosu salió encendido, no bajó el ritmo y se ganó su lugar entre los campeones.",
+    "historia": "JosuElGosu entró prendido desde el primer partido y ya nadie lo pudo bajar, por eso le quedó tan bien un trofeo con forma de fuego",
     "estilo": [
       "Intenso",
       "Ofensivo",
       "Imparable"
     ],
-    "trofeo_nombre": "La Llama",
-    "trofeo_historia": "Un fuego dorado sobre una columna azul. Representa las ganas de jugar, esas que no se apagan aunque vayas perdiendo. El azul de Rainor FC sostiene la llama y el campeón la mantiene viva."
+    "trofeo_nombre": "Copa Fuego Azul",
+    "trofeo_historia": "La llama son las ganas de seguir aunque vayas perdiendo, y está parada sobre el azul de Rainor FC porque aquí fue donde se prendió",
+    "apodo": "La máquina"
   },
   {
     "torneo": 5,
@@ -70,14 +74,15 @@
     "ilustracion": "img/campeon-05.webp",
     "trofeo": "img/trofeos/torneo-5.webp",
     "color": "#2fc58a",
-    "historia": "Tres letras le bastaron para que todos lo ubicaran. Rtg jugó ordenado, cuidó cada detalle y se llevó la copa verde del quinto torneo.",
+    "historia": "Rtg piensa la jugada antes de que le llegue el balón, juega simple, casi no se equivoca y así fue dejando rivales hasta quedarse con el Torneo 5",
     "estilo": [
       "Táctico",
       "Ordenado",
       "Preciso"
     ],
-    "trofeo_nombre": "El Escudo",
-    "trofeo_historia": "Paneles verdes como la cancha y una estrella al centro, protegida por todos lados. Significa defender lo tuyo: ganar también es saber cuidar lo que ya lograste."
+    "trofeo_nombre": "Copa Esmeralda",
+    "trofeo_historia": "Verde como la cancha y con la estrella bien guardada en medio, para el que sabe meter gol pero también sabe cuidar el marcador",
+    "apodo": "El cerebro"
   },
   {
     "torneo": 6,
@@ -86,14 +91,15 @@
     "ilustracion": "img/campeon-06.webp",
     "trofeo": "img/trofeos/torneo-6.webp",
     "color": "#f0b93a",
-    "historia": "Paciencia y buena lectura del juego. Aczin231x supo cuándo esperar y cuándo atacar, y así se quedó con el sexto torneo entre 48 jugadores.",
+    "historia": "Aczin231x no se desespera, te deja creer que vas bien y cuando te descuidas ya te ganó, y eso mismo hizo para llevarse el Torneo 6",
     "estilo": [
       "Inteligente",
       "Paciente",
       "Buen lector"
     ],
-    "trofeo_nombre": "El Nudo",
-    "trofeo_historia": "Dos arcos dorados se cruzan y guardan una esfera de cristal. Representa el equilibrio entre atacar y defender. El que encuentra ese punto exacto se queda con la copa."
+    "trofeo_nombre": "Copa Doble Filo",
+    "trofeo_historia": "Los dos arcos se cruzan, uno ataca y el otro defiende, y la esfera que cuidan en medio es el partido que no puedes soltar",
+    "apodo": "El estratega"
   },
   {
     "torneo": 7,
@@ -102,14 +108,15 @@
     "ilustracion": "img/campeon-07.webp",
     "trofeo": "img/trofeos/torneo-7.webp",
     "color": "#e0a83c",
-    "historia": "Su nombre es una cara seria y así compitió: sin hablar de más y sin distraerse. Al final, el que levantó el trofeo del séptimo torneo fue (-_-).",
+    "historia": "No dice mucho y con ese nombre tampoco hace falta, (-_-) llegó con cara de pocos amigos, jugó lo suyo y se fue con la copa",
     "estilo": [
       "Cabeza fría",
       "Concentrado",
       "Silencioso"
     ],
-    "trofeo_nombre": "El Planeta",
-    "trofeo_historia": "Una pelota dorada con su propio anillo, como un planeta. Dice algo simple: durante el torneo todo gira alrededor del fútbol. El campeón es el que se queda en el centro."
+    "trofeo_nombre": "Copa Saturno",
+    "trofeo_historia": "Una pelota dorada con su anillo, porque los días de torneo todo da vueltas alrededor del fútbol y el campeón se queda en el centro",
+    "apodo": "El callado"
   },
   {
     "torneo": 8,
@@ -118,14 +125,15 @@
     "ilustracion": "img/campeon-08.webp",
     "trofeo": "img/trofeos/torneo-8.webp",
     "color": "#22c3cf",
-    "historia": "el31cho07 entendió que un torneo se gana con esfuerzo de principio a fin. Corrió, insistió y se quedó con uno de los trofeos más bonitos de la vitrina.",
+    "historia": "el31cho07 corre todo el partido como si fuera la final, y cuando los demás ya andaban cansados él todavía tenía para uno más",
     "estilo": [
       "Trabajador",
       "Persistente",
       "Gran jugador"
     ],
-    "trofeo_nombre": "La Ola",
-    "trofeo_historia": "Una copa turquesa que sube girando como el mar. Representa el ritmo: los partidos cambian de un momento a otro y gana quien sabe aprovechar la ola cuando llega."
+    "trofeo_nombre": "Copa Marea",
+    "trofeo_historia": "Sube dando vueltas como una ola, y el que ha jugado un torneo sabe que así son los partidos, un rato te llevan y al otro te toca llevarlos a ti",
+    "apodo": "El motor"
   },
   {
     "torneo": 9,
@@ -134,14 +142,15 @@
     "ilustracion": "img/campeon-09.webp",
     "trofeo": "img/trofeos/torneo-9.webp",
     "color": "#ff4fa3",
-    "historia": "Estilo y carácter. cary.D disfrutó cada partido, no se achicó ante nadie y puso su nombre en el noveno torneo.",
+    "historia": "A cary.D le gusta arriesgar y se nota, prefiere intentar la jugada difícil que quedarse con las ganas, y en el Torneo 9 le salió redondo",
     "estilo": [
       "Con estilo",
       "Atrevido",
       "Competitivo"
     ],
-    "trofeo_nombre": "La Estrella Fugaz",
-    "trofeo_historia": "Una estrella plateada en la punta de un diseño rosa que corta el aire. Habla de esos momentos que duran un segundo y deciden todo. Hay que estar listo para atraparlos."
+    "trofeo_nombre": "Copa Fugaz",
+    "trofeo_historia": "La estrella va en la punta como si estuviera cayendo, por esas jugadas que duran un segundo y te cambian todo el torneo",
+    "apodo": "El atrevido"
   },
   {
     "torneo": 10,
@@ -150,14 +159,15 @@
     "ilustracion": "img/campeon-10.webp",
     "trofeo": "img/trofeos/torneo-10.webp",
     "color": "#e8956b",
-    "historia": "El décimo torneo pedía un campeón a la altura. manti09 respondió con garra, buen fútbol y mucha hambre de ganar.",
+    "historia": "manti09 trae el gol en la cabeza, si le dejas un espacio te lo cobra, y así fue como se quedó con el Torneo 10",
     "estilo": [
-      "Goleador de alma",
+      "Goleador",
       "Con garra",
       "Decidido"
     ],
-    "trofeo_nombre": "Los Lazos",
-    "trofeo_historia": "Cintas de plata y cobre que se entrelazan hasta arriba. Se entregó en el torneo número 10 y representa a la comunidad: cada torneo es un hilo más y juntos hacen algo fuerte."
+    "trofeo_nombre": "Copa Diez",
+    "trofeo_historia": "Para llegar a diez torneos hizo falta mucha gente, y por eso las cintas de plata y cobre se van abrazando hasta arriba",
+    "apodo": "El matador"
   },
   {
     "torneo": 11,
@@ -166,14 +176,15 @@
     "ilustracion": "img/campeon-11.webp",
     "trofeo": "img/trofeos/torneo-11.webp",
     "color": "#9a6bff",
-    "historia": "Aquí empezó su historia. 14 〆 D O U E ツ se midió con 48 jugadores, jugó con personalidad y ganó su primer título. No sería el último.",
+    "historia": "Jeremy en Discord y DOUE en la cancha, en el Torneo 11 se presentó con todos ganando la primera de sus dos copas",
     "estilo": [
       "Rápido",
       "Con personalidad",
       "Talentoso"
     ],
-    "trofeo_nombre": "Las Puntas",
-    "trofeo_historia": "Estrellas y puntas moradas que apuntan en todas direcciones. Significa ambición: no hay un solo camino para ganar, pero todos van hacia arriba."
+    "trofeo_nombre": "Copa Galaxia",
+    "trofeo_historia": "Está llena de puntas y estrellas como un cielo morado, para recordar que siempre hay otra copa más arriba que todavía no tienes",
+    "apodo": "El capitán"
   },
   {
     "torneo": 12,
@@ -182,14 +193,15 @@
     "ilustracion": "img/campeon-12.webp",
     "trofeo": "img/trofeos/torneo-12.webp",
     "color": "#4d8dff",
-    "historia": "El primer golpe de Katsu_rx. Se plantó firme, no regaló nada y levantó el trofeo del Torneo 12. Todavía le quedaba cuerda para más.",
+    "historia": "Pasar a Katsu_rx cuesta un montón, defiende bien, sale jugando con calma y así ganó el Torneo 12, que apenas era el primero",
     "estilo": [
       "Firme",
       "Táctico",
       "Seguro"
     ],
-    "trofeo_nombre": "Las Velas",
-    "trofeo_historia": "Velas blancas y azules empujan una esfera dorada hacia lo alto. Representa avanzar aunque el viento cambie. El que no se detiene es el que llega."
+    "trofeo_nombre": "Copa Viento Azul",
+    "trofeo_historia": "Las velas blancas y azules empujan la esfera dorada hacia arriba, como cuando el equipo agarra vuelo y ya no hay quien lo pare",
+    "apodo": "El muro"
   },
   {
     "torneo": 13,
@@ -199,14 +211,14 @@
     "apodo": "El capitán",
     "trofeo": "img/trofeos/torneo-13.webp",
     "color": "#ff7a2f",
-    "historia": "Le dicen El capitán y aquí se entiende por qué. Dos torneos después de su primera copa, volvió, se echó el juego encima y ganó otra vez.",
+    "historia": "Ya había ganado el 11 y todos lo tenían en la mira, pero El capitán volvió dos torneos después y se llevó también el 13",
     "estilo": [
       "Líder",
       "Bicampeón",
       "Gran jugador"
     ],
-    "trofeo_nombre": "El Torbellino",
-    "trofeo_historia": "Metal naranja y plateado que gira sobre sí mismo. Habla de los torneos intensos, donde todo se mueve rápido. El campeón es quien se mantiene de pie en medio del torbellino."
+    "trofeo_nombre": "Copa Huracán",
+    "trofeo_historia": "El naranja y el plateado giran tan apretados que parece que se mueve, igual que un torneo donde en un rato pasas de ir ganando a estar sufriendo"
   },
   {
     "torneo": 14,
@@ -216,30 +228,30 @@
     "apodo": "El rayo",
     "trofeo": "img/trofeos/torneo-14.webp",
     "color": "#8f6bff",
-    "historia": "Le dicen El rayo. brayanlmbp llegó con velocidad, atacó cada espacio y se llevó la corona del Torneo 14 entre 48 jugadores.",
+    "historia": "Cuando brayanlmbp arranca ya es tarde para alcanzarlo, y a esa velocidad se llevó el Torneo 14 y la corona que venía con él",
     "estilo": [
       "Veloz",
       "Explosivo",
       "Letal"
     ],
-    "trofeo_nombre": "La Corona",
-    "trofeo_historia": "Una corona dorada sobre torres moradas. Es el trofeo más directo de todos: durante ese torneo hubo un solo rey. Las estrellas alrededor recuerdan que muchos quieren quitársela."
+    "trofeo_nombre": "Copa Corona",
+    "trofeo_historia": "Trae una corona dorada hasta arriba y estrellas alrededor, que son todos los que van a querer quitársela al rey en el siguiente torneo"
   },
   {
     "torneo": 15,
     "jugador": "Katsu_rx",
     "jugadores": 28,
     "ilustracion": "img/campeon-15.webp",
-    "apodo": "El central",
+    "apodo": "El muro",
     "trofeo": "img/trofeos/torneo-15.webp",
     "color": "#4d6bff",
-    "historia": "Ya sabía lo que era ganar y quiso más. El central volvió con la cabeza fría, bien parado y sin desesperarse, y levantó su segundo título de Rainor FC.",
+    "historia": "Katsu_rx volvió por otra, ganó el Torneo 15 entre 28 jugadores y ya tiene dos copas, así que el que quiera quitarle el lugar va a tener que pasar por él",
     "estilo": [
       "Táctico",
       "Bicampeón",
       "Firme atrás"
     ],
-    "trofeo_nombre": "La Luna",
-    "trofeo_historia": "Una cinta dorada sube por la columna azul hasta una luna que abraza la cima. Representa las noches de torneo y a los que se quedan hasta el final por un título más."
+    "trofeo_nombre": "Copa Media Luna",
+    "trofeo_historia": "La cinta dorada va subiendo hasta llegar a la luna, por esas noches en las que dices una más y se te hace tarde jugando"
   }
 ]
