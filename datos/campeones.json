@@ -11,7 +11,9 @@
       "Pionero",
       "Valiente",
       "Primer campeón"
-    ]
+    ],
+    "trofeo_nombre": "La Primera Estrella",
+    "trofeo_historia": "Una columna de cristal que sube directo hasta una estrella. Representa el comienzo: Rainor FC era apenas una idea y alguien tenía que llegar primero hasta arriba. La línea dorada es el camino que abrió para todos."
   },
   {
     "torneo": 2,
@@ -25,21 +27,25 @@
       "Creativo",
       "Desequilibrante",
       "Sin miedo"
-    ]
+    ],
+    "trofeo_nombre": "El Abrazo",
+    "trofeo_historia": "Dos brazos, uno plateado y uno dorado, sostienen la misma pelota. Significa que aquí se compite en serio, pero lo que nos une es el juego. Rivales durante el partido, comunidad después."
   },
   {
     "torneo": 3,
-    "jugador": "mamamilaF.C.",
+    "jugador": "mamilaf.c",
     "jugadores": 48,
     "ilustracion": "img/campeon-03.webp",
     "trofeo": "img/trofeos/torneo-3.webp",
     "color": "#ffd166",
-    "historia": "No hay camino fácil entre 48 jugadores. mamamilaF.C. se lo tomó partido por partido, peleó cada balón y terminó con la estrella dorada en las manos.",
+    "historia": "No hay camino fácil entre 48 jugadores. mamilaf.c se lo tomó partido por partido, peleó cada balón y terminó con la estrella dorada en las manos.",
     "estilo": [
       "Luchador",
       "Constante",
       "Gran corazón"
-    ]
+    ],
+    "trofeo_nombre": "La Estrella Negra",
+    "trofeo_historia": "Tres columnas oscuras levantan una estrella dorada. Habla de los que ganan sin hacer ruido: cuando todo se pone difícil, es cuando más se nota quién brilla."
   },
   {
     "torneo": 4,
@@ -53,7 +59,9 @@
       "Intenso",
       "Ofensivo",
       "Imparable"
-    ]
+    ],
+    "trofeo_nombre": "La Llama",
+    "trofeo_historia": "Un fuego dorado sobre una columna azul. Representa las ganas de jugar, esas que no se apagan aunque vayas perdiendo. El azul de Rainor FC sostiene la llama y el campeón la mantiene viva."
   },
   {
     "torneo": 5,
@@ -67,7 +75,9 @@
       "Táctico",
       "Ordenado",
       "Preciso"
-    ]
+    ],
+    "trofeo_nombre": "El Escudo",
+    "trofeo_historia": "Paneles verdes como la cancha y una estrella al centro, protegida por todos lados. Significa defender lo tuyo: ganar también es saber cuidar lo que ya lograste."
   },
   {
     "torneo": 6,
@@ -81,7 +91,9 @@
       "Inteligente",
       "Paciente",
       "Buen lector"
-    ]
+    ],
+    "trofeo_nombre": "El Nudo",
+    "trofeo_historia": "Dos arcos dorados se cruzan y guardan una esfera de cristal. Representa el equilibrio entre atacar y defender. El que encuentra ese punto exacto se queda con la copa."
   },
   {
     "torneo": 7,
@@ -95,7 +107,9 @@
       "Cabeza fría",
       "Concentrado",
       "Silencioso"
-    ]
+    ],
+    "trofeo_nombre": "El Planeta",
+    "trofeo_historia": "Una pelota dorada con su propio anillo, como un planeta. Dice algo simple: durante el torneo todo gira alrededor del fútbol. El campeón es el que se queda en el centro."
   },
   {
     "torneo": 8,
@@ -109,7 +123,9 @@
       "Trabajador",
       "Persistente",
       "Gran jugador"
-    ]
+    ],
+    "trofeo_nombre": "La Ola",
+    "trofeo_historia": "Una copa turquesa que sube girando como el mar. Representa el ritmo: los partidos cambian de un momento a otro y gana quien sabe aprovechar la ola cuando llega."
   },
   {
     "torneo": 9,
@@ -123,7 +139,9 @@
       "Con estilo",
       "Atrevido",
       "Competitivo"
-    ]
+    ],
+    "trofeo_nombre": "La Estrella Fugaz",
+    "trofeo_historia": "Una estrella plateada en la punta de un diseño rosa que corta el aire. Habla de esos momentos que duran un segundo y deciden todo. Hay que estar listo para atraparlos."
   },
   {
     "torneo": 10,
@@ -137,7 +155,9 @@
       "Goleador de alma",
       "Con garra",
       "Decidido"
-    ]
+    ],
+    "trofeo_nombre": "Los Lazos",
+    "trofeo_historia": "Cintas de plata y cobre que se entrelazan hasta arriba. Se entregó en el torneo número 10 y representa a la comunidad: cada torneo es un hilo más y juntos hacen algo fuerte."
   },
   {
     "torneo": 11,
@@ -151,7 +171,9 @@
       "Rápido",
       "Con personalidad",
       "Talentoso"
-    ]
+    ],
+    "trofeo_nombre": "Las Puntas",
+    "trofeo_historia": "Estrellas y puntas moradas que apuntan en todas direcciones. Significa ambición: no hay un solo camino para ganar, pero todos van hacia arriba."
   },
   {
     "torneo": 12,
@@ -165,7 +187,9 @@
       "Firme",
       "Táctico",
       "Seguro"
-    ]
+    ],
+    "trofeo_nombre": "Las Velas",
+    "trofeo_historia": "Velas blancas y azules empujan una esfera dorada hacia lo alto. Representa avanzar aunque el viento cambie. El que no se detiene es el que llega."
   },
   {
     "torneo": 13,
@@ -180,7 +204,9 @@
       "Líder",
       "Bicampeón",
       "Gran jugador"
-    ]
+    ],
+    "trofeo_nombre": "El Torbellino",
+    "trofeo_historia": "Metal naranja y plateado que gira sobre sí mismo. Habla de los torneos intensos, donde todo se mueve rápido. El campeón es quien se mantiene de pie en medio del torbellino."
   },
   {
     "torneo": 14,
@@ -195,7 +221,9 @@
       "Veloz",
       "Explosivo",
       "Letal"
-    ]
+    ],
+    "trofeo_nombre": "La Corona",
+    "trofeo_historia": "Una corona dorada sobre torres moradas. Es el trofeo más directo de todos: durante ese torneo hubo un solo rey. Las estrellas alrededor recuerdan que muchos quieren quitársela."
   },
   {
     "torneo": 15,
@@ -210,6 +238,8 @@
       "Táctico",
       "Bicampeón",
       "Firme atrás"
-    ]
+    ],
+    "trofeo_nombre": "La Luna",
+    "trofeo_historia": "Una cinta dorada sube por la columna azul hasta una luna que abraza la cima. Representa las noches de torneo y a los que se quedan hasta el final por un título más."
   }
 ]

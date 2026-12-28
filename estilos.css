@@ -1332,3 +1332,15 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 @media(hover:hover){.fc-p:hover{box-shadow:0 0 0 2px var(--ac),0 16px 38px -12px var(--ac)}}
 #ficha:focus{outline:none}
 @media(max-width:720px){.fc-p::after{background:linear-gradient(to top,color-mix(in srgb,var(--ac) 38%,#050608) 0,#050608e0 38%,#050608a6 62%,transparent 86%)}.fc-riel{grid-auto-columns:56%}}
+/* Historia de cada trofeo: la tarjeta se toca y abre la ficha en modo trofeo */
+.fama .vitrina li{position:relative}
+.vitrina li em{margin-top:10px;font-style:normal;font-size:15px;font-weight:800;color:color-mix(in srgb,var(--ac) 62%,#fff)}
+.vt-b{margin-top:8px;font-size:14px;font-weight:800;color:#fff;text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:4px}
+.vt-b::after{content:"";position:absolute;inset:0;border-radius:var(--r);transition:box-shadow .25s}
+.vt-b:focus-visible{outline:none}.vt-b:focus-visible::after{box-shadow:inset 0 0 0 3px #fff}
+@media(hover:hover){.vitrina li:hover .vt-b::after{box-shadow:inset 0 0 0 2px var(--ac)}}
+.fx-tb{flex:none;cursor:pointer}@media(hover:hover){.fx-tb:hover img{scale:1.06}}.fx-tb img{transition:scale .25s var(--ease)}
+#ficha.es-trofeo .fi{background:radial-gradient(ellipse 70% 55% at 50% 48%,color-mix(in srgb,var(--ac) 55%,transparent),transparent 75%),#050608}
+#ficha .fi .fi-t{inset:6% 0;height:88%;object-fit:contain;object-position:50% 50%;filter:drop-shadow(0 20px 30px #000)}
+#ficha.es-trofeo .fx-ap{margin-top:12px}#ficha.es-trofeo .fx-h{margin-top:8px;font-size:18px}
+.anim #ficha.cambia .fi .fi-t{animation:ficha-t .8s var(--ease)}
