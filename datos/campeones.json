@@ -14,7 +14,8 @@
     ],
     "trofeo_nombre": "Copa Origen",
     "trofeo_historia": "La estrella va hasta arriba de una columna de cristal porque así se sentía ganar el primero, como llegar a un lugar donde no había nadie, y la línea dorada marca el camino para los que vinieron después",
-    "apodo": "El primero"
+    "apodo": "El primero",
+    "avatar": "img/av/campeon-01.webp"
   },
   {
     "torneo": 2,
@@ -31,7 +32,8 @@
     ],
     "trofeo_nombre": "Copa Rivales",
     "trofeo_historia": "El brazo plateado y el dorado cargan la misma pelota, igual que dos rivales que se dan con todo en el partido y luego siguen platicando en el Discord",
-    "apodo": "El mago"
+    "apodo": "El mago",
+    "avatar": "img/av/campeon-02.webp"
   },
   {
     "torneo": 3,
@@ -48,7 +50,8 @@
     ],
     "trofeo_nombre": "Copa Estrella Negra",
     "trofeo_historia": "Es negra casi por completo para que la estrella dorada se vea desde lejos, como el jugador que nadie traía en la mira y terminó ganando",
-    "apodo": "El guerrero"
+    "apodo": "El guerrero",
+    "avatar": "img/av/campeon-03.webp"
   },
   {
     "torneo": 4,
@@ -65,7 +68,8 @@
     ],
     "trofeo_nombre": "Copa Fuego Azul",
     "trofeo_historia": "La llama son las ganas de seguir aunque vayas perdiendo, y está parada sobre el azul de Rainor FC porque aquí fue donde se prendió",
-    "apodo": "La máquina"
+    "apodo": "La máquina",
+    "avatar": "img/av/campeon-04.webp"
   },
   {
     "torneo": 5,
@@ -82,7 +86,8 @@
     ],
     "trofeo_nombre": "Copa Esmeralda",
     "trofeo_historia": "Verde como la cancha y con la estrella bien guardada en medio, para el que sabe meter gol pero también sabe cuidar el marcador",
-    "apodo": "El cerebro"
+    "apodo": "El cerebro",
+    "avatar": "img/av/campeon-05.webp"
   },
   {
     "torneo": 6,
@@ -99,7 +104,8 @@
     ],
     "trofeo_nombre": "Copa Doble Filo",
     "trofeo_historia": "Los dos arcos se cruzan, uno ataca y el otro defiende, y la esfera que cuidan en medio es el partido que no puedes soltar",
-    "apodo": "El estratega"
+    "apodo": "El estratega",
+    "avatar": "img/av/campeon-06.webp"
   },
   {
     "torneo": 7,
@@ -116,7 +122,8 @@
     ],
     "trofeo_nombre": "Copa Saturno",
     "trofeo_historia": "Una pelota dorada con su anillo, porque los días de torneo todo da vueltas alrededor del fútbol y el campeón se queda en el centro",
-    "apodo": "El callado"
+    "apodo": "El callado",
+    "avatar": "img/av/campeon-07.webp"
   },
   {
     "torneo": 8,
@@ -133,7 +140,8 @@
     ],
     "trofeo_nombre": "Copa Marea",
     "trofeo_historia": "Sube dando vueltas como una ola, y el que ha jugado un torneo sabe que así son los partidos, un rato te llevan y al otro te toca llevarlos a ti",
-    "apodo": "El motor"
+    "apodo": "El motor",
+    "avatar": "img/av/campeon-08.webp"
   },
   {
     "torneo": 9,
@@ -150,7 +158,8 @@
     ],
     "trofeo_nombre": "Copa Fugaz",
     "trofeo_historia": "La estrella va en la punta como si estuviera cayendo, por esas jugadas que duran un segundo y te cambian todo el torneo",
-    "apodo": "El atrevido"
+    "apodo": "El atrevido",
+    "avatar": "img/av/campeon-09.webp"
   },
   {
     "torneo": 10,
@@ -167,7 +176,8 @@
     ],
     "trofeo_nombre": "Copa Diez",
     "trofeo_historia": "Para llegar a diez torneos hizo falta mucha gente, y por eso las cintas de plata y cobre se van abrazando hasta arriba",
-    "apodo": "El matador"
+    "apodo": "El matador",
+    "avatar": "img/av/campeon-10.webp"
   },
   {
     "torneo": 11,
@@ -184,7 +194,8 @@
     ],
     "trofeo_nombre": "Copa Galaxia",
     "trofeo_historia": "Está llena de puntas y estrellas como un cielo morado, para recordar que siempre hay otra copa más arriba que todavía no tienes",
-    "apodo": "El capitán"
+    "apodo": "El capitán",
+    "avatar": "img/av/campeon-11.webp"
   },
   {
     "torneo": 12,
@@ -201,7 +212,8 @@
     ],
     "trofeo_nombre": "Copa Viento Azul",
     "trofeo_historia": "Las velas blancas y azules empujan la esfera dorada hacia arriba, como cuando el equipo agarra vuelo y ya no hay quien lo pare",
-    "apodo": "El muro"
+    "apodo": "El muro",
+    "avatar": "img/av/campeon-12.webp"
   },
   {
     "torneo": 13,
@@ -218,7 +230,8 @@
       "Gran jugador"
     ],
     "trofeo_nombre": "Copa Huracán",
-    "trofeo_historia": "El naranja y el plateado giran tan apretados que parece que se mueve, igual que un torneo donde en un rato pasas de ir ganando a estar sufriendo"
+    "trofeo_historia": "El naranja y el plateado giran tan apretados que parece que se mueve, igual que un torneo donde en un rato pasas de ir ganando a estar sufriendo",
+    "avatar": "img/av/campeon-13-v3.webp"
   },
   {
     "torneo": 14,
@@ -235,7 +248,8 @@
       "Letal"
     ],
     "trofeo_nombre": "Copa Corona",
-    "trofeo_historia": "Trae una corona dorada hasta arriba y estrellas alrededor, que son todos los que van a querer quitársela al rey en el siguiente torneo"
+    "trofeo_historia": "Trae una corona dorada hasta arriba y estrellas alrededor, que son todos los que van a querer quitársela al rey en el siguiente torneo",
+    "avatar": "img/av/campeon-14-brayan.webp"
   },
   {
     "torneo": 15,
@@ -252,6 +266,7 @@
       "Firme atrás"
     ],
     "trofeo_nombre": "Copa Media Luna",
-    "trofeo_historia": "La cinta dorada va subiendo hasta llegar a la luna, por esas noches en las que dices una más y se te hace tarde jugando"
+    "trofeo_historia": "La cinta dorada va subiendo hasta llegar a la luna, por esas noches en las que dices una más y se te hace tarde jugando",
+    "avatar": "img/av/campeon-15.webp"
   }
 ]
