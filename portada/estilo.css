@@ -353,3 +353,15 @@ html{overflow-x:clip}
 .esp-com.ini-full .e-roster{margin:0;border-radius:0;padding-inline:clamp(18px,5vw,90px)}
 .lu-ver{margin-top:10px;padding:9px 20px;border-radius:99px;background:var(--am);color:#08134f;font-size:15px;font-weight:800;text-align:center;transition:background .2s}
 .lu-ver:hover{background:#fff}
+/* Título con el aspecto de los pósters: condensada inclinada, tinta gastada, papel rasgado y rayón */
+.esp-com .tt{font-stretch:62%;letter-spacing:-.015em;line-height:.86;font-size:clamp(4.1rem,20vw,6.4rem);rotate:-4deg;transform-origin:0 100%;width:max-content;max-width:100%}
+.esp-com .tt span{display:block}
+.esp-com .tt-1{color:var(--am);word-spacing:.14em;transform:skewX(-9deg);padding-left:.06em;-webkit-mask:url(../img/tinta.webp) 0 0/420px;mask:url(../img/tinta.webp) 0 0/420px}
+.esp-com .tt-2{position:relative;width:max-content;margin:.06em 0 0 -.08em;padding:.15em .26em .17em .2em;color:#fff;background:url(../img/papel-negro.svg) 0 0/100% 100% no-repeat;filter:drop-shadow(0 8px 10px #0007)}
+.esp-com .tt-2 b{display:block;font-weight:900;transform:skewX(-9deg);-webkit-mask:url(../img/tinta.webp) 60px 90px/420px;mask:url(../img/tinta.webp) 60px 90px/420px}
+.esp-com .tt-2::after{content:"";position:absolute;left:6%;right:-5%;bottom:-.14em;height:.3em;background:url(../img/rayon.svg) 0 0/100% 100% no-repeat}
+.esp-com .e-cab .e-eti,.esp-com .e-cab .e-dato{font-family:"Courier New",Courier,ui-monospace,monospace;font-weight:700;text-transform:uppercase}
+.esp-com .e-cab .e-eti{color:var(--cr);letter-spacing:.14em;font-size:15px;margin-bottom:22px}
+.esp-com .e-cab .e-dato{color:var(--cr);letter-spacing:.06em;line-height:1.45;font-size:17px;margin-top:34px}
+.esp-com .e-enlace{font-stretch:75%;font-weight:900;font-style:normal;font-size:1.2rem;letter-spacing:.02em}
+@media (min-width:900px){.esp-com .tt{font-size:clamp(3.3rem,5.5vw,7rem)}.esp-com .e-enlace{font-size:clamp(1rem,1.3vw,1.4rem);letter-spacing:.02em}.esp-com .e-cab .e-dato{font-size:clamp(13px,1.05vw,19px)}.esp-com .e-cab .e-eti{font-size:clamp(12px,.95vw,17px)}}

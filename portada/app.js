@@ -35,7 +35,7 @@ const conocido = c => c.jugador && c.jugador !== 'Por confirmar';
 /* Campeones: los 5 más recientes, sin repetir */
 if (campeones?.length) {
   const C = [...campeones].reverse();
-  $('[data-e-resumen]').innerHTML = `<span data-e-cuenta>${C.length}</span> torneos jugados · <span data-e-cuenta>${new Set(C.filter(conocido).map(c => c.jugador)).size}</span> campeones distintos`;
+  $('[data-e-resumen]').innerHTML = `<span data-e-cuenta>${C.length}</span> torneos jugados<br><span data-e-cuenta>${new Set(C.filter(conocido).map(c => c.jugador)).size}</span> campeones distintos`;
   const vistos = new Set(), top = [];
   for (const c of C) {
     if (!conocido(c) || vistos.has(c.jugador)) continue;
