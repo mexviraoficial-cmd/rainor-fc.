@@ -153,3 +153,7 @@ body:has(#portada:not([hidden])) header:not(.solido):not(.abierto){background:no
 .ini-pr .tt-2 b{word-spacing:.16em}
 #campeones .e-fondo-txt{top:calc(var(--ct)*.95)}
 @media(min-width:900px){.ini-pr h2.tt{font-size:clamp(4rem,7.6vw,9.6rem)}}
+/* Discord va antes de los números, que cierran la página */
+#portada .e-cta{margin:calc(-1*var(--ct)) 0 0 calc(50% - 50vw);clip-path:polygon(0 0,100% calc(var(--ct)*.68),100% 100%,0 100%);padding-top:calc(var(--ct) + clamp(50px,6vw,110px));padding-bottom:calc(var(--ct) + clamp(50px,6vw,110px))}
+#portada .e-cta>.nu-fr{position:absolute;z-index:2}
+#portada .patro:not([hidden]){position:relative;z-index:2;margin-top:0;margin-bottom:var(--ct);background:#050608}
