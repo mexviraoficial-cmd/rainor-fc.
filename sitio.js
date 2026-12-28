@@ -89,23 +89,30 @@ if (campeones?.length) {
     ? `<button type="button" class="k tilt ilu" data-i="${i}"><img class="ilu-img" src="${esc(c.ilustracion)}" width="900" height="1200" alt="" loading="lazy" decoding="async" onerror="this.src='img/${FOTOS[i]}-900.webp';this.onerror=null;this.closest('.ilu').classList.add('sin')"><span class="ilu-tag">Ilustración creada con IA</span><div class="ilu-tx"><p>Torneo ${c.torneo}${c.apodo ? ` · ${esc(c.apodo)}` : ''}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></div></button>`
     : `<button type="button" class="k tilt" data-i="${i}">${foto(FOTOS[i], '(max-width:720px) 130vw,33vw')}<p>Torneo ${c.torneo}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></button>`).join('');
   /* Ficha del campeón: póster, trofeo, historia y estilo. Color, historia y estilo salen de campeones.json */
+  let modo = 'campeon'; /* 'campeon' o 'trofeo': la misma ficha cuenta la historia de uno o del otro */
   const llena = () => {
     const c = C[n], otros = campeones.filter(x => x.jugador === c.jugador && x !== c).map(x => x.torneo), respaldo = `img/${FOTOS[n % 5]}-900.webp`;
     d.style.setProperty('--ac', /^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#4d6bff');
+    const esT = modo === 'trofeo' && c.trofeo && c.trofeo_historia; d.classList.toggle('es-trofeo', !!esT);
+    if (esT) {
+      d.querySelector('.fi').innerHTML = `<img class="fi-t" src="${esc(c.trofeo)}" width="340" height="900" decoding="async" alt="${esc(c.trofeo_nombre)}, trofeo del Torneo ${c.torneo}">`;
+      d.querySelector('.fx').innerHTML = `<p class="fx-k">Trofeo · Torneo ${c.torneo}</p><h2 id="ft">${esc(c.trofeo_nombre)}</h2><p class="fx-ap">Lo que significa</p><p class="fx-h">${esc(c.trofeo_historia)}</p><p class="fx-o">Lo ganó <button type="button" data-ir="${c.torneo}">${esc(c.jugador)}</button></p>`;
+    } else {
     d.querySelector('.fi').innerHTML = c.ilustracion ? `<img class="fi-ilu" src="${esc(c.ilustracion)}" width="864" height="1152" decoding="async" referrerpolicy="no-referrer" alt="Póster de ${esc(c.jugador)}, creado con IA" onerror="this.onerror=null;this.src='${respaldo}'">` : foto(FOTOS[n % 5], '520px');
-    d.querySelector('.fx').innerHTML = `<div class="fx-c"><div><p class="fx-k">Campeón · Torneo ${c.torneo}</p><h2 id="ft">${esc(c.jugador)}</h2>${c.apodo ? `<p class="fx-ap">“${esc(c.apodo)}”</p>` : ''}</div>${c.trofeo ? `<img class="fx-tr" src="${esc(c.trofeo)}" width="340" height="900" alt="Trofeo del Torneo ${c.torneo}">` : ''}</div>`
+    d.querySelector('.fx').innerHTML = `<div class="fx-c"><div><p class="fx-k">Campeón · Torneo ${c.torneo}</p><h2 id="ft">${esc(c.jugador)}</h2>${c.apodo ? `<p class="fx-ap">“${esc(c.apodo)}”</p>` : ''}</div>${c.trofeo ? `<button type="button" class="fx-tb" data-tro="${c.torneo}" aria-label="Ver la historia del trofeo"><img class="fx-tr" src="${esc(c.trofeo)}" width="340" height="900" alt=""></button>` : ''}</div>`
       + (c.historia ? `<p class="fx-h">${esc(c.historia)}</p>` : '')
       + (c.estilo?.length ? `<ul class="fx-e" aria-label="Su estilo">${c.estilo.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : '')
       + `<dl>${[['Jugadores', c.jugadores], ['Títulos', otros.length + 1], ['Premio', c.premio || '1 pase estelar']].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>`
       + (otros.length ? `<p class="fx-o">También ganó ${otros.map(t => `<button type="button" data-ir="${t}">Torneo ${t}</button>`).join(' ')}</p>` : '');
+    }
     d.querySelector('[data-f="-1"]').disabled = n === C.length - 1; d.querySelector('[data-f="1"]').disabled = n === 0;
     d.querySelector('.fd').scrollTop = 0; d.scrollTop = 0;
     d.classList.remove('cambia'); void d.offsetWidth; d.classList.add('cambia');
   };
   const ultimo = j => C.findIndex(c => c.jugador === j), colorDe = j => { const x = C[ultimo(j)].color; return /^#[0-9a-f]{6}$/i.test(x) ? x : '#4d6bff'; };
-  const abre = i => { n = i; llena(); if (!d.open) d.showModal(); d.focus({ preventScroll: true }); d.scrollTop = 0; };
+  const abre = (i, m = 'campeon') => { n = i; modo = m; llena(); if (!d.open) d.showModal(); d.focus({ preventScroll: true }); d.scrollTop = 0; };
   $$('[data-i]').forEach(b => b.onclick = () => abre(+b.dataset.i));
-  d.addEventListener('keydown', e => { const k = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (k && C[n + k]) { e.preventDefault(); abre(n + k); } });
+  d.addEventListener('keydown', e => { const k = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (k && C[n + k]) { e.preventDefault(); abre(n + k, modo); } });
   /* Portada: carrusel de una sola imagen. Lámina 0 = Pase Estelar; lámina 1 = campeón actual. Alternan solas, con un fundido suave.
      El tiempo lo marca un elemento invisible (.car-b, 5 s, animationend) para poder pausarlo con CSS. Con "reducir movimiento" solo cambia al deslizar */
   const car = $('[data-car]'), via = $('[data-ini-hero]');
@@ -147,7 +154,7 @@ if (campeones?.length) {
     addEventListener('resize', ajusta); document.fonts?.ready.then(ajusta);
     hoja(1); car.classList.add('car-on');
   }
-  d.onclick = e => { const ir = e.target.closest('[data-ir]')?.dataset.ir; if (ir) return abre(C.findIndex(c => c.torneo === +ir)); const f = e.target.closest('[data-f]')?.dataset.f; if (e.target === d || f === '0') d.close(); else if (f) { n = Math.max(0, Math.min(C.length - 1, n - f)); llena(); } };
+  d.onclick = e => { const ir = e.target.closest('[data-ir]')?.dataset.ir; if (ir) return abre(C.findIndex(c => c.torneo === +ir)); const tr = e.target.closest('[data-tro]')?.dataset.tro; if (tr) return abre(C.findIndex(c => c.torneo === +tr), 'trofeo'); const f = e.target.closest('[data-f]')?.dataset.f; if (e.target === d || f === '0') d.close(); else if (f) { n = Math.max(0, Math.min(C.length - 1, n - f)); llena(); } };
   const reales = campeones.filter(c => c.jugador && !/por confirmar/i.test(c.jugador)), cuenta = {};
   reales.forEach(c => cuenta[c.jugador] = (cuenta[c.jugador] || 0) + 1);
   const cifra = { torneos: campeones.length, participaciones: campeones.reduce((s, c) => s + (+c.jugadores || 0), 0), distintos: Object.keys(cuenta).length };
@@ -172,10 +179,11 @@ if (campeones?.length) {
   const FT = Object.fromEntries(campeones.filter(c => c.trofeo).map(c => [c.torneo, c.trofeo]));
   const copas = (j, t) => hayT ? `<span class="tr">${cuales(j).map(n => FT[n] ? `<img class="trofeo trofeo-f" src="${esc(FT[n])}" width="34" height="80" alt="${t ? `Trofeo del Torneo ${n}` : ''}" loading="lazy" decoding="async">` : TROFEOS.trofeo(n, t ? `Trofeo del Torneo ${n}` : '')).join('')}</span>` : '';
   const vit = C.filter(c => c.trofeo);
-  const trofeoLi = c => `<li><img src="${esc(c.trofeo)}" width="340" height="900" alt="Trofeo del Torneo ${c.torneo}" loading="lazy" decoding="async"><b>Torneo ${c.torneo}</b><span>${esc(c.jugador)}</span></li>`;
+  const trofeoLi = c => `<li style="--ac:${/^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#4d6bff'}"><img src="${esc(c.trofeo)}" width="340" height="900" alt="Trofeo del Torneo ${c.torneo}" loading="lazy" decoding="async"><b>Torneo ${c.torneo}</b><span>${esc(c.jugador)}</span>${c.trofeo_historia ? `<em>${esc(c.trofeo_nombre)}</em><button type="button" class="vt-b" data-tro="${c.torneo}" aria-haspopup="dialog" aria-label="Ver la historia de ${esc(c.trofeo_nombre)}, trofeo del Torneo ${c.torneo}">Ver su historia</button>` : ''}</li>`;
   /* Vitrina: una sola fila en carrusel, del torneo más reciente al primero; se ven 6 a la vez en computadora */
   const flecha = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   if (vit.length) fama.insertAdjacentHTML('beforeend', `<div class="vitrina vit-car" role="group" aria-label="Trofeos de Rainor FC"><div class="vit-cab"><p class="ceja">Trofeos de Rainor FC</p><div class="vit-fl"><button type="button" data-vit="-1" aria-label="Trofeos más recientes">${flecha('M15 5l-7 7 7 7')}</button><button type="button" data-vit="1" aria-label="Trofeos anteriores">${flecha('M9 5l7 7-7 7')}</button></div></div><ul class="vit-l" tabindex="0" aria-label="Trofeos, desliza para ver más">${vit.map(trofeoLi).join('')}</ul><div class="vit-b" aria-hidden="true"><i></i></div></div>`);
+  fama.querySelectorAll('.vt-b').forEach(b => b.onclick = () => abre(C.findIndex(c => c.torneo === +b.dataset.tro), 'trofeo'));
   const vc = fama.querySelector('.vit-car');
   if (vc) {
     const l = vc.querySelector('.vit-l'), bs = [...vc.querySelectorAll('[data-vit]')], barra = vc.querySelector('.vit-b i');
