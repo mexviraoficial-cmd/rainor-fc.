@@ -1382,4 +1382,4 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 .vt-b{margin:0}
 .fc-t{left:14px;right:14px;bottom:16px}.fc-t b{font-size:20px}
 .fc-p::after{background:linear-gradient(to top,color-mix(in srgb,var(--ac) 38%,#050608) 0,#050608a6 22%,transparent 46%)}
-@media(max-width:1000px){.fc-t{left:10px;right:8px}.fc-t b{font-size:15px;letter-spacing:-.02em}}
+@media(max-width:1280px){.fc-t{left:10px;right:8px}.fc-t b{font-size:15px;letter-spacing:-.02em}}
