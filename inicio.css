@@ -22,8 +22,6 @@ body:has(#portada:not([hidden])) header:not(.solido):not(.abierto){background:no
 
 /* Fila con todos los campeones */
 .ini-s{padding-top:clamp(70px,8vw,130px);scroll-margin-top:0}.ini-s h2{font-size:clamp(30px,4vw,68px);padding:0 var(--mi);margin-bottom:34px}
-.ini-r{display:flex;gap:7px;overflow-x:auto;padding:0 clamp(44px,4.4vw,70px) 14px;scrollbar-width:thin;scrollbar-color:#1f3fff transparent}
-.ini-r .ip{flex:0 0 clamp(128px,12.5vw,200px);height:clamp(300px,31vw,480px);transition:flex-basis .4s var(--mov-entra)}.ini-r .ip img{width:max(100%,380px);top:0}.ini-r .ip-t{bottom:20px;left:28px}@media(hover:hover){.ini-r .ip:hover{flex:0 0 clamp(200px,20vw,320px)}}
 /* Premio */
 .ini-pr{position:relative;margin-top:clamp(70px,8vw,130px);overflow:hidden;clip-path:polygon(0 0,100% 9%,100% 100%,0 91%);padding:clamp(80px,9vw,150px) var(--mi);display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:30px;background:radial-gradient(#ffffff22 1.2px,transparent 1.8px) 0 0/8px 8px,linear-gradient(110deg,#0b1cb5,#1f3fff 50%,#6a35e0)}
 .ini-pr h2{font-size:clamp(40px,6.6vw,120px)}.ini-pr p{font-size:20px;margin:18px 0 28px;max-width:26em}

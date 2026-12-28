@@ -349,3 +349,7 @@ html{overflow-x:clip}
 @media (min-width:900px){.esp-com .e-roster{grid-template-columns:clamp(240px,21vw,420px) minmax(0,1fr)}.esp-com .e-titulo{font-size:clamp(1.9rem,2.7vw,3.4rem)}.esp-com .e-enlace{white-space:nowrap;letter-spacing:.04em}}
 @media (max-width:719px){.esp-com .lu-pie{padding:12px 16px 14px}.esp-com .lu-eti{letter-spacing:.06em;font-size:12px}}
 @media (min-width:900px) and (max-width:1199px){.esp-com .e-enlace{font-size:.72rem;padding-inline:12px}}
+/* En Inicio va de lado a lado */
+.esp-com.ini-full .e-roster{margin:0;border-radius:0;padding-inline:clamp(18px,5vw,90px)}
+.lu-ver{margin-top:10px;padding:9px 20px;border-radius:99px;background:var(--am);color:#08134f;font-size:15px;font-weight:800;text-align:center;transition:background .2s}
+.lu-ver:hover{background:#fff}

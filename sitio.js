@@ -82,9 +82,6 @@ if (campeones?.length) {
   /* Lista de campeones: el último arriba, destacado; los demás como línea de tiempo. "2.º título" sale cuando alguien repite */
   const veces = {}, nTit = new Map(); campeones.forEach(c => { veces[c.jugador] = (veces[c.jugador] || 0) + 1; nTit.set(c, veces[c.jugador]); });
   
-  /* Inicio: la fila de campeones; al tocar uno se abre su póster. La portada (carrusel) va más abajo */
-  const pan = (c, i) => `<button type="button" class="ip" data-i="${i}" aria-label="${esc(c.jugador)}, campeón del torneo ${c.torneo}. Ver su póster"><img src="${esc(c.ilustracion || 'img/duelo-900.webp')}" width="864" height="1152" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/duelo-900.webp'"><span class="ip-t"><b>${esc(c.jugador)}</b><small>Torneo ${c.torneo}${nTit.get(c) > 1 ? ` · ${nTit.get(c)}.º título` : ''}</small></span></button>`;
-  $('[data-ini-todos]').innerHTML = C.map(pan).join('');
   if ($('[data-tri]')) $('[data-tri]').innerHTML = C.slice(0, 3).map((c, i) => c.ilustracion
     ? `<button type="button" class="k tilt ilu" data-i="${i}"><img class="ilu-img" src="${esc(c.ilustracion)}" width="900" height="1200" alt="" loading="lazy" decoding="async" onerror="this.src='img/${FOTOS[i]}-900.webp';this.onerror=null;this.closest('.ilu').classList.add('sin')"><span class="ilu-tag">Ilustración creada con IA</span><div class="ilu-tx"><p>Torneo ${c.torneo}${c.apodo ? ` · ${esc(c.apodo)}` : ''}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></div></button>`
     : `<button type="button" class="k tilt" data-i="${i}">${foto(FOTOS[i], '(max-width:720px) 130vw,33vw')}<p>Torneo ${c.torneo}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></button>`).join('');
@@ -114,6 +111,7 @@ if (campeones?.length) {
   };
   const ultimo = j => C.findIndex(c => c.jugador === j), colorDe = j => { const x = C[ultimo(j)].color; return /^#[0-9a-f]{6}$/i.test(x) ? x : '#4d6bff'; };
   const deTorneo = t => C.findIndex(c => c.torneo === t);
+  window.fichaCampeon = t => abre(deTorneo(t)); /* la usa portada/app.js */
   const abre = (i, m = 'campeon') => { n = i; modo = m; llena(); if (!d.open) d.showModal(); d.focus({ preventScroll: true }); d.scrollTop = 0; };
   $$('[data-i]').forEach(b => b.onclick = () => abre(+b.dataset.i));
   d.addEventListener('keydown', e => { const k = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (k && C[n + k]) { e.preventDefault(); abre(n + k, modo); } });
