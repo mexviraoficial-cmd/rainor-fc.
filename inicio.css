@@ -119,3 +119,6 @@ body:has(#portada:not([hidden])) header:not(.solido):not(.abierto){background:no
 .corte>svg{display:block;width:100%;height:100%}
 #campeones .e-roster{padding-bottom:calc(var(--ct) + clamp(24px,3vw,50px))}
 .ini-s.ini-tab{padding-top:clamp(40px,4.6vw,84px);padding-bottom:clamp(44px,5vw,90px)}
+/* "También en Rainor FC": el primer panel llega hasta la orilla izquierda, sin triángulo negro */
+@media(min-width:821px){.ini-g{padding-left:0}.ini-g .ip:first-child{margin-left:-6vw}.ini-g .ip:first-child:not(:hover){flex:1.22}.ini-g .ip:first-child .ip-t{left:calc(8.4vw + var(--mi))}}
+@media(min-width:821px){.ini-g .ip:last-child .ip-t{right:calc(6vw + 14px)}}
