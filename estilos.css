@@ -1337,7 +1337,6 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 .vt-b::after{content:"";position:absolute;inset:0;border-radius:var(--r);transition:box-shadow .25s}
 .vt-b:focus-visible{outline:none}.vt-b:focus-visible::after{box-shadow:inset 0 0 0 3px #fff}
 @media(hover:hover){.vitrina li:hover .vt-b::after{box-shadow:inset 0 0 0 2px var(--ac)}}
-.fx-tb{flex:none;cursor:pointer}@media(hover:hover){.fx-tb:hover img{scale:1.06}}.fx-tb img{transition:scale .25s var(--ease)}
 #ficha.es-trofeo .fi{background:radial-gradient(ellipse 70% 55% at 50% 48%,color-mix(in srgb,var(--ac) 55%,transparent),transparent 75%),#050608}
 #ficha .fi .fi-t{inset:6% 0;height:88%;object-fit:contain;object-position:50% 50%;filter:drop-shadow(0 20px 30px #000)}
 #ficha.es-trofeo .fx-ap{margin-top:12px}#ficha.es-trofeo .fx-h{margin-top:8px;font-size:18px}
@@ -1383,3 +1382,16 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 .fc-t{left:14px;right:14px;bottom:16px}.fc-t b{font-size:20px}
 .fc-p::after{background:linear-gradient(to top,color-mix(in srgb,var(--ac) 38%,#050608) 0,#050608a6 22%,transparent 46%)}
 @media(max-width:1280px){.fc-t{left:10px;right:8px}.fc-t b{font-size:15px;letter-spacing:-.02em}}
+/* Ficha más llena: tarjeta que lleva del trofeo al campeón y al revés */
+.fx-h{font-size:18px}
+.fx-l{display:flex;align-items:center;gap:16px;width:100%;margin-top:14px;padding:14px 16px;border-radius:14px;background:linear-gradient(100deg,color-mix(in srgb,var(--ac) 34%,transparent),color-mix(in srgb,var(--ac) 8%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 50%,transparent);transition:box-shadow .2s,translate .2s var(--ease)}
+.fx-l img{flex:none;width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--ac)}
+.fx-l .fx-lt{width:40px;border:0;border-radius:0;object-fit:contain}
+.fx-l span{flex:1;min-width:0;display:flex;flex-direction:column}
+.fx-l small{font-size:14px;color:#c9ccd8}.fx-l b{font-family:Gaming,Archivo,sans-serif;font-size:21px;line-height:1.2;overflow-wrap:anywhere}
+.fx-l em{font-style:normal;font-size:15px;font-weight:700;color:color-mix(in srgb,var(--ac) 50%,#fff)}
+.fx-l svg{flex:none}
+@media(hover:hover){.fx-l:hover{translate:0 -2px;box-shadow:inset 0 0 0 2px var(--ac)}}
+#ficha.es-trofeo dl{grid-template-columns:auto 1fr}
+@media(min-width:760px){#ficha[open]{height:min(662px,92svh)}#ficha .fx-h{font-size:19px;line-height:1.5}#ficha .fd{overflow:hidden}#ficha .fx{flex:1;min-height:0;overflow:auto;margin:-4px;padding:4px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ac) 60%,transparent) transparent}#ficha .fb{padding-top:16px}}
+.anim #ficha.cambia .fx-l{animation:ficha-x .5s var(--ease) backwards .24s}

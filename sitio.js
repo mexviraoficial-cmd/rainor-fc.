@@ -93,20 +93,23 @@ if (campeones?.length) {
   const llena = () => {
     const c = C[n], otros = campeones.filter(x => x.jugador === c.jugador && x !== c).map(x => x.torneo), respaldo = `img/${FOTOS[n % 5]}-900.webp`;
     d.style.setProperty('--ac', /^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#4d6bff');
+    const sig = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const datos = x => `<dl>${x.filter(v => v[1]).map(v => `<div><dt>${v[0]}</dt><dd>${esc(v[1])}</dd></div>`).join('')}</dl>`, etiq = (x, n) => x?.length ? `<ul class="fx-e" aria-label="${n}">${x.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : '';
     const esT = modo === 'trofeo' && c.trofeo && c.trofeo_historia; d.classList.toggle('es-trofeo', !!esT);
     if (esT) {
       d.querySelector('.fi').innerHTML = `<img class="fi-t" src="${esc(c.trofeo)}" width="340" height="900" decoding="async" alt="${esc(c.trofeo_nombre)}, trofeo del Torneo ${c.torneo}">`;
-      d.querySelector('.fx').innerHTML = `<p class="fx-k">Trofeo · Torneo ${c.torneo}</p><h2 id="ft">${esc(c.trofeo_nombre)}</h2><p class="fx-ap">Lo que significa</p><p class="fx-h">${esc(c.trofeo_historia)}</p><p class="fx-o">Lo ganó <button type="button" data-ir="${c.torneo}">${esc(c.jugador)}</button></p>`;
+      d.querySelector('.fx').innerHTML = `<p class="fx-k">Trofeo · Torneo ${c.torneo}</p><h2 id="ft">${esc(c.trofeo_nombre)}</h2><p class="fx-ap">Lo que significa</p><p class="fx-h">${esc(c.trofeo_historia)}</p>${etiq(c.trofeo_detalles, 'Detalles del trofeo')}${datos([['Jugadores', c.jugadores], ['Premio', c.premio || '1 pase estelar']])}<button type="button" class="fx-l" data-ir="${c.torneo}"><img src="${esc(c.avatar || c.ilustracion || 'img/duelo-480.webp')}" width="176" height="176" alt=""><span><small>Lo ganó</small><b>${esc(c.jugador)}</b>${c.apodo ? `<em>“${esc(c.apodo)}”</em>` : ''}</span>${sig}</button>`;
     } else {
     d.querySelector('.fi').innerHTML = c.ilustracion ? `<img class="fi-ilu" src="${esc(c.ilustracion)}" width="864" height="1152" decoding="async" referrerpolicy="no-referrer" alt="Póster de ${esc(c.jugador)}, creado con IA" onerror="this.onerror=null;this.src='${respaldo}'">` : foto(FOTOS[n % 5], '520px');
-    d.querySelector('.fx').innerHTML = `<div class="fx-c"><div><p class="fx-k">Torneo ${c.torneo}${c.trofeo_nombre ? ` · ${esc(c.trofeo_nombre)}` : ' · Campeón'}</p><h2 id="ft">${esc(c.jugador)}</h2>${c.apodo ? `<p class="fx-ap">“${esc(c.apodo)}”</p>` : ''}</div>${c.trofeo ? `<button type="button" class="fx-tb" data-tro="${c.torneo}" aria-label="Ver la historia del trofeo"><img class="fx-tr" src="${esc(c.trofeo)}" width="340" height="900" alt=""></button>` : ''}</div>`
+    d.querySelector('.fx').innerHTML = `<div class="fx-c"><div><p class="fx-k">Torneo ${c.torneo}${c.trofeo_nombre ? ` · ${esc(c.trofeo_nombre)}` : ' · Campeón'}</p><h2 id="ft">${esc(c.jugador)}</h2>${c.apodo ? `<p class="fx-ap">“${esc(c.apodo)}”</p>` : ''}</div>${c.trofeo && !c.trofeo_historia ? `<img class="fx-tr" src="${esc(c.trofeo)}" width="340" height="900" alt="Trofeo del Torneo ${c.torneo}">` : ''}</div>`
       + (c.historia ? `<p class="fx-h">${esc(c.historia)}</p>` : '')
-      + (c.estilo?.length ? `<ul class="fx-e" aria-label="Su estilo">${c.estilo.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : '')
-      + `<dl>${[['Jugadores', c.jugadores], ['Títulos', otros.length + 1], ['Premio', c.premio || '1 pase estelar']].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>`
+      + etiq(c.estilo, 'Su estilo')
+      + datos([['Jugadores', c.jugadores], ['Títulos', otros.length + 1], ['Premio', c.premio || '1 pase estelar']])
+      + (c.trofeo_historia ? `<button type="button" class="fx-l" data-tro="${c.torneo}"><img class="fx-lt" src="${esc(c.trofeo)}" width="340" height="900" alt=""><span><small>Se llevó la</small><b>${esc(c.trofeo_nombre)}</b><em>Ver qué significa</em></span>${sig}</button>` : '')
       + (otros.length ? `<p class="fx-o">También ganó ${otros.map(t => `<button type="button" data-ir="${t}">Torneo ${t}</button>`).join(' ')}</p>` : '');
     }
     d.querySelector('[data-f="-1"]').disabled = n === C.length - 1; d.querySelector('[data-f="1"]').disabled = n === 0;
-    d.querySelector('.fd').scrollTop = 0; d.scrollTop = 0;
+    d.querySelector('.fx').scrollTop = 0; d.scrollTop = 0;
     d.classList.remove('cambia'); void d.offsetWidth; d.classList.add('cambia');
   };
   const ultimo = j => C.findIndex(c => c.jugador === j), colorDe = j => { const x = C[ultimo(j)].color; return /^#[0-9a-f]{6}$/i.test(x) ? x : '#4d6bff'; };
