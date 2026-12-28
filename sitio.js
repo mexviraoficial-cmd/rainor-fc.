@@ -142,7 +142,7 @@ if (campeones?.length) {
       if (c && etiPase === null) etiPase = eti.innerHTML;
       if (!c) { h.innerHTML = pase0.h; txt.textContent = pase0.d; if (etiPase !== null) { eti.innerHTML = etiPase; etiPase = null; } }
       else { eti.textContent = `Torneo ${c.torneo}`;
-        h.innerHTML = `<span>Campeón actual</span> <span class="az">${esc(c.jugador)}</span>`;
+        h.innerHTML = `<span class="to-1">Campeón actual</span> <span class="az to-2 nom"><b>${esc(c.jugador)}</b></span>`;
         txt.textContent = `Ganó el Torneo ${c.torneo} entre ${c.jugadores} jugadores.${nTit.get(c) > 1 ? ` Es su ${{ 2: 'segundo', 3: 'tercer', 4: 'cuarto' }[nTit.get(c)] || nTit.get(c) + '.º'} título en Rainor FC.` : ''}`; }
       ajusta();
       if (anim && !calma.matches) [eti, h, txt].forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: i * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })); };

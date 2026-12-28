@@ -906,21 +906,21 @@ img.llega{animation:img-llega .4s ease-out}
 .lista .cp-top:hover{transform:none}
 .lista .cp-top::before{content:'';position:absolute;inset:0;z-index:-6;background-image:radial-gradient(#ffffff1c 1px,transparent 1.4px);background-size:6px 6px;-webkit-mask-image:linear-gradient(90deg,#000 0,transparent 70%);mask-image:linear-gradient(90deg,#000 0,transparent 70%)}
 .lista .cp-cara{position:absolute;left:-6%;top:0;z-index:-5;width:70%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.8);transform-origin:50% 24%;opacity:.5;filter:grayscale(1) contrast(1.2);mix-blend-mode:luminosity;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 25%,#000 60%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 25%,#000 60%,transparent 100%)}
-.lista .cp-gigante{position:absolute;top:-4px;left:34%;z-index:-4;font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;font-size:92px;line-height:.82;text-transform:uppercase;white-space:nowrap;color:transparent;background:linear-gradient(180deg,#f5c842 10%,#f5c84200 92%);-webkit-background-clip:text;background-clip:text;opacity:.45;letter-spacing:.01em}
+.lista .cp-gigante{position:absolute;top:-4px;left:34%;z-index:-4;font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;font-size:92px;line-height:.82;text-transform:uppercase;white-space:nowrap;color:transparent;background:linear-gradient(180deg,#ffd21f 10%,#ffd21f00 92%);-webkit-background-clip:text;background-clip:text;opacity:.45;letter-spacing:.01em}
 .lista .cp-rayos{position:absolute;inset:0;z-index:-3;pointer-events:none}
-.lista .cp-rayos i{position:absolute;left:30%;width:120%;height:2px;border-radius:2px;transform:rotate(-24deg);transform-origin:left center;background:linear-gradient(90deg,transparent 0,#ffd968 45%,#fff3c4 55%,transparent 100%);box-shadow:0 0 12px 2px #f5c842a6}
+.lista .cp-rayos i{position:absolute;left:30%;width:120%;height:2px;border-radius:2px;transform:rotate(-24deg);transform-origin:left center;background:linear-gradient(90deg,transparent 0,#ffd968 45%,#fff3c4 55%,transparent 100%);box-shadow:0 0 12px 2px #ffd21fa6}
 .lista .cp-rayos i:nth-child(1){top:96%}
 .lista .cp-rayos i:nth-child(2){top:122%;left:44%;height:3px}
 .lista .cp-rayos i:nth-child(3){top:78%;left:58%;height:1px;background:linear-gradient(90deg,transparent 0,#9fb0ff 50%,transparent 100%);box-shadow:0 0 8px 1px #4d6bff99}
-.lista .cp-rayos::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 58% 34%,#ffe7a0 0 1.4px,transparent 2.4px),radial-gradient(circle at 74% 70%,#ffe7a0 0 1.2px,transparent 2.2px),radial-gradient(circle at 51% 82%,#b4c1ff 0 1.5px,transparent 2.5px),radial-gradient(circle at 90% 20%,#ffe7a0 0 1px,transparent 2px),radial-gradient(circle at 66% 12%,#b4c1ff 0 1px,transparent 2px);filter:drop-shadow(0 0 3px #f5c842)}
+.lista .cp-rayos::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 58% 34%,#ffe7a0 0 1.4px,transparent 2.4px),radial-gradient(circle at 74% 70%,#ffe7a0 0 1.2px,transparent 2.2px),radial-gradient(circle at 51% 82%,#b4c1ff 0 1.5px,transparent 2.5px),radial-gradient(circle at 90% 20%,#ffe7a0 0 1px,transparent 2px),radial-gradient(circle at 66% 12%,#b4c1ff 0 1px,transparent 2px);filter:drop-shadow(0 0 3px #ffd21f)}
 .lista .cp-ilu{position:absolute;right:0;top:0;z-index:-2;width:58%;height:100%;object-fit:cover;object-position:50% 16%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%);transition:transform .5s var(--ease)}
 .lista .cp-ilu[hidden],.lista .cp-cara[hidden]{display:none}
 @media (hover:hover) and (pointer:fine){.lista .cp-top:hover .cp-ilu{transform:scale(1.04)}}
-.lista .cp-numfondo{position:absolute;left:6px;bottom:-22px;z-index:-3;font-family:Gaming,Archivo,sans-serif;font-weight:700;font-style:italic;font-size:112px;line-height:1;color:transparent;-webkit-text-stroke:1.5px #f5c84240;font-variant-numeric:tabular-nums}
-.lista .cp-top span.cp-firma{font-family:"Mr Dafoe",cursive;font-size:27px;line-height:1;color:#f5c842;transform:rotate(-5deg);transform-origin:left bottom;margin:0 0 -2px 2px;text-shadow:0 2px 10px #000b;white-space:nowrap}
+.lista .cp-numfondo{position:absolute;left:6px;bottom:-22px;z-index:-3;font-family:Gaming,Archivo,sans-serif;font-weight:700;font-style:italic;font-size:112px;line-height:1;color:transparent;-webkit-text-stroke:1.5px #ffd21f40;font-variant-numeric:tabular-nums}
+.lista .cp-top span.cp-firma{font-family:"Mr Dafoe",cursive;font-size:27px;line-height:1;color:#ffd21f;transform:rotate(-5deg);transform-origin:left bottom;margin:0 0 -2px 2px;text-shadow:0 2px 10px #000b;white-space:nowrap}
 .lista .cp-top span.cp-nom{font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;font-size:clamp(30px,2.6vw,40px);line-height:.92;text-transform:uppercase;letter-spacing:.01em;max-width:64%;color:#fff;white-space:normal;overflow-wrap:anywhere;text-shadow:0 0 18px #4d6bff80,0 2px 10px #000}
 .lista .cp-top span.cp-info{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:7px;font-size:inherit;color:inherit}
-.lista .cp-top span.cp-dato{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#d3dbff;border-left:2px solid #f5c842;padding-left:7px;white-space:nowrap}
+.lista .cp-top span.cp-dato{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#d3dbff;border-left:2px solid #ffd21f;padding-left:7px;white-space:nowrap}
 .lista .cp-top span.cp-xs{font-size:inherit;color:inherit}
 .lista .cp-top span.cp-x{display:inline-block;background:#16140bcc}
 .lista .cp-top::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,#ffffff1f 50%,transparent 65%);transform:translateX(-120%)}
@@ -947,7 +947,7 @@ img.llega{animation:img-llega .4s ease-out}
 .lista li button:hover{transform:none}
 .lista .cp-n{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#11141d;border:1px solid #2c3247;color:#8e9cff;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;transition:background-color .2s,color .2s,border-color .2s,transform .2s var(--ease)}
 .lista button span.cp-nom{color:#fff;font-size:inherit;flex:0 1 auto;min-width:0;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.2;transition:transform .2s var(--ease)}
-.lista button span.cp-x{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f5c842;background:#f5c8421a;border:1px solid #f5c84247;border-radius:99px;padding:4px 9px;white-space:nowrap}
+.lista button span.cp-x{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffd21f;background:#ffd21f1a;border:1px solid #ffd21f47;border-radius:99px;padding:4px 9px;white-space:nowrap}
 .lista [data-cp][aria-pressed="true"]{background:linear-gradient(90deg,#4d6bff29,#4d6bff00 85%)}
 .lista [data-cp][aria-pressed="true"] .cp-n{background:#4d6bff;border-color:#4d6bff;color:#fff}
 @media (hover:hover) and (pointer:fine){.lista [data-cp]:hover .cp-n{border-color:#4d6bff;color:#fff;transform:scale(1.08)}.lista [data-cp]:hover span.cp-nom{transform:translateX(4px)}}
@@ -976,7 +976,7 @@ img.llega{animation:img-llega .4s ease-out}
 /* ===== "El premio" y "Mejores videos": imágenes más grandes y llamativas (dic 2026) ===== */
 /* Premio: cada pieza más grande, centrada, con rayos de luz, brillo dorado y destellos */
 #portada .premio-arte .pp,#portada .premio-arte .pf{width:auto;left:0;right:0;margin-inline:auto}
-#portada .premio-arte .pp{height:94%;top:0;filter:drop-shadow(0 0 20px #f5c8427a) drop-shadow(0 16px 24px #000a)}
+#portada .premio-arte .pp{height:94%;top:0;filter:drop-shadow(0 0 20px #ffd21f7a) drop-shadow(0 16px 24px #000a)}
 #portada .premio-arte .pf{height:54%;bottom:-4%}
 #portada .premio-arte .pb{width:auto;height:62%;left:9%;top:6%}
 #portada .premio-arte::before{content:'';position:absolute;z-index:0;left:50%;top:44%;width:150%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#ffffff38 0 4deg,transparent 4deg 14deg);-webkit-mask-image:radial-gradient(closest-side,#000 8%,transparent 72%);mask-image:radial-gradient(closest-side,#000 8%,transparent 72%);transition:rotate 1.2s var(--ease)}
@@ -985,11 +985,11 @@ img.llega{animation:img-llega .4s ease-out}
  radial-gradient(circle at 21% 30%,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 80% 22%,#ffe9a8 0 2px,transparent 3px),
  radial-gradient(circle at 86% 58%,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 13% 66%,#ffe9a8 0 1.5px,transparent 2.5px),
  radial-gradient(circle at 70% 8%,#fff 0 1px,transparent 2px),radial-gradient(circle at 31% 10%,#ffe9a8 0 1px,transparent 2px),
- radial-gradient(circle at 50% 44%,#f5c84270 0,#a35bff40 24%,transparent 48%)}
+ radial-gradient(circle at 50% 44%,#ffd21f70 0,#a35bff40 24%,transparent 48%)}
 @media (max-width:720px){#portada .pr.azul{min-height:380px}}
 /* Videos: portadas más grandes, más abiertas y con brillo azul y borde dorado */
 #portada .dos .retos-f::before{content:'';position:absolute;inset:-16% -12%;z-index:-1;background:radial-gradient(closest-side,#4d6bff80,#7a3cff2e 55%,transparent);pointer-events:none}
-#portada .dos .rf2{box-shadow:0 0 0 2px #f5c842b3,0 0 34px #4d6bffa6,0 28px 60px -20px #000}
+#portada .dos .rf2{box-shadow:0 0 0 2px #ffd21fb3,0 0 34px #4d6bffa6,0 28px 60px -20px #000}
 #portada .dos .rf1{transform:rotate(-10deg) translateX(-3%)}
 #portada .dos .rf3{transform:rotate(10deg) translateX(3%)}
 @media (min-width:721px){
@@ -1010,18 +1010,18 @@ img.llega{animation:img-llega .4s ease-out}
 .cf-v li{transition:transform .4s var(--ease) calc(var(--n)*18ms + .1s),opacity .4s ease-out calc(var(--n)*18ms + .1s)}
 /* Torneos: un punto por torneo, el último en dorado y el siguiente punteado */
 .cf-tor li{width:10px;height:10px;border-radius:50%;background:#4d6bff;box-shadow:0 0 8px #4d6bff99}
-.cf-tor li:nth-last-child(2){background:#f5c842;box-shadow:0 0 10px #f5c842b3}
+.cf-tor li:nth-last-child(2){background:#ffd21f;box-shadow:0 0 10px #ffd21fb3}
 .cf-tor .cf-prox{background:none;box-shadow:none;border:1.5px dashed #9fb0ffb3}
 /* Participaciones: jugadores de cada torneo */
 .cf-bar{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;align-items:end;height:36px}
 .cf-bar li{height:calc(var(--h)*100%);min-height:3px;border-radius:4px 4px 1px 1px;background:linear-gradient(#9fb0ff,#4d6bff);transform-origin:bottom}
-.cf-bar li:last-child{background:linear-gradient(#ffe08a,#f5c842)}
+.cf-bar li:last-child{background:linear-gradient(#ffe08a,#ffd21f)}
 /* Campeones: una copa por campeón; doradas las de quienes tienen 2 títulos */
 .cf-cop{gap:4px}
 .cf-cop li{position:relative;color:#8e9cff;line-height:0}
 .cf-cop svg{width:16px;height:16px}
-.cf-cop .cf-oro{color:#f5c842;filter:drop-shadow(0 0 6px #f5c84299)}
-.cf-cop i{position:absolute;right:-6px;top:-7px;font:normal 800 9px/1 Archivo,sans-serif;color:#141414;background:#f5c842;border-radius:6px;padding:1px 3px}
+.cf-cop .cf-oro{color:#ffd21f;filter:drop-shadow(0 0 6px #ffd21f99)}
+.cf-cop i{position:absolute;right:-6px;top:-7px;font:normal 800 9px/1 Archivo,sans-serif;color:#141414;background:#ffd21f;border-radius:6px;padding:1px 3px}
 /* Seguidores: botones de cada red */
 .cf-red{gap:8px}
 .cf-red a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--linea);background:#ffffff0a;color:#e4e6ee;transition:background .2s,border-color .2s,transform .25s var(--ease)}
@@ -1069,17 +1069,17 @@ html.anim #portada .dos:not(.vista) .rf3{transform:rotate(5deg) translateX(-8%)}
 #portada .pase .s>div{z-index:2}
 /* Etiqueta de arriba en cápsula oscura con punto dorado */
 #portada .pase .s>div>p:first-child{display:inline-block;padding:7px 15px 7px 13px;border-radius:999px;background:#04050ae0;border:1px solid #4d6bff8c;color:#d3d9ff;font-size:12.5px;letter-spacing:.14em;line-height:1.3;box-shadow:0 0 26px #1f3fff47}
-#portada .pase .s>div>p:first-child::before{content:'';display:inline-block;width:7px;height:7px;margin:0 9px 1px 0;border-radius:50%;background:#f5c842;box-shadow:0 0 8px #f5c842;vertical-align:middle}
+#portada .pase .s>div>p:first-child::before{content:'';display:inline-block;width:7px;height:7px;margin:0 9px 1px 0;border-radius:50%;background:#ffd21f;box-shadow:0 0 8px #ffd21f;vertical-align:middle}
 /* Título con sombra y una raya de color debajo */
 #portada .pase .s .a{text-shadow:0 2px 6px #000b,0 8px 30px #000d}
-#portada .pase .s .a::after{content:'';display:block;width:64px;height:4px;margin:14px auto 0;border-radius:4px;background:linear-gradient(90deg,#1f3fff,#8e9cff 60%,#f5c842)}
+#portada .pase .s .a::after{content:'';display:block;width:64px;height:4px;margin:14px auto 0;border-radius:4px;background:linear-gradient(90deg,#1f3fff,#8e9cff 60%,#ffd21f)}
 #portada .pase .fecha-p{text-shadow:0 2px 10px #000}
 #portada .pase .s .b{box-shadow:0 12px 30px -10px #1f3fffd9}
 /* ===== Tarjetas "Explora": entrada corta y movimiento al pasar el mouse (dic 2026) ===== */
 /* La tarjeta entra como el resto de la página; adentro solo se acomoda la foto y se dibuja la raya */
 .explora .tile>img{transition:transform .7s var(--mov-entra)}
 html.anim .explora .tile:not(.vista)>img{transform:scale(1.05)}
-.explora .tile-t::after{content:"";display:block;width:56px;height:4px;margin-top:12px;border-radius:4px;background:linear-gradient(90deg,#1f3fff,#8e9cff 60%,#f5c842);transform-origin:left;transition:transform .45s var(--mov-entra)}
+.explora .tile-t::after{content:"";display:block;width:56px;height:4px;margin-top:12px;border-radius:4px;background:linear-gradient(90deg,#1f3fff,#8e9cff 60%,#ffd21f);transform-origin:left;transition:transform .45s var(--mov-entra)}
 html.anim .explora .tile:not(.vista) .tile-t::after{transform:scaleX(0)}
 @media(hover:hover){
  .explora .tile{transition:border-color .25s ease-out}
@@ -1102,7 +1102,7 @@ html.anim .explora .tile:not(.vista) .tile-t::after{transform:scaleX(0)}
 /* Línea de luz sobre el corte */
 .cta-corte{display:none}
 @media(min-width:721px){
- .cta-corte{display:block;position:absolute;z-index:2;top:-6%;height:112%;left:42%;width:15.08%;background:linear-gradient(to bottom,#f5c842,#8e9cff 45%,#1f3fff);clip-path:polygon(calc(100% - 3px) 0,100% 0,3px 100%,0 100%)}
+ .cta-corte{display:block;position:absolute;z-index:2;top:-6%;height:112%;left:42%;width:15.08%;background:linear-gradient(to bottom,#ffd21f,#8e9cff 45%,#1f3fff);clip-path:polygon(calc(100% - 3px) 0,100% 0,3px 100%,0 100%)}
 }
 /* Nombre grande con color y sombra para que se lea sobre las fotos */
 #portada .e-cta .cta-1{text-shadow:0 2px 18px #000a}
@@ -1132,11 +1132,11 @@ html.anim #portada .e-cta:not(.vista) .cta-corte{transform:translateY(-100%)}
 .elim .camino{justify-content:center}
 .elim .llaves{margin-bottom:0}
 .ll-ban{display:grid;place-items:center;background:none;border:0;font-size:20px;line-height:1}
-.ll-g{color:#fff}.ll-g::after{content:"✓";margin-left:auto;color:#f5c842}
+.ll-g{color:#fff}.ll-g::after{content:"✓";margin-left:auto;color:#ffd21f}
 /* ===== Mundial, Champions y torneos: estilo de póster (dic 2026) ===== */
-#grupos{--t1:#f5c842;--t2:#1f3fff;--t3:#0b7a4b}
+#grupos{--t1:#ffd21f;--t2:#1f3fff;--t3:#0b7a4b}
 #champions{--t1:#a9b6ff;--t2:#1f3fff;--t3:#5b21d6}
-#torneos{--t1:#f5c842;--t2:#1f3fff;--t3:#1f3fff}
+#torneos{--t1:#ffd21f;--t2:#1f3fff;--t3:#1f3fff}
 #creadores{--t1:#ff7ad9;--t2:#7a3cff;--t3:#1f3fff}
 /* Encabezado: foto con color, trama, palabra gigante detrás y línea de luz */
 .panel .cab-img{padding:clamp(64px,8vw,128px) 20px;border:1px solid #ffffff1a}
@@ -1155,27 +1155,27 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 #grupos .letras button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;border:1px solid #ffffff14;background:linear-gradient(180deg,#171a26,#0d0f16);clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);transition:background .2s,transform .25s var(--mov-entra)}
 #grupos .letras b{font-stretch:125%;font-weight:900;font-size:26px;line-height:1}
 #grupos .letras span{font-size:13px;line-height:1.15;letter-spacing:1px;opacity:.75;white-space:nowrap}
-#grupos .letras button[aria-pressed=true]{background:linear-gradient(160deg,#3d5bff,#1f3fff 55%,#1229b8);box-shadow:inset 0 -4px 0 #f5c842}
+#grupos .letras button[aria-pressed=true]{background:linear-gradient(160deg,#3d5bff,#1f3fff 55%,#1229b8);box-shadow:inset 0 -4px 0 #ffd21f}
 #grupos .letras button[aria-pressed=true] span{opacity:1}
 @media(hover:hover){#grupos .letras button:hover{transform:translateY(-3px)}}
 /* Tabla del grupo: letra gigante, banderas grandes y los que pasan, marcados */
 #grupos .par .k{border:1px solid #ffffff17}
 #grupos .par .tabla::after,.llave::after,.tor::after{pointer-events:none;font-stretch:125%;font-weight:900;color:transparent;line-height:.8}
 #grupos .par .con-fondo::before{background:radial-gradient(ellipse 70% 80% at 100% 0,#1f3fff66,transparent 70%),linear-gradient(160deg,#0f1220f2,#0a0b12e0)}
-#grupos .par .tabla::after{content:var(--letra);position:absolute;z-index:-1;right:-.04em;bottom:-.1em;font-size:clamp(220px,26vw,400px);-webkit-text-stroke:2px #f5c84233}
+#grupos .par .tabla::after{content:var(--letra);position:absolute;z-index:-1;right:-.04em;bottom:-.1em;font-size:clamp(220px,26vw,400px);-webkit-text-stroke:2px #ffd21f33}
 #grupos th:nth-child(2){font-stretch:125%;font-weight:900;font-size:22px;color:#fff;text-transform:uppercase}
 #grupos td{padding-block:15px}
 #grupos td:first-child{font-stretch:125%;font-weight:900;font-size:18px;padding-left:12px;width:44px}
 #grupos th:first-child{padding-left:12px}
 #grupos tbody tr:nth-child(-n+2){background:linear-gradient(90deg,#1f3fff4d,#1f3fff0d 60%,transparent)}
-#grupos tbody tr:nth-child(-n+2) td:first-child{box-shadow:inset 4px 0 #f5c842;color:#f5c842}
+#grupos tbody tr:nth-child(-n+2) td:first-child{box-shadow:inset 4px 0 #ffd21f;color:#ffd21f}
 #grupos td.pts{font-size:20px}
 #grupos .par .eq,#champions td .eq{display:inline-flex;align-items:center;gap:12px;font-weight:700}
 #grupos .par .eq i{font-style:normal;font-size:26px;line-height:1;filter:drop-shadow(0 3px 6px #0009)}
 /* Partidos del grupo como duelos, por jornada */
 #grupos .par li{grid-template-columns:1fr 44px 1fr;min-height:54px;border:0;margin-top:6px;padding:0 14px;border-radius:10px;background:linear-gradient(90deg,#ffffff12,#ffffff05 50%,#ffffff12)}
 #grupos .par li .eq:last-child{flex-direction:row-reverse;justify-self:end;text-align:right}
-#grupos .par li b{display:grid;place-items:center;width:38px;height:30px;justify-self:center;border-radius:6px;font-stretch:125%;font-weight:900;font-size:12px;text-transform:uppercase;color:#0a0b12;background:#f5c842;transform:skewX(-10deg)}
+#grupos .par li b{display:grid;place-items:center;width:38px;height:30px;justify-self:center;border-radius:6px;font-stretch:125%;font-weight:900;font-size:12px;text-transform:uppercase;color:#0a0b12;background:#ffd21f;transform:skewX(-10deg)}
 #grupos .par li b.ya{color:#fff;background:#1f3fff;font-size:14px;width:auto;min-width:44px;padding:0 6px}
 #grupos .par .jor-g{display:block;min-height:0;margin-top:16px;padding:0;background:none;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#a9b6ff}
 #grupos .par .jor-g:first-child{margin-top:0}
@@ -1187,10 +1187,10 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 .camino button{border-radius:0;padding:13px 24px;font-stretch:115%;font-weight:850;text-transform:uppercase;font-size:14px;letter-spacing:.03em;background:linear-gradient(180deg,#1a1d2a,#0f111a);border-color:#ffffff1f;transform:skewX(-10deg)}
 .camino li:not(:last-child) button::after{color:var(--t1)}
 .camino button[aria-pressed=true]{background:linear-gradient(160deg,#4460ff,#1f3fff 60%,#1229b8);border-color:#6f85ff;box-shadow:0 12px 30px -12px #1f3fff}
-.camino .fin button{border-color:#f5c842;color:#f5c842}
-.camino .fin button[aria-pressed=true]{background:linear-gradient(160deg,#ffe48a,#f5c842 55%,#c9921c);color:#14100a;box-shadow:0 12px 30px -12px #f5c842}
+.camino .fin button{border-color:#ffd21f;color:#ffd21f}
+.camino .fin button[aria-pressed=true]{background:linear-gradient(160deg,#ffe48a,#ffd21f 55%,#c9921c);color:#14100a;box-shadow:0 12px 30px -12px #ffd21f}
 .camino button:active{transform:skewX(-10deg) scale(.97)}
-@media (hover:hover){.camino button:hover{transform:skewX(-10deg) translateY(-2px);border-color:#ffffff4d}.camino .fin button:hover{border-color:#f5c842}}
+@media (hover:hover){.camino button:hover{transform:skewX(-10deg) translateY(-2px);border-color:#ffffff4d}.camino .fin button:hover{border-color:#ffd21f}}
 .ll-cab h3{font-size:clamp(26px,3.6vw,56px);line-height:1}
 .ll-cab p{font-size:16px;color:#c9ccd6}
 /* Llaves: boleto con número gigante, esquina cortada y borde de color */
@@ -1206,9 +1206,9 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 @media(hover:hover){.llave:hover{background:linear-gradient(150deg,#26307a,#141935 55%,#0d1020)}.llave:hover::after{translate:-8px 0}}
 /* Final: la copa al centro */
 .llaves--1{grid-template-columns:minmax(0,760px)}
-.llaves--1 .llave{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px 24px;padding:36px 32px;background:radial-gradient(ellipse 60% 100% at 50% 30%,#f5c8424d,transparent 70%),linear-gradient(150deg,#1b2145,#0b0d15);box-shadow:inset 0 4px #f5c842}
-.ll-copa{grid-column:2;grid-row:1/3;width:clamp(84px,11vw,140px);color:#f5c842;filter:drop-shadow(0 10px 26px #f5c84280)}
-.llaves--1 .ll-n{grid-column:1/-1;grid-row:4;text-align:center;margin:12px 0 0;font-size:14px;color:#f5c842}
+.llaves--1 .llave{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px 24px;padding:36px 32px;background:radial-gradient(ellipse 60% 100% at 50% 30%,#ffd21f4d,transparent 70%),linear-gradient(150deg,#1b2145,#0b0d15);box-shadow:inset 0 4px #ffd21f}
+.ll-copa{grid-column:2;grid-row:1/3;width:clamp(84px,11vw,140px);color:#ffd21f;filter:drop-shadow(0 10px 26px #ffd21f80)}
+.llaves--1 .ll-n{grid-column:1/-1;grid-row:4;text-align:center;margin:12px 0 0;font-size:14px;color:#ffd21f}
 .llaves--1 .ll-e{grid-row:1/3;font-size:clamp(15px,1.6vw,20px);flex-direction:column;text-align:center;justify-content:center}
 .llaves--1 .ll-copa~.ll-e{grid-column:1}.llaves--1 .ll-vs~.ll-e{grid-column:3}
 .llaves--1 .ll-vs{grid-column:2;grid-row:3;margin:0;text-align:center;font-size:18px}
@@ -1236,9 +1236,9 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 @media(hover:hover){.tor:hover .tor-pase{transform:translateY(-6px) rotate(2deg)}}
 .tor h3{font-size:clamp(40px,5.4vw,92px);line-height:.92;max-width:6em}
 .tor .espera{max-width:60%}.tor .espera i{flex:none}
-.tor dl{background:#ffffff24}.tor dl div{background:#070a1ee6;box-shadow:inset 0 3px #f5c842}
+.tor dl{background:#ffffff24}.tor dl div{background:#070a1ee6;box-shadow:inset 0 3px #ffd21f}
 .tor dd{font-weight:800}
-.aviso{position:relative;isolation:isolate;overflow:hidden;border:1px solid #f5c84259;background:radial-gradient(ellipse 90% 60% at 100% 100%,#f5c84238,transparent 70%),linear-gradient(160deg,#12141f,#0a0b12)}
+.aviso{position:relative;isolation:isolate;overflow:hidden;border:1px solid #ffd21f59;background:radial-gradient(ellipse 90% 60% at 100% 100%,#ffd21f38,transparent 70%),linear-gradient(160deg,#12141f,#0a0b12)}
 .aviso::after{content:"";position:absolute;z-index:-1;right:-8%;bottom:16%;width:78%;aspect-ratio:900/393;background:url(img/premio-fichas.webp) center/contain no-repeat;opacity:.9}
 .aviso .a{font-size:clamp(26px,2.8vw,46px);line-height:1}
 .aviso p{color:#c9ccd6}
@@ -1252,7 +1252,7 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
  .camino{gap:8px}.camino button{padding:11px 14px;font-size:12px}
  .llave{padding:14px}.llave::after{font-size:44px;right:10px;bottom:auto;top:14px;-webkit-text-stroke-width:1px}
  .llaves--1 .llave{padding:26px 12px;gap:4px 10px}
- .tor .espera{max-width:none}.k.tor>img.tor-pase{height:auto;width:26%;top:66px}.tor h3{max-width:4em}.tor dl div{box-shadow:inset 3px 0 #f5c842}
+ .tor .espera{max-width:none}.k.tor>img.tor-pase{height:auto;width:26%;top:66px}.tor h3{max-width:4em}.tor dl div{box-shadow:inset 3px 0 #ffd21f}
  .aviso{min-height:380px}
  #champions .formato li{padding:16px}
  #grupos .par li{padding:0 10px}#grupos .par .eq{gap:8px}#grupos .par .eq i{font-size:22px}
