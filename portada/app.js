@@ -44,10 +44,10 @@ if (campeones?.length) {
   /* Salón de campeones: 5 en fila, el más reciente al centro; al elegir uno pasa al frente */
   const orden = [3, 1, 0, 2, 4].filter(i => top[i]);
   const roster = $('[data-e-roster]');
-  const pie = c => { const t = campeones.filter(x => x.jugador === c.jugador).length;
-    return `<p class="lu-eti">Campeón · Torneo ${c.torneo}${c.apodo ? ` · ${esc(c.apodo)}` : ''}</p><p class="lu-nick">${esc(c.jugador)}</p><p class="lu-dato">${t > 1 ? `${t} títulos · ` : ''}${c.jugadores ? `${esc(c.jugadores)} jugadores` : 'FC Mobile'}</p>`; };
+  const pie = c => { const suyos = campeones.filter(x => x.jugador === c.jugador).map(x => x.torneo), t = suyos.length;
+    return `<p class="lu-eti">Campeón · ${t > 1 ? `Torneos ${suyos.slice(0, -1).join(', ')} y ${suyos.at(-1)}` : `Torneo ${c.torneo}`}${c.apodo ? ` · ${esc(c.apodo)}` : ''}</p><p class="lu-nick">${esc(c.jugador)}</p><p class="lu-dato">${t > 1 ? `${t} títulos` : c.jugadores ? `${esc(c.jugadores)} jugadores` : 'FC Mobile'}</p>`; };
   roster.innerHTML = `<div class="lu-fila">${orden.map(i => { const c = top[i];
-    return `<button type="button" class="lu" data-lu="${i}" aria-pressed="${i === 0}" aria-label="Ver a ${esc(c.jugador)}, campeón del torneo ${c.torneo}">${retrato(c, FOTOS[i])}</button>`; }).join('')}</div><div class="lu-pie" aria-live="polite">${pie(top[0])}</div>`;
+    return `<button type="button" class="lu" data-lu="${i}" aria-pressed="${i === 0}" aria-label="Ver a ${esc(c.jugador)}, campeón del torneo ${c.torneo}">${retrato(c.portada ? { ...c, ilustracion: c.portada } : c, FOTOS[i])}</button>`; }).join('')}</div><div class="lu-pie" aria-live="polite">${pie(top[0])}</div>`;
   const botones = $$('.lu', roster), caja = $('.lu-pie', roster);
   botones.forEach(b => b.addEventListener('click', () => { botones.forEach(x => x.setAttribute('aria-pressed', x === b)); caja.innerHTML = pie(top[+b.dataset.lu]); }));
 }

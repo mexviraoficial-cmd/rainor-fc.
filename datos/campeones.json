@@ -204,7 +204,8 @@
       "Estrella plateada",
       "Cristal rosa",
       "Corte inclinado"
-    ]
+    ],
+    "portada": "img/portada-09.webp"
   },
   {
     "torneo": 10,
@@ -227,7 +228,8 @@
       "Cinta de plata",
       "Cinta de cobre",
       "Base negra"
-    ]
+    ],
+    "portada": "img/portada-10.webp"
   },
   {
     "torneo": 11,
@@ -296,7 +298,8 @@
       "Metal naranja",
       "Cintas plateadas",
       "Giro completo"
-    ]
+    ],
+    "portada": "img/portada-13.webp"
   },
   {
     "torneo": 14,
@@ -319,7 +322,8 @@
       "Corona dorada",
       "Torres moradas",
       "Estrellas alrededor"
-    ]
+    ],
+    "portada": "img/portada-14.webp"
   },
   {
     "torneo": 15,
@@ -342,6 +346,7 @@
       "Media luna",
       "Cinta dorada",
       "Columna azul"
-    ]
+    ],
+    "portada": "img/portada-15.webp"
   }
 ]
