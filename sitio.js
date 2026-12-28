@@ -157,9 +157,24 @@ if (campeones?.length) {
   const copas = (j, t) => hayT ? `<span class="tr">${cuales(j).map(n => FT[n] ? `<img class="trofeo trofeo-f" src="${esc(FT[n])}" width="34" height="80" alt="${t ? `Trofeo del Torneo ${n}` : ''}" loading="lazy" decoding="async">` : TROFEOS.trofeo(n, t ? `Trofeo del Torneo ${n}` : '')).join('')}</span>` : '';
   const vit = C.filter(c => c.trofeo);
   const trofeoLi = c => `<li><img src="${esc(c.trofeo)}" width="340" height="900" alt="Trofeo del Torneo ${c.torneo}" loading="lazy" decoding="async"><b>Torneo ${c.torneo}</b><span>${esc(c.jugador)}</span></li>`;
-  /* Vitrina: los 5 más recientes a la vista; los anteriores en un carrusel horizontal con flechas */
-  if (vit.length) fama.insertAdjacentHTML('beforeend', `<div class="vitrina"><p class="ceja">Trofeos de Rainor FC</p><ul>${vit.slice(0, 5).map(trofeoLi).join('')}</ul>${vit.length > 5 ? `<p class="vit-mas">Torneos anteriores</p><div class="vit-car"><button type="button" class="vit-p" data-vit="-1" aria-label="Ver trofeos anteriores">‹</button><ul class="vit-l">${vit.slice(5).map(trofeoLi).join('')}</ul><button type="button" class="vit-n" data-vit="1" aria-label="Ver más trofeos">›</button></div>` : ''}</div>`);
-  document.querySelectorAll('[data-vit]').forEach(b => b.onclick = () => { const l = b.closest('.vit-car').querySelector('.vit-l'); l.scrollBy({ left: +b.dataset.vit * l.clientWidth * .8, behavior: 'smooth' }); });
+  /* Vitrina: los 6 más recientes a la vista; los anteriores en un carrusel con flechas, barra de avance y arrastre táctil */
+  const VISTOS = 6, flecha = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  if (vit.length) fama.insertAdjacentHTML('beforeend', `<div class="vitrina"><p class="ceja">Trofeos de Rainor FC</p><ul class="vit-g">${vit.slice(0, VISTOS).map(trofeoLi).join('')}</ul>${vit.length > VISTOS ? `<div class="vit-car" role="group" aria-label="Trofeos de torneos anteriores"><div class="vit-cab"><p class="vit-mas">Torneos anteriores</p><div class="vit-fl"><button type="button" data-vit="-1" aria-label="Trofeos previos">${flecha('M15 5l-7 7 7 7')}</button><button type="button" data-vit="1" aria-label="Trofeos siguientes">${flecha('M9 5l7 7-7 7')}</button></div></div><ul class="vit-l" tabindex="0" aria-label="Trofeos anteriores, desliza para ver más">${vit.slice(VISTOS).map(trofeoLi).join('')}</ul><div class="vit-b" aria-hidden="true"><i></i></div></div>` : ''}</div>`);
+  const vc = fama.querySelector('.vit-car');
+  if (vc) {
+    const l = vc.querySelector('.vit-l'), bs = [...vc.querySelectorAll('[data-vit]')], barra = vc.querySelector('.vit-b i');
+    const pinta = () => {
+      const max = l.scrollWidth - l.clientWidth, x = l.scrollLeft, ancho = l.clientWidth / (l.scrollWidth || 1);
+      bs[0].disabled = x < 4; bs[1].disabled = x > max - 4;
+      vc.classList.toggle('ini', x < 4); vc.classList.toggle('fin', x > max - 4);
+      barra.style.width = ancho * 100 + '%'; barra.style.left = (max > 0 ? x / max : 0) * (1 - ancho) * 100 + '%';
+    };
+    bs.forEach(b => b.onclick = () => {
+      const paso = l.children[1].offsetLeft - l.children[0].offsetLeft, n = Math.max(1, Math.floor((l.clientWidth + 12) / paso));
+      l.scrollBy({ left: +b.dataset.vit * n * paso, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+    });
+    l.addEventListener('scroll', pinta, { passive: true }); new ResizeObserver(pinta).observe(l); pinta();
+  }
   filas.forEach((li, i) => { li.dataset.i = i; li.tabIndex = 0; li.querySelector(':scope>b').insertAdjacentHTML('beforebegin', copas(top[i][0], 1)); });
   /* Gráfica de pastel: una rebanada por torneo, juntas por campeón; al elegir un campeón (en la lista o en la gráfica) se resalta */
   const pastel = $('[data-pastel]');
