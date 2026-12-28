@@ -1282,12 +1282,21 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 .ba-n dt,.ba-n dd{font-family:Gaming,Archivo,sans-serif;text-transform:uppercase}
 .ba-n dd{font-weight:700;letter-spacing:.02em}
 
-/* Vitrina: torneos anteriores en carrusel */
-.vitrina .vit-mas{margin:28px 0 0;font-family:Gaming,Archivo,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:#9aa3bd}
-.vitrina .vit-car{position:relative}
-.vitrina .vit-l{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;list-style:none;margin:16px 0 0;padding:0 0 8px}
+/* Vitrina: 6 recientes a la vista y los anteriores en carrusel */
+.vitrina .vit-g{grid-template-columns:repeat(6,minmax(0,1fr))}
+.vitrina .vit-car{margin-top:32px;min-width:0}
+.vitrina .vit-cab{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.vitrina .vit-mas{margin:0;font-size:20px;font-weight:800;color:#fff}
+.vitrina .vit-fl{display:flex;gap:8px}
+.vitrina .vit-fl button{display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid #ffffff2e;border-radius:50%;background:#0b0e1a;color:#fff;cursor:pointer;transition:background .2s,border-color .2s,opacity .2s}
+.vitrina .vit-fl button:disabled{opacity:.3;cursor:default}
+@media(hover:hover){.vitrina .vit-fl button:not(:disabled):hover{background:#1f3fff;border-color:#1f3fff}}
+.vitrina .vit-fl button:focus-visible,.vitrina .vit-l:focus-visible{outline:2px solid #8b9bff;outline-offset:3px}
+.vitrina .vit-l{position:relative;display:flex;gap:12px;margin:16px 0 0;padding:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;--a:36px;--z:36px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--a),#000 calc(100% - var(--z)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--a),#000 calc(100% - var(--z)),transparent)}
+.vitrina .vit-car.ini .vit-l{--a:0px}.vitrina .vit-car.fin .vit-l{--z:0px}
 .vitrina .vit-l::-webkit-scrollbar{display:none}
-.vitrina .vit-l li{flex:0 0 calc((100% - 36px)/4);scroll-snap-align:start}
-.vitrina .vit-p,.vitrina .vit-n{position:absolute;top:45%;translate:0 -50%;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#050608e6;color:#fff;font-size:26px;line-height:1;cursor:pointer}
-.vitrina .vit-p{left:-10px}.vitrina .vit-n{right:-10px}
-@media(max-width:720px){.vitrina .vit-l li{flex-basis:calc((100% - 8px)/2)}}
+.fama .vitrina .vit-l li{flex:0 0 calc((100% - 48px)/4.5);min-width:0;scroll-snap-align:start}
+.vitrina .vit-b{position:relative;height:3px;margin-top:18px;border-radius:3px;background:#ffffff1f;overflow:hidden}
+.vitrina .vit-b i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:#4d6bff}
+@media(max-width:1000px){.vitrina .vit-g{grid-template-columns:repeat(3,minmax(0,1fr))}.fama .vitrina .vit-l li{flex-basis:calc((100% - 24px)/2.5)}}
+@media(max-width:720px){.vitrina .vit-g{grid-template-columns:repeat(2,minmax(0,1fr))}.vitrina .vit-g li:first-child{grid-column:auto}.fama .vitrina .vit-l li{flex-basis:calc((100% - 8px)/1.6)}}
