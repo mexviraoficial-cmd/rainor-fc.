@@ -648,7 +648,6 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
 .pastel-g{position:relative}
 .pastel svg{width:100%;height:auto;display:block;overflow:visible}
 .pastel path{stroke:var(--carta,#101116);stroke-width:2;stroke-linejoin:round;cursor:pointer;transform-box:view-box;transform-origin:100px 100px;transition:opacity .25s var(--ease),transform .25s var(--ease)}
-.pastel .p2{fill:#a3b0ff}.pastel .p1{fill:#4d6bff}
 .pastel.sel path:not(.on){opacity:.22}
 .pastel path.on{transform:scale(1.035)}
 .anim .fama:not(.vista) .pastel path{opacity:0;transform:scale(.92)}
@@ -662,7 +661,6 @@ nav#menu .drop-m a.aqui:not(.redes a){background:#1a1d2a}
 .pastel-c .trofeo{width:38px;height:47px}
 .pastel-l{display:flex;gap:20px;margin:16px 0 0;font-size:14px;color:var(--suave)}
 .pastel-l i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
-.pastel-l .p2{background:#a3b0ff}.pastel-l .p1{background:#4d6bff}
 @media(max-width:720px){.pastel{margin-inline:auto}.pastel-l{justify-content:center}.trofeo{width:26px;height:32px}.fama li{gap:10px}.pastel-c .trofeo{width:32px;height:40px}}
 
 /* Competencias: fotos reales difuminadas detrás de las tarjetas (una o tres juntas si el espacio es grande) */
@@ -1344,3 +1342,35 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 #ficha .fi .fi-t{inset:6% 0;height:88%;object-fit:contain;object-position:50% 50%;filter:drop-shadow(0 20px 30px #000)}
 #ficha.es-trofeo .fx-ap{margin-top:12px}#ficha.es-trofeo .fx-h{margin-top:8px;font-size:18px}
 .anim #ficha.cambia .fi .fi-t{animation:ficha-t .8s var(--ease)}
+/* Salón de la fama: bicampeones en grande, los demás en tarjetas y cada torneo con su color */
+.fama{background:radial-gradient(60% 420px at 12% 0,#4d6bff2e,transparent 75%),radial-gradient(50% 420px at 95% 120px,#ff7a2f1c,transparent 75%),var(--carta)}
+[data-fama]{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fama [data-fama] li{position:relative;display:flex;align-items:center;gap:12px;margin:0;padding:12px 14px;border:0;border-radius:14px;cursor:pointer;background:linear-gradient(100deg,color-mix(in srgb,var(--ac) 24%,transparent),transparent 70%),#0b0c13;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 32%,transparent);transition:translate .25s var(--ease),box-shadow .25s}
+.fama [data-fama] li.on{box-shadow:inset 0 0 0 2px var(--ac),0 14px 34px -18px var(--ac)}
+@media(hover:hover){.fama [data-fama] li:hover{translate:0 -3px}}
+.fm-b{position:absolute;inset:0;z-index:2;border-radius:inherit}
+.fm-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fm-t strong{font-family:Gaming,Archivo,sans-serif;font-weight:700;font-size:18px;line-height:1.15;overflow-wrap:anywhere}
+.fm-t small{font-size:13px;color:#c0c4d2}
+.fama [data-fama] .av{flex:none;width:54px;height:54px;border:2px solid var(--ac);object-position:50% 50%}
+.fama [data-fama] .uno .trofeo{width:auto;height:52px}
+.fama [data-fama] li.gran{min-height:250px;padding:20px;align-items:flex-end;overflow:hidden;background:#0b0c13}
+.gr-p{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 14%;transition:scale .5s var(--ease)}
+@media(hover:hover){.gran:hover .gr-p{scale:1.05}}
+.gran::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#050608f5 6%,color-mix(in srgb,var(--ac) 40%,#050608cc) 42%,transparent 80%)}
+.gran .fm-t{position:relative;z-index:1}
+.gran .fm-t strong{font-size:clamp(22px,1.9vw,30px)}
+.fm-n{align-self:flex-start;margin-bottom:6px;padding:4px 12px;border-radius:99px;background:var(--ac);color:#07080c;font-size:14px;font-weight:800}
+.fm-t em{font-style:normal;font-weight:700;color:color-mix(in srgb,var(--ac) 45%,#fff)}
+.gran .fm-t small{font-size:14px;color:#e6e8f0}
+.fama [data-fama] .gran .tr{position:absolute;right:0;bottom:0;gap:6px}.fama [data-fama] .gran .trofeo{width:auto;height:84px;filter:drop-shadow(0 8px 12px #000)}
+.pastel{width:min(430px,100%)}
+.pastel path{stroke:#0d0e14;stroke-width:3}
+.pastel-av{width:13.5%;border-color:var(--ac)}.pastel-av img{object-position:50% 50%}
+.pastel-av:hover,.pastel-av:focus-visible,.pastel-av.on{border-color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 60%,transparent)}
+.pastel-l{justify-content:center;margin-top:8px}
+@media(min-width:721px){.fama li.extra{display:flex}.fama .mas{display:none}}
+@media(max-width:720px){[data-fama]{grid-template-columns:1fr}.fama.todos [data-fama] li.extra{display:flex}.fama [data-fama] li.extra{display:none}.fama [data-fama] li.gran{min-height:230px}}
+.gran .fm-t>:not(.tr):not(.fm-n){padding-right:92px}
+@media(max-width:1000px){.pastel{margin-inline:auto}}
+@media(min-width:721px){[data-fama] li.uno:last-child:nth-child(odd){grid-column:1/-1}}
