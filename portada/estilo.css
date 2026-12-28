@@ -365,3 +365,11 @@ html{overflow-x:clip}
 .esp-com .e-cab .e-dato{color:var(--cr);letter-spacing:.06em;line-height:1.45;font-size:17px;margin-top:34px}
 .esp-com .e-enlace{font-stretch:75%;font-weight:900;font-style:normal;font-size:1.2rem;letter-spacing:.02em}
 @media (min-width:900px){.esp-com .tt{font-size:clamp(3.3rem,5.5vw,7rem)}.esp-com .e-enlace{font-size:clamp(1rem,1.3vw,1.4rem);letter-spacing:.02em}.esp-com .e-cab .e-dato{font-size:clamp(13px,1.05vw,19px)}.esp-com .e-cab .e-eti{font-size:clamp(12px,.95vw,17px)}}
+/* El texto se centra con las fotos; el recuadro del campeón va en su propio renglón, debajo */
+@media (min-width:900px){
+ .esp-com .e-roster{grid-template-areas:"cab lu" "enl lu" ". pie";grid-template-rows:auto auto auto}
+ .esp-com .lineup{display:contents}
+ .esp-com .lu-fila{grid-area:lu;min-width:0}
+ .esp-com .lu-pie{grid-area:pie}
+ .esp-com .e-enlace{margin-top:24px}
+}
