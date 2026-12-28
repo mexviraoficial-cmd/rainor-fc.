@@ -1374,3 +1374,12 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 .gran .fm-t>:not(.tr):not(.fm-n){padding-right:92px}
 @media(max-width:1000px){.pastel{margin-inline:auto}}
 @media(min-width:721px){[data-fama] li.uno:last-child:nth-child(odd){grid-column:1/-1}}
+/* Una sola idea por sección: títulos, torneos y campeones; el detalle sale al tocar */
+@media(min-width:721px){[data-fama]{grid-template-columns:repeat(6,minmax(0,1fr))}.fama [data-fama] li.gran{grid-column:span 3;min-height:290px}.fama [data-fama] li.uno{grid-column:span 2}.fama [data-fama] li.uno.cola2{grid-column:span 3}.fama [data-fama] li.uno.cola1{grid-column:1/-1}}
+.gran .fm-t>:not(.tr):not(.fm-n){padding-right:0}
+.fm-n{font-size:15px}.fm-t small{font-size:14px}
+.fama .vitrina li b{margin-top:16px}
+.vt-b{margin:0}
+.fc-t{left:14px;right:14px;bottom:16px}.fc-t b{font-size:20px}
+.fc-p::after{background:linear-gradient(to top,color-mix(in srgb,var(--ac) 38%,#050608) 0,#050608a6 22%,transparent 46%)}
+@media(max-width:1000px){.fc-t{left:10px;right:8px}.fc-t b{font-size:15px;letter-spacing:-.02em}}
