@@ -59,3 +59,7 @@
 #portada .e-cta .to{margin-top:clamp(30px,2.6vw,48px)}
 .prox .aviso{border:1px solid #1f3fff66;background:radial-gradient(ellipse 80% 70% at 100% 100%,#1f3fff4d,transparent 72%),#0a0d1c}
 @media(min-width:721px) and (max-width:1000px){.prox .aviso::after{width:32%;right:1%;bottom:38%}.prox .aviso p{max-width:58%}}
+/* "También en Rainor FC" en un solo renglón */
+#t-tab.to{display:flex;align-items:center;gap:.22em;width:max-content;max-width:none;rotate:-1.5deg;font-size:clamp(36px,8.6vw,150px);margin-bottom:clamp(34px,3.6vw,64px)}
+#t-tab.to :is(.to-1,.to-2){margin:0!important}#t-tab.to .to-1{padding-bottom:.02em}
+@media(max-width:480px){#t-tab.to{font-size:9.6vw}}
