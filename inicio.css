@@ -157,3 +157,7 @@ body:has(#portada:not([hidden])) header:not(.solido):not(.abierto){background:no
 #portada .e-cta{margin:calc(-1*var(--ct)) 0 0 calc(50% - 50vw);clip-path:polygon(0 0,100% calc(var(--ct)*.68),100% 100%,0 100%);padding-top:calc(var(--ct) + clamp(50px,6vw,110px));padding-bottom:calc(var(--ct) + clamp(50px,6vw,110px))}
 #portada .e-cta>.nu-fr{position:absolute;z-index:2}
 #portada .patro:not([hidden]){position:relative;z-index:2;margin-top:0;margin-bottom:var(--ct);background:#050608}
+/* Discord: aire negro entre las franjas y la foto, como en "También en Rainor FC" */
+#portada .e-cta{--ne:calc(var(--ct) + clamp(28px,3.2vw,60px));background:#050608;padding-top:calc(var(--ne) + clamp(44px,5vw,96px));padding-bottom:calc(var(--ne) + clamp(44px,5vw,96px))}
+#portada .e-cta>.cta-fondo{inset:var(--ne) 0}
+#portada .e-cta>.e-fondo-txt{bottom:var(--ne)}
