@@ -1395,3 +1395,10 @@ html.anim .cab:not(.vista) .cab-luz{transform:scaleX(0)}
 #ficha.es-trofeo dl{grid-template-columns:auto 1fr}
 @media(min-width:760px){#ficha[open]{height:min(662px,92svh)}#ficha .fx-h{font-size:19px;line-height:1.5}#ficha .fd{overflow:hidden}#ficha .fx{flex:1;min-height:0;overflow:auto;margin:-4px;padding:4px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ac) 60%,transparent) transparent}#ficha .fb{padding-top:16px}}
 .anim #ficha.cambia .fx-l{animation:ficha-x .5s var(--ease) backwards .24s}
+/* Próximo torneo: trofeo y pase estelar juntos */
+.tor-arte{position:absolute;inset:74px 3% auto auto;z-index:-1;height:clamp(184px,20vw,318px);display:flex;align-items:flex-end}
+.tor-arte .tor-pase{height:88%;width:auto;object-fit:contain;filter:drop-shadow(0 18px 34px #000a);transition:transform .5s var(--mov-entra)}
+.tor-arte.con .tor-tro{position:relative;z-index:1;height:100%;width:auto;max-width:none;object-fit:contain;filter:drop-shadow(0 18px 28px #000c) drop-shadow(0 0 30px #2fc58a66);transition:transform .5s var(--mov-entra)}
+.tor-arte.con .tor-pase{height:58%;margin-left:-14px;align-self:center}
+@media(hover:hover){.tor:hover .tor-tro{transform:translateY(-6px) rotate(-2deg)}}
+@media(max-width:720px){.tor .top{order:-2}.tor-arte{order:-1;position:static;align-self:center;height:230px}.tor h3{max-width:none}}
