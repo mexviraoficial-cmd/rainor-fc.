@@ -269,7 +269,7 @@ if (torneos) {
   /* Franja del próximo torneo: los datos se activan de uno en uno (5 s, los cuenta la línea de arriba) y el activo muestra su dibujo */
   const ba = $('[data-ba]');
   if (ba && t) { const cel = [...ba.querySelectorAll('dl>div')], L = +t.lugares || 48, tag = (n, x = '') => Array.from({ length: n }, (_, i) => `<i style="--i:${i}">${x}</i>`).join('');
-    $('[data-ba-r]').innerHTML = tag(+t.numero || 16); $('[data-ba-ya]').textContent = campeones.length; $('[data-ba-l]').innerHTML = tag(Math.min(L, 96));
+    $('[data-ba-l]').innerHTML = tag(Math.min(L, 96));
     if (!(L % 4) && L <= 64) $('[data-ba-g]').innerHTML = tag(L / 4, '<u></u><u></u><u></u><u></u>');
     const activa = c => { if (c.classList.contains('act')) return; cel.forEach(x => x.classList.toggle('act', x === c)); };
     cel.forEach((c, i) => { const l = document.createElement('i'); l.className = 'ba-t'; l.setAttribute('aria-hidden', 'true'); c.append(l); l.onanimationend = e => { e.stopPropagation(); activa(cel[(i + 1) % cel.length]); }; c.onpointerenter = e => e.pointerType === 'mouse' && activa(c); c.onclick = () => activa(c); });
