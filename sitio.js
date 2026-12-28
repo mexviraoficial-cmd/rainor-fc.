@@ -88,8 +88,24 @@ if (campeones?.length) {
   if ($('[data-tri]')) $('[data-tri]').innerHTML = C.slice(0, 3).map((c, i) => c.ilustracion
     ? `<button type="button" class="k tilt ilu" data-i="${i}"><img class="ilu-img" src="${esc(c.ilustracion)}" width="900" height="1200" alt="" loading="lazy" decoding="async" onerror="this.src='img/${FOTOS[i]}-900.webp';this.onerror=null;this.closest('.ilu').classList.add('sin')"><span class="ilu-tag">Ilustración creada con IA</span><div class="ilu-tx"><p>Torneo ${c.torneo}${c.apodo ? ` · ${esc(c.apodo)}` : ''}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></div></button>`
     : `<button type="button" class="k tilt" data-i="${i}">${foto(FOTOS[i], '(max-width:720px) 130vw,33vw')}<p>Torneo ${c.torneo}</p><h3 class="a nick">${esc(c.jugador)}</h3><span class="b">Ver torneo</span></button>`).join('');
-  const llena = () => { const c = C[n], o = campeones.filter(x => x.jugador === c.jugador && x !== c).map(x => x.torneo); d.querySelector('.fi').innerHTML = c.ilustracion ? `<img class="fi-ilu" src="${esc(c.ilustracion)}" width="864" height="1152" decoding="async" referrerpolicy="no-referrer" alt="Póster de ${esc(c.jugador)}, creado con IA" onerror="this.onerror=null;this.src='img/${FOTOS[n % 5]}-900.webp'">` : foto(FOTOS[n % 5], '520px'); $('#ft').textContent = 'Torneo ' + c.torneo; { d.querySelector('.fi-tr')?.remove(); if (c.trofeo) d.querySelector('.fi').insertAdjacentHTML('beforeend', `<img class="fi-tr" src="${esc(c.trofeo)}" width="340" height="900" alt="Trofeo del Torneo ${c.torneo}">`); } d.querySelector('dl').innerHTML = [['Campeón', c.jugador], ['Jugadores', c.jugadores], ['Premio', c.premio || '1 pase estelar'], ['También ganó', o.length && 'Torneo ' + y(o)]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join(''); d.querySelector('[data-f="-1"]').disabled = n === C.length - 1; d.querySelector('[data-f="1"]').disabled = n === 0; };
-  $$('[data-i]').forEach(b => b.onclick = () => { n = +b.dataset.i; llena(); d.showModal(); });
+  /* Ficha del campeón: póster, trofeo, historia y estilo. Color, historia y estilo salen de campeones.json */
+  const llena = () => {
+    const c = C[n], otros = campeones.filter(x => x.jugador === c.jugador && x !== c).map(x => x.torneo), respaldo = `img/${FOTOS[n % 5]}-900.webp`;
+    d.style.setProperty('--ac', /^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#4d6bff');
+    d.querySelector('.fi').innerHTML = c.ilustracion ? `<img class="fi-ilu" src="${esc(c.ilustracion)}" width="864" height="1152" decoding="async" referrerpolicy="no-referrer" alt="Póster de ${esc(c.jugador)}, creado con IA" onerror="this.onerror=null;this.src='${respaldo}'">` : foto(FOTOS[n % 5], '520px');
+    d.querySelector('.fx').innerHTML = `<div class="fx-c"><div><p class="fx-k">Campeón · Torneo ${c.torneo}</p><h2 id="ft">${esc(c.jugador)}</h2>${c.apodo ? `<p class="fx-ap">“${esc(c.apodo)}”</p>` : ''}</div>${c.trofeo ? `<img class="fx-tr" src="${esc(c.trofeo)}" width="340" height="900" alt="Trofeo del Torneo ${c.torneo}">` : ''}</div>`
+      + (c.historia ? `<p class="fx-h">${esc(c.historia)}</p>` : '')
+      + (c.estilo?.length ? `<ul class="fx-e" aria-label="Su estilo">${c.estilo.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : '')
+      + `<dl>${[['Jugadores', c.jugadores], ['Títulos', otros.length + 1], ['Premio', c.premio || '1 pase estelar']].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>`
+      + (otros.length ? `<p class="fx-o">También ganó ${otros.map(t => `<button type="button" data-ir="${t}">Torneo ${t}</button>`).join(' ')}</p>` : '');
+    d.querySelector('[data-f="-1"]').disabled = n === C.length - 1; d.querySelector('[data-f="1"]').disabled = n === 0;
+    d.querySelector('.fd').scrollTop = 0; d.scrollTop = 0;
+    d.classList.remove('cambia'); void d.offsetWidth; d.classList.add('cambia');
+  };
+  const ultimo = j => C.findIndex(c => c.jugador === j), colorDe = j => { const x = C[ultimo(j)].color; return /^#[0-9a-f]{6}$/i.test(x) ? x : '#4d6bff'; };
+  const abre = i => { n = i; llena(); if (!d.open) d.showModal(); d.focus({ preventScroll: true }); d.scrollTop = 0; };
+  $$('[data-i]').forEach(b => b.onclick = () => abre(+b.dataset.i));
+  d.addEventListener('keydown', e => { const k = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (k && C[n + k]) { e.preventDefault(); abre(n + k); } });
   /* Portada: carrusel de una sola imagen. Lámina 0 = Pase Estelar; lámina 1 = campeón actual. Alternan solas, con un fundido suave.
      El tiempo lo marca un elemento invisible (.car-b, 5 s, animationend) para poder pausarlo con CSS. Con "reducir movimiento" solo cambia al deslizar */
   const car = $('[data-car]'), via = $('[data-ini-hero]');
@@ -131,7 +147,7 @@ if (campeones?.length) {
     addEventListener('resize', ajusta); document.fonts?.ready.then(ajusta);
     hoja(1); car.classList.add('car-on');
   }
-  d.onclick = e => { const f = e.target.closest('[data-f]')?.dataset.f; if (e.target === d || f === '0') d.close(); else if (f) { n = Math.max(0, Math.min(C.length - 1, n - f)); llena(); } };
+  d.onclick = e => { const ir = e.target.closest('[data-ir]')?.dataset.ir; if (ir) return abre(C.findIndex(c => c.torneo === +ir)); const f = e.target.closest('[data-f]')?.dataset.f; if (e.target === d || f === '0') d.close(); else if (f) { n = Math.max(0, Math.min(C.length - 1, n - f)); llena(); } };
   const reales = campeones.filter(c => c.jugador && !/por confirmar/i.test(c.jugador)), cuenta = {};
   reales.forEach(c => cuenta[c.jugador] = (cuenta[c.jugador] || 0) + 1);
   const cifra = { torneos: campeones.length, participaciones: campeones.reduce((s, c) => s + (+c.jugadores || 0), 0), distintos: Object.keys(cuenta).length };
@@ -203,18 +219,18 @@ if (campeones?.length) {
     const avs = top.map(([j, v], i) => { const a = ((k2 + v / 2) / total - .25) * 2 * Math.PI; k2 += v;
       return `<button type="button" class="pastel-av" data-i="${i}" aria-pressed="false" aria-label="Ver a ${esc(j)}" style="left:${(50 + 44.5 * Math.cos(a)).toFixed(2)}%;top:${(50 + 44.5 * Math.sin(a)).toFixed(2)}%">${ILU[j] ? `<img src="${esc(ILU[j])}" width="48" height="48" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" onerror="this.onerror=null;this.removeAttribute('src')">` : ''}</button>`; }).join('');
     pastel.querySelector('.pastel-g').insertAdjacentHTML('beforeend', avs);
-    /* Debajo: un póster por campeón en carrusel; también se puede elegir */
+    /* Debajo: un póster por campeón en carrusel; al tocarlo se abre su ficha */
     const flecha = d => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${d ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     fama.insertAdjacentHTML('beforeend', `<div class="fama-carr"><div class="fc-cab"><p class="ceja">Póster de cada campeón</p><div class="vred-f"><button type="button" class="vf" data-d="-1" aria-label="Pósters anteriores">${flecha(0)}</button><button type="button" class="vf" data-d="1" aria-label="Más pósters">${flecha(1)}</button></div></div><div class="fc-riel" tabindex="0" aria-label="Pósters de los campeones">${top.map(([j, v], i) => { const t = cuales(j);
-      return `<button type="button" class="fc-p" data-i="${i}" aria-pressed="false"><img src="${esc(ILU[j] || 'img/duelo-480.webp')}" width="432" height="576" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Póster de ${esc(j)}" onerror="this.onerror=null;this.src='img/duelo-480.webp'"><span class="fc-t"><b>${esc(j)}</b><small>Torneo${t.length > 1 ? 's' : ''} ${y(t)}</small>${copas(j)}</span></button>`; }).join('')}</div></div>`);
+      return `<button type="button" class="fc-p" data-i="${i}" style="--ac:${colorDe(j)}" aria-haspopup="dialog"><img src="${esc(ILU[j] || 'img/duelo-480.webp')}" width="432" height="576" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Póster de ${esc(j)}" onerror="this.onerror=null;this.src='img/duelo-480.webp'"><span class="fc-t"><b>${esc(j)}</b><small>Torneo${t.length > 1 ? 's' : ''} ${y(t)}</small>${copas(j)}<em>Ver su historia</em></span></button>`; }).join('')}</div></div>`);
     const riel = fama.querySelector('.fc-riel'), posters = [...riel.querySelectorAll('.fc-p')], botAv = [...pastel.querySelectorAll('.pastel-av')], [ant, sig] = fama.querySelectorAll('.fama-carr .vf');
     const suave = calma.matches ? 'auto' : 'smooth';
     const tope = () => { const max = riel.scrollWidth - riel.clientWidth - 2; ant.disabled = riel.scrollLeft <= 2; sig.disabled = riel.scrollLeft >= max; };
     fama.querySelector('.fama-carr .vred-f').addEventListener('click', e => { const b = e.target.closest('button'); if (b) riel.scrollBy({ left: +b.dataset.d * riel.clientWidth * .9, behavior: suave }); });
     riel.addEventListener('scroll', tope, { passive: true }); requestAnimationFrame(tope);
-    alMarcar = i => { [...botAv, ...posters].forEach(b => { b.classList.toggle('on', +b.dataset.i === i); b.setAttribute('aria-pressed', +b.dataset.i === fijo); });
+    alMarcar = i => { [...botAv, ...posters].forEach(b => { b.classList.toggle('on', +b.dataset.i === i); if (b.classList.contains('pastel-av')) b.setAttribute('aria-pressed', +b.dataset.i === fijo); });
       const p = posters[i]; if (p && fijo === i) riel.scrollTo({ left: p.offsetLeft - (riel.clientWidth - p.clientWidth) / 2, behavior: suave }); };
-    [...botAv, ...posters].forEach(b => { const i = +b.dataset.i; b.addEventListener('click', () => toca(i)); b.addEventListener('pointerenter', () => sobre(i)); b.addEventListener('pointerleave', fuera); b.addEventListener('focus', () => sobre(i)); b.addEventListener('blur', fuera); });
+    [...botAv, ...posters].forEach(b => { const i = +b.dataset.i; b.addEventListener('click', () => b.classList.contains('fc-p') ? abre(ultimo(top[i][0])) : toca(i)); b.addEventListener('pointerenter', () => sobre(i)); b.addEventListener('pointerleave', fuera); b.addEventListener('focus', () => sobre(i)); b.addEventListener('blur', fuera); });
   }
 }
 
