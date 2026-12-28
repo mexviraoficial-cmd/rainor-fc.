@@ -121,3 +121,6 @@ body:has(#portada:not([hidden])) header:not(.solido):not(.abierto){background:no
 #campeones .e-roster{padding-bottom:calc(.5*var(--ry) + clamp(16px,2vw,34px))}
 @media(prefers-reduced-motion:no-preference){.r4{animation:rayo 5s linear infinite}.r5{animation:rayo 7s linear 1.6s infinite}}
 @keyframes rayo{0%,86%,100%{opacity:1}88%{opacity:.1}90%{opacity:1}92%{opacity:.25}94%{opacity:1}}
+/* Orden de Inicio: azul (campeones), negro (También en Rainor FC), azul (Pase Estelar), negro (números); una tormenta en cada cambio */
+.ini-s.ini-tab{padding-top:calc(.5*var(--ry) + clamp(24px,3vw,56px));padding-bottom:calc(.5*var(--ry) + clamp(16px,2vw,40px))}
+.rayo-2 svg{transform:scaleX(-1)}
