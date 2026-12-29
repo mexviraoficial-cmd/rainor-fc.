@@ -1,0 +1,70 @@
+/* Secciones oscuras: la pared del vestidor (dic 2026).
+   Muro pintado, jugadas con gis, brochazos azules y pósters pegados. */
+.ini-h,.ini-tab,#portada .e-cta{background:linear-gradient(180deg,#050608,transparent 190px,transparent calc(100% - 150px),#050608),#07080d url(img/muro.webp) 50% 0/max(100%,1600px)}
+.ini-h{background:linear-gradient(0deg,#050608,transparent 130px),#07080d url(img/muro.webp) 50% 0/max(100%,1600px)}
+.panel{background:linear-gradient(180deg,transparent 420px,#050608 980px),url(img/muro.webp) 50% 0/max(100%,1600px) auto no-repeat}
+/* Gis */
+.gis{position:absolute;pointer-events:none;overflow:visible;fill:none;stroke:#e9edf8;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.62;-webkit-mask:url(img/tinta.webp) 0 0/260px;mask:url(img/tinta.webp) 0 0/260px}
+.gis .gis-t{opacity:.34}
+.gis-h{z-index:0;left:0;bottom:0;height:100%;width:auto}
+.ini-tab{position:relative}.gis-t2{right:6vw;top:clamp(20px,2.4vw,46px);width:clamp(180px,19vw,370px)}
+#portada .e-cta>.gis-d{position:absolute;z-index:1;left:clamp(330px,22vw,440px);bottom:clamp(30px,3.4vw,70px);width:clamp(240px,23vw,440px)}
+.cab{position:relative}.cab>.gis-c{inset:0;width:100%;height:100%;z-index:-1;opacity:.5}.cab-img>.gis-c{z-index:0}.cab-img>:not(.gis):not(img):not(.fondo-v):not(.cab-gig):not(.cab-luz):not(.cred):not(.cred-g){position:relative;z-index:1}
+/* Reflectores */
+.focos{position:absolute;z-index:0;inset:0;overflow:hidden;pointer-events:none}
+.focos i{position:absolute;top:-12%;left:30%;width:46vw;height:130%;transform-origin:50% 0;rotate:24deg;background:linear-gradient(180deg,#7f9dff5c,#1f3fff1f 55%,transparent 88%);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);filter:blur(10px)}
+.focos i+i{left:auto;right:-6%;rotate:-14deg}
+/* Pintura detrás del premio y del póster */
+.esc{background:none}
+.esc::before,.esc::after{content:"";position:absolute;z-index:0;pointer-events:none}
+.esc::before{inset:4% -4% 2% -13%;rotate:-7deg;background:linear-gradient(100deg,#0f2690,#1f3fff 34%,#2f5bff 70%,#1f3fff);-webkit-mask:url(img/brocha.webp) 50%/100% 100% no-repeat;mask:url(img/brocha.webp) 50%/100% 100% no-repeat}
+.esc::after{inset:-4% 2% 0 -6%;background:linear-gradient(90deg,#ffd21f,#ffd21f 46%,#f6efdc 46.1%);-webkit-mask:url(img/salpica.webp) 50%/cover no-repeat;mask:url(img/salpica.webp) 50%/cover no-repeat}
+.cl{z-index:1}
+.pz img{translate:calc(var(--px,0)*-22px) calc(var(--py,0)*-14px);transition:translate .35s ease-out;filter:drop-shadow(0 22px 26px #000a)}
+.pz img:nth-child(2){translate:calc(var(--px,0)*18px) calc(var(--py,0)*12px)}.pz img:nth-child(3){translate:calc(var(--px,0)*46px) calc(var(--py,0)*26px)}
+/* Póster pegado, con el papel rasgado */
+.cl:not(.cl-pase)::before{content:"";position:absolute;inset:0;background:#f6efdc;-webkit-mask:url(img/rasga-i2.svg) 0 0/100% 100%;mask:url(img/rasga-i2.svg) 0 0/100% 100%}
+.cl>img{-webkit-mask:url(img/rasga-i.svg) 0 0/100% 100%;mask:url(img/rasga-i.svg) 0 0/100% 100%;-webkit-mask-composite:initial;mask-composite:initial}
+/* Chispas de pintura */
+.chispas{position:absolute;z-index:2;inset:0;overflow:hidden;pointer-events:none}
+.chispas i{position:absolute;left:var(--x);bottom:-20px;width:var(--s);height:var(--s);background:var(--c);clip-path:polygon(20% 0,100% 18%,78% 100%,0 72%);opacity:0}
+/* Las tarjetas de "También en", como pósters con marco */
+.ini-g .ip{border:4px solid #f6efdc;border-radius:18px;box-shadow:0 22px 30px -14px #000}
+.ini-g .ip .ip-t b{display:block;width:max-content;max-width:100%;margin:0 0 10px -.2em;padding:.22em .42em .24em .34em;background:url(img/papel-azul.svg) 0 0/100% 100% no-repeat;rotate:-3deg;line-height:.95!important;font-size:clamp(18px,1.9vw,38px)!important;white-space:nowrap}
+@media(hover:hover){.ini-g .ip{transition:flex .45s var(--mov-entra),translate .35s var(--mov-entra),border-color .2s}.ini-g .ip:hover{border-color:#ffd21f;translate:0 -10px}}
+@media(min-width:821px){.ini-g{gap:14px;overflow:visible;overflow:clip;overflow-clip-margin:20px;padding-block:14px;height:clamp(370px,41vw,650px)}}
+/* Discord: la foto, pegada en el muro, con su brochazo */
+#portada .e-cta::before{content:"";position:absolute;z-index:0;inset:calc(var(--ne) - 14px) 0 0;background:#f6efdc;-webkit-mask:url(img/rasga-a2.svg) 0 0/100% 100%;mask:url(img/rasga-a2.svg) 0 0/100% 100%}
+#portada .e-cta>.cta-fondo::after{content:"";position:absolute;inset:8% -6% -4% 34%;rotate:-6deg;background:linear-gradient(100deg,#0f2690,#1f3fff 40%,#3f68ff);mix-blend-mode:screen;opacity:.85;-webkit-mask:url(img/brocha.webp) 50%/100% 100% no-repeat;mask:url(img/brocha.webp) 50%/100% 100% no-repeat}
+#portada .e-cta>.cta-fondo{-webkit-mask:url(img/rasga-a.svg) 0 0/100% 100%;mask:url(img/rasga-a.svg) 0 0/100% 100%}
+@media(max-width:820px){
+ .gis-h{height:auto;width:150%;bottom:0;opacity:.34}.gis-t2{display:none}#portada .e-cta>.gis-d{left:auto;right:-30px;bottom:auto;top:46%;width:190px;opacity:.4}
+ .esc::before{inset:6% -22% 2% -22%}.esc::after{inset:0}
+ .cl:not(.cl-pase)::before{-webkit-mask-image:url(img/rasga-b2.svg);mask-image:url(img/rasga-b2.svg)}.cl>img{-webkit-mask-image:url(img/rasga-b.svg);mask-image:url(img/rasga-b.svg)}
+ .focos i{width:120vw;left:-30%}.focos i+i{right:-40%}
+ .ini-g{padding:0 14px;gap:14px}.ini-g .ip,.ini-g .ip:hover{height:190px}.cab>.gis-c{opacity:.28}}
+/* Movimiento: el gis se traza solo, los reflectores se mecen y la pintura entra de un brochazo */
+@media(prefers-reduced-motion:no-preference){
+ .gis path{stroke-dasharray:1 1;stroke-dashoffset:1;animation:gis .9s ease-in-out forwards}
+ .gis-h path{animation-delay:calc(.5s + var(--n,0)*.12s)}
+ html.anim :is(.ini-tab,.e-cta,.cab):not(.vista) .gis path{animation:none}
+ .gis path:nth-child(2){--n:2}.gis path:nth-child(3){--n:4}.gis path:nth-child(4){--n:8}.gis path:nth-child(5){--n:10}.gis path:nth-child(6){--n:11}.gis path:nth-child(7){--n:13}.gis path:nth-child(8){--n:14}
+ .gis:not(.gis-h) path{animation-delay:calc(.2s + var(--n,0)*.1s)}
+ .esc::before{animation:brocha 1s .1s cubic-bezier(.6,0,.2,1) backwards}
+ .esc::after{animation:salpica .45s .95s cubic-bezier(.2,1.4,.4,1) backwards}
+ .focos i{animation:foco 9s ease-in-out infinite alternate}.focos i+i{animation-duration:12s;animation-direction:alternate-reverse}
+ .chispas i{animation:chispa var(--t) var(--d) linear infinite}
+ html.anim .e-cta.vista>.cta-fondo::after{animation:brocha 1.1s .3s cubic-bezier(.6,0,.2,1) backwards}
+ .espera :is(.focos,.chispas) i{animation-play-state:paused}
+ .cl.on .pz img:nth-child(2){animation:flota-p 5s ease-in-out infinite alternate}
+}
+@keyframes gis{to{stroke-dashoffset:0}}
+@keyframes brocha{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes salpica{from{opacity:0;scale:.6}}
+@keyframes foco{from{transform:rotate(-7deg);opacity:.75}to{transform:rotate(8deg);opacity:1}}
+@keyframes chispa{0%{transform:none;opacity:0}8%{opacity:.9}80%{opacity:.7}100%{transform:translate(var(--v),-105svh) rotate(540deg);opacity:0}}
+@keyframes flota-p{from{transform:translateY(-7px) rotate(-.8deg)}to{transform:translateY(9px) rotate(1deg)}}
+#portada .e-cta .cf-juego{filter:brightness(.34) saturate(.8)}#portada .e-cta .cf-comu{filter:brightness(.8)}
+#portada .e-cta .dc-btn{background:#fff;color:#0b1cb5;filter:drop-shadow(0 12px 18px #000a)}#portada .e-cta .dc-btn::before{background:#ffd21f}
+@media(hover:hover){#portada .e-cta .dc-btn:hover{color:#08103a}}
+@media(max-width:820px){.ini-g .ip .ip-t b{font-size:26px!important}#portada .e-cta .cf-comu{filter:brightness(.42)}#portada .e-cta>.cta-fondo::after{opacity:.45;inset:4% -30% 0 -10%}}
