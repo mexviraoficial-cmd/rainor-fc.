@@ -90,3 +90,7 @@
  #portada .e-cta>.dc-arte::after{inset:auto;left:50%;top:auto;bottom:-6vw;width:104vw;height:auto;translate:-50% 0}.dc-arte .aro{left:50%;top:auto;bottom:9vw;width:74vw;translate:-50% 0}}
 @media(prefers-reduced-motion:no-preference){.esc::before{animation:trama .7s .1s cubic-bezier(.2,.7,.2,1) backwards}html.anim .e-cta.vista>.cta-fondo::after{animation:trama .7s .2s cubic-bezier(.2,.7,.2,1) backwards}}
 @keyframes trama{from{scale:.5;opacity:0}}
+/* Solo un círculo azul difuminado (portada y Discord): sin puntos, aro ni salpicaduras */
+.esc::before,#portada .e-cta>.dc-arte::after{-webkit-mask:none;mask:none;border-radius:50%;background:radial-gradient(circle closest-side,#2c55ff 0,#1f3fff 34%,#1f3fffb8 54%,#1f3fff5c 72%,#1f3fff1f 88%,#1f3fff00 100%)}
+.esc::after,.dc-arte::before,.aro{display:none}
+#portada .e-cta>.e-fondo-txt--cta{z-index:0;opacity:.5}#portada .e-cta>.dc-arte{z-index:1}
