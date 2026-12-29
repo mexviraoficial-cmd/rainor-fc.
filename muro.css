@@ -10,10 +10,6 @@
 .ini-tab{position:relative}.gis-t2{right:6vw;top:clamp(20px,2.4vw,46px);width:clamp(180px,19vw,370px)}
 #portada .e-cta>.gis-d{position:absolute;z-index:1;left:clamp(330px,22vw,440px);bottom:clamp(30px,3.4vw,70px);width:clamp(240px,23vw,440px)}
 .cab{position:relative}.cab>.gis-c{inset:0;width:100%;height:100%;z-index:-1;opacity:.5}.cab-img>.gis-c{z-index:0}.cab-img>:not(.gis):not(img):not(.fondo-v):not(.cab-gig):not(.cab-luz):not(.cred):not(.cred-g){position:relative;z-index:1}
-/* Reflectores */
-.focos{position:absolute;z-index:0;inset:0;overflow:hidden;pointer-events:none}
-.focos i{position:absolute;top:-12%;left:30%;width:46vw;height:130%;transform-origin:50% 0;rotate:24deg;background:linear-gradient(180deg,#7f9dff5c,#1f3fff1f 55%,transparent 88%);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);filter:blur(10px)}
-.focos i+i{left:auto;right:-6%;rotate:-14deg}
 /* Pintura detrás del premio y del póster */
 .esc{background:none}
 .esc::before,.esc::after{content:"";position:absolute;z-index:0;pointer-events:none}
@@ -41,9 +37,8 @@
  .gis-h{height:auto;width:150%;bottom:0;opacity:.34}.gis-t2{display:none}#portada .e-cta>.gis-d{left:auto;right:-30px;bottom:auto;top:46%;width:190px;opacity:.4}
  .esc::before{inset:6% -22% 2% -22%}.esc::after{inset:0}
  .cl:not(.cl-pase)::before{-webkit-mask-image:url(img/rasga-b2.svg);mask-image:url(img/rasga-b2.svg)}.cl>img{-webkit-mask-image:url(img/rasga-b.svg);mask-image:url(img/rasga-b.svg)}
- .focos i{width:120vw;left:-30%}.focos i+i{right:-40%}
  .ini-g{padding:0 14px;gap:14px}.ini-g .ip,.ini-g .ip:hover{height:190px}.cab>.gis-c{opacity:.28}}
-/* Movimiento: el gis se traza solo, los reflectores se mecen y la pintura entra de un brochazo */
+/* Movimiento: el gis se traza solo y la pintura entra de un brochazo */
 @media(prefers-reduced-motion:no-preference){
  .gis path{stroke-dasharray:1 1;stroke-dashoffset:1;animation:gis .9s ease-in-out forwards}
  .gis-h path{animation-delay:calc(.5s + var(--n,0)*.12s)}
@@ -52,16 +47,14 @@
  .gis:not(.gis-h) path{animation-delay:calc(.2s + var(--n,0)*.1s)}
  .esc::before{animation:brocha 1s .1s cubic-bezier(.6,0,.2,1) backwards}
  .esc::after{animation:salpica .45s .95s cubic-bezier(.2,1.4,.4,1) backwards}
- .focos i{animation:foco 9s ease-in-out infinite alternate}.focos i+i{animation-duration:12s;animation-direction:alternate-reverse}
  .chispas i{animation:chispa var(--t) var(--d) linear infinite}
  html.anim .e-cta.vista>.cta-fondo::after{animation:brocha 1.1s .3s cubic-bezier(.6,0,.2,1) backwards}
- .espera :is(.focos,.chispas) i{animation-play-state:paused}
+ .espera .chispas i{animation-play-state:paused}
  .cl.on .pz img:nth-child(2){animation:flota-p 5s ease-in-out infinite alternate}
 }
 @keyframes gis{to{stroke-dashoffset:0}}
 @keyframes brocha{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes salpica{from{opacity:0;scale:.6}}
-@keyframes foco{from{transform:rotate(-7deg);opacity:.75}to{transform:rotate(8deg);opacity:1}}
 @keyframes chispa{0%{transform:none;opacity:0}8%{opacity:.9}80%{opacity:.7}100%{transform:translate(var(--v),-105svh) rotate(540deg);opacity:0}}
 @keyframes flota-p{from{transform:translateY(-7px) rotate(-.8deg)}to{transform:translateY(9px) rotate(1deg)}}
 #portada .e-cta .cf-juego{filter:brightness(.34) saturate(.8)}#portada .e-cta .cf-comu{filter:brightness(.8)}
@@ -112,8 +105,8 @@
 .fdo-c::before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 0 33.4%,#ffd21f 33.4% 37%,transparent 37% 38.2%,#ffd21f 38.2% 38.9%,transparent 38.9%);opacity:.95}
 .fdo-c b{position:absolute;left:-1vw;font-stretch:62%;font-weight:900;font-size:clamp(150px,17vw,330px);line-height:.8;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:2px #ffffff24}
 .fdo-c b:nth-child(1){top:4%}.fdo-c b:nth-child(2){top:34%;left:-9vw}.fdo-c b:nth-child(3){top:64%;left:3vw}.fdo-c b:nth-child(4){top:94%;left:-6vw}
-.es-camp .fdo-c{opacity:1}.focos,.gis-h,.esc::before{transition:opacity .8s ease-in-out}
-.es-camp :is(.focos,.gis-h),.es-camp .esc::before{opacity:0}
+.es-camp .fdo-c{opacity:1}.gis-h,.esc::before{transition:opacity .8s ease-in-out}
+.es-camp .gis-h,.es-camp .esc::before{opacity:0}
 .cl>img{-webkit-mask:none!important;mask:none!important;clip-path:polygon(18.5% 0,100% 0,100% 100%,2% 100%)}
 .cl:not(.cl-pase)::before{-webkit-mask:none!important;mask:none!important;background:#ffd21f;clip-path:polygon(17% 0,19% 0,2.5% 100%,.5% 100%)}
 .cl:not(.cl-pase)::after{content:"";position:absolute;inset:0;background:#4f8bff;clip-path:polygon(16% 0,16.5% 0,0 100%,-.5% 100%)}
