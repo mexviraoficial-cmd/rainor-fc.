@@ -68,3 +68,16 @@
 #portada .e-cta .dc-btn{background:#fff;color:#0b1cb5;filter:drop-shadow(0 12px 18px #000a)}#portada .e-cta .dc-btn::before{background:#ffd21f}
 @media(hover:hover){#portada .e-cta .dc-btn:hover{color:#08103a}}
 @media(max-width:820px){.ini-g .ip .ip-t b{font-size:26px!important}#portada .e-cta .cf-comu{filter:brightness(.42)}#portada .e-cta>.cta-fondo::after{opacity:.45;inset:4% -30% 0 -10%}}
+/* Discord sin fotos: muro, brochazo y calcomanía, igual que la portada */
+#portada .e-cta::before{content:none}
+#portada .e-cta>.dc-arte{-webkit-mask:none;mask:none;overflow:visible}
+#portada .e-cta>.dc-arte::after{inset:-2% -5% 2% 38%;mix-blend-mode:normal;opacity:1;z-index:0;rotate:-7deg}
+.dc-arte::before{content:"";position:absolute;z-index:1;inset:-6% 0 0 36%;background:linear-gradient(90deg,#ffd21f 46%,#f6efdc 46.1%);-webkit-mask:url(img/salpica.webp) 50%/cover no-repeat;mask:url(img/salpica.webp) 50%/cover no-repeat}
+.dc-g{position:absolute;z-index:2;left:71%;top:47%;width:min(38vw,760px);aspect-ratio:1/.8;translate:-50% -50%}
+.dc-pin{position:absolute;left:25%;top:8%;width:50%;aspect-ratio:1;display:grid;place-items:center;rotate:-7deg;border:clamp(6px,.6vw,12px) solid #f6efdc;border-radius:24%;background:radial-gradient(circle at 30% 20%,#1c3aa8,#08134f 70%);box-shadow:0 26px 34px -10px #000b,inset 0 0 0 3px #ffd21f}
+.dc-pin svg{width:70%;height:auto;color:#fff}
+.dc-g b{position:absolute;font-stretch:62%;font-weight:900;font-size:clamp(24px,3.1vw,62px);line-height:.9;text-transform:uppercase;white-space:nowrap;color:#fff;padding:.2em .36em .24em .32em;background:url(img/papel-negro.svg) 0 0/100% 100% no-repeat;filter:drop-shadow(0 10px 12px #0008)}
+.dc-p1{left:-3%;top:62%;rotate:-6deg}.dc-p2{right:0;top:12%;rotate:5deg}.dc-p3{right:4%;top:78%;rotate:-3deg}
+.dc-g .dc-p3{color:#08103a;background:linear-gradient(#ffd21f,#ffd21f) 0 0/100% 100% no-repeat;clip-path:polygon(1% 8%,18% 2%,40% 7%,63% 1%,82% 6%,99% 2%,98% 48%,100% 92%,77% 97%,52% 92%,30% 99%,12% 94%,0 98%,2% 50%)}
+@media(max-width:820px){#portada .e-cta{padding-bottom:86vw}#portada .e-cta>.dc-arte::after{inset:auto -20% 2vw -20%;height:78vw;opacity:1}.dc-arte::before{inset:auto 0 0 0;height:84vw}.dc-g{left:50%;top:auto;bottom:6vw;width:86vw;translate:-50% 0}.dc-g b{font-size:7.4vw}#portada .e-cta>.gis-d{display:none}}
+@media(prefers-reduced-motion:no-preference){.e-cta.vista .dc-pin{animation:flota-p 5s ease-in-out infinite alternate}}
