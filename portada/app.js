@@ -9,7 +9,7 @@
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calma = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('quieto');
 const G = !calma && window.gsap && window.ScrollTrigger ? window.gsap : null;
 const DISCORD = 'https://discord.gg/4aphfzBJG';
 const EN_VIVO = 'https://www.youtube.com/@rainorfcfutbol/live';
@@ -28,7 +28,7 @@ const FOTOS = ['duelo', 'corona', 'reto', 'pase', 'celular', 'red'];
 const foto = (n, sizes) => `<img src="img/${n}-900.webp" srcset="img/${n}-480.webp 480w,img/${n}-900.webp 900w,img/${n}.webp 1600w" sizes="${sizes}" width="900" height="590" loading="lazy" decoding="async" draggable="false" alt="">`;
 /* Ilustración del campeón (la misma de Torneos recientes); si no carga, foto del sitio */
 const retrato = (c, n) => c.ilustracion
-  ? `<img class="ilu" src="${esc(c.ilustracion)}" width="900" height="1200" loading="lazy" decoding="async" draggable="false" alt="" onerror="this.onerror=null;this.className='';this.removeAttribute('width');this.src='img/${n}-900.webp'">`
+  ? `<img class="ilu"${/img\/(campeon|portada)-/.test(c.ilustracion) ? ` srcset="${c.ilustracion.replace('.webp', '-480.webp')} 480w, ${c.ilustracion.replace('.webp', '-720.webp')} 720w, ${c.ilustracion} 900w" sizes="(max-width:820px) 180px, 30vw"` : ''} src="${esc(c.ilustracion)}" width="900" height="1200" loading="lazy" decoding="async" draggable="false" alt="" onerror="this.onerror=null;this.removeAttribute('srcset');this.className='';this.removeAttribute('width');this.src='img/${n}-900.webp'">`
   : foto(n, '(max-width:719px) 50vw, 25vw');
 const conocido = c => c.jugador && c.jugador !== 'Por confirmar';
 
