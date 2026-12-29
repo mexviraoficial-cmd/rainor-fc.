@@ -138,7 +138,7 @@ if (campeones?.length) {
     /* Los apodos largos bajan de tamaño para caber en un renglón */
     const ajusta = () => { const az = h.querySelector('.az'); az.style.fontSize = ''; const w = h.parentElement.clientWidth - parseFloat(getComputedStyle(h.parentElement).paddingLeft) * (innerWidth > 820 ? 1.9 : 2); if (az.offsetWidth > w && w > 0) az.style.fontSize = `${(w / az.offsetWidth * .98).toFixed(3)}em`; };
     const reinicia = () => { barra.style.animation = 'none'; void barra.offsetWidth; barra.style.animation = ''; };
-    const textos = () => { const c = C[k - 1];
+    const textos = () => { const c = C[k - 1]; car.classList.toggle('txt-camp', !!c);
       if (c && etiPase === null) etiPase = eti.innerHTML;
       if (!c) { h.innerHTML = pase0.h; txt.textContent = pase0.d; if (etiPase !== null) { eti.innerHTML = etiPase; etiPase = null; } }
       else { eti.textContent = `Torneo ${c.torneo}`;
@@ -149,6 +149,7 @@ if (campeones?.length) {
     const mueve = async p => { const mio = ++turno, sig = ((k + p) % L + L) % L, e = hoja(sig); k = sig;
       await Promise.race([Promise.all([...e.querySelectorAll('img')].map(x => x.decode().catch(() => { }))), new Promise(r => setTimeout(r, 1500))]);
       if (mio !== turno) return;
+      car.classList.toggle('es-camp', k > 0);
       hojas.forEach(x => { const on = x === e; if (!on && x === document.activeElement) x.blur(); x.classList.toggle('on', on); x.tabIndex = on ? 0 : -1; x.setAttribute('aria-hidden', !on); });
       if (anim && !calma.matches) { const sale = [eti, h, txt].map(x => x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-in', fill: 'forwards' }));
         await new Promise(r => setTimeout(r, 330)); sale.forEach(x => x.cancel()); if (mio !== turno) return; }
