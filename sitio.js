@@ -7,7 +7,7 @@ const foto = (n, s, alt = '') => `<img src="img/${n}-900.webp" srcset="img/${n}-
 /* Imágenes propias de noticias/eventos: versión chica para celular */
 const chica = u => /^img\/noticias\/[\w-]+\.webp$/.test(u) ? ` srcset="${u.replace('.webp', '-480.webp')} 480w,${u} 960w" sizes="(max-width:720px) 100vw,(max-width:1240px) 50vw,25vw"` : '';
 const FOTOS = ['corona', 'equipo', 'red', 'duelo', 'celular', 'pase', 'reto'];
-const pideCalma = matchMedia('(prefers-reduced-motion:reduce)'), calma = { get matches() { return pideCalma.matches || document.documentElement.classList.contains('quieto'); } }, anim = document.documentElement.classList.contains('anim');
+const calma = matchMedia('(prefers-reduced-motion:reduce)'), anim = document.documentElement.classList.contains('anim');
 const fino = matchMedia('(hover:hover) and (pointer:fine)');
 /* Fechas: se escriben en hora del centro de México */
 const hora = f => f ? new Date(f + (f.length === 10 ? 'T00:00' : '') + ':00-06:00') : null;
@@ -15,16 +15,12 @@ const dia = d => d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' 
 const diaH = d => `${dia(d)}, ${d.toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' }).replace(/\.$/, '')}`;
 const falta = ms => { const m = Math.max(0, Math.ceil(ms / 60000)); return m >= 1440 ? `${Math.floor(m / 1440)} d ${Math.floor(m % 1440 / 60)} h` : m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`; };
 
-/* Fotos en varios tamaños: los pósters tienen versión de 480 y 720; los trofeos, una chica (-m) */
-const tam = (src, sizes) => /img\/(campeon|portada)-/.test(src || '') ? ` srcset="${src.replace('.webp', '-480.webp')} 480w, ${src.replace('.webp', '-720.webp')} 720w, ${src} 1283w" sizes="${sizes}"` : '';
-const chico = src => (src || '').replace(/(trofeos\/torneo-\d+)\.webp/, '$1-m.webp');
-
 /* Menú, encabezado, barra de avance y botón para subir */
 const cab = $('header'), abre = $('#abre'), menu = v => { cab.classList.toggle('abierto', v); abre.setAttribute('aria-expanded', v); };
 abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEach(a => a.onclick = () => menu(false)); addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 {
-  const barra = $('.progreso'), arriba = $('.arriba'); let pend = false, alto = 1, vh = innerHeight; const mide = () => { alto = Math.max(1, document.documentElement.scrollHeight - innerHeight); vh = innerHeight; }; new ResizeObserver(mide).observe(document.body); addEventListener('resize', mide, { passive: true }); mide();
-  const pinta = () => { pend = false; const y = scrollY; barra.style.transform = `scaleX(${Math.min(1, y / alto)})`; cab.classList.toggle('solido', y > 20); arriba.classList.toggle('ver', y > vh * 1.2); };
+  const barra = $('.progreso'), arriba = $('.arriba'); let pend = false;
+  const pinta = () => { pend = false; const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - innerHeight); barra.style.transform = `scaleX(${p})`; cab.classList.toggle('solido', scrollY > 20); arriba.classList.toggle('ver', scrollY > innerHeight * 1.2); };
   /* Menú: se oculta al bajar y vuelve al subir (umbral de 8 px para no temblar) */
   let yAnt = scrollY;
   const esconde = () => { const y = scrollY, abierto = cab.classList.contains('abierto') || !!$('.drop.abierto') || cab.contains(document.activeElement);
@@ -35,13 +31,16 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
 /* Cada bloque del menú abre su apartado como una página aparte, desde arriba */
 {
   const panes = $$('.panel'), navs = $$('nav#menu a[href^="#"]');
-  /* Al cambiar de apartado, en computadora la página entra con un deslizamiento corto; en celular aparece directo */
+  /* Al cambiar de apartado: la página actual sale hacia arriba y la nueva entra desde abajo
+     (View Transitions; donde no existe, el apartado entra con la animación .entra de siempre) */
+  const vt = !!document.startViewTransition && anim;
   const abrir = (id, destino, primera) => {
     const p = panes.find(x => x.id === id) || panes[0];
-    cambia(p, destino, !!primera);
+    if (vt && !primera && p.hidden) { const t = document.startViewTransition(() => cambia(p, destino, true)); t.finished.catch(() => {}); }
+    else cambia(p, destino, false);
   };
-  const cambia = (p, destino, sinEntrar) => {
-    panes.forEach(x => { const ok = x === p; if (ok && x.hidden && !sinEntrar && matchMedia('(min-width:821px)').matches) { x.classList.remove('entra'); void x.offsetWidth; x.classList.add('entra'); } x.hidden = !ok; });
+  const cambia = (p, destino, conVt) => {
+    panes.forEach(x => { const ok = x === p; if (ok && x.hidden && !conVt) { x.classList.remove('entra'); void x.offsetWidth; x.classList.add('entra'); } x.hidden = !ok; });
     document.dispatchEvent(new CustomEvent('apartado', { detail: p }));
     const hash = p.id === 'portada' ? 'inicio' : p.id;
     navs.forEach(a => { const ok = a.getAttribute('href') === '#' + hash; a.classList.toggle('aqui', ok); ok ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
@@ -52,7 +51,7 @@ abre.onclick = () => menu(!cab.classList.contains('abierto')); $$('nav a').forEa
   };
   /* Busca en qué apartado está lo que se pidió */
   const ve = h => { if (!h || h === 'inicio' || h === 'contenido') return ['portada', null]; const el = document.getElementById(h); const p = el?.closest('.panel'); return p ? [p.id, el] : null; };
-  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; if (a.classList.contains('arriba')) { e.preventDefault(); scrollTo({ top: 0, behavior: calma.matches ? 'auto' : 'smooth' }); return; } const r = ve(a.getAttribute('href').slice(1)); if (!r) return; e.preventDefault(); menu(false); /* primero responde el toque y luego se arma el apartado */ requestAnimationFrame(() => setTimeout(() => abrir(r[0], r[1]))); });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; if (a.classList.contains('arriba')) { e.preventDefault(); scrollTo({ top: 0, behavior: calma.matches ? 'auto' : 'smooth' }); return; } const r = ve(a.getAttribute('href').slice(1)); if (!r) return; e.preventDefault(); menu(false); abrir(r[0], r[1]); });
   const r = ve(location.hash.slice(1)) || ['portada', null]; abrir(r[0], r[1], true);
   addEventListener('hashchange', () => { const r = ve(location.hash.slice(1)); if (r) abrir(r[0], r[1]); });
 }
@@ -98,12 +97,12 @@ if (campeones?.length) {
       d.querySelector('.fi').innerHTML = `<img class="fi-t" src="${esc(c.trofeo)}" width="340" height="900" decoding="async" alt="${esc(c.trofeo_nombre)}, trofeo del Torneo ${c.torneo}">`;
       d.querySelector('.fx').innerHTML = `<p class="fx-k">Trofeo · Torneo ${c.torneo}</p><h2 id="ft">${esc(c.trofeo_nombre)}</h2><p class="fx-ap">Lo que significa</p><p class="fx-h">${esc(c.trofeo_historia)}</p>${etiq(c.trofeo_detalles, 'Detalles del trofeo')}${datos([['Jugadores', c.jugadores], ['Premio', c.premio || '1 pase estelar']])}<button type="button" class="fx-l" data-ir="${c.torneo}"><img src="${esc(c.avatar || c.ilustracion || 'img/duelo-480.webp')}" width="176" height="176" alt=""><span><small>Lo ganó</small><b>${esc(c.jugador)}</b>${c.apodo ? `<em>“${esc(c.apodo)}”</em>` : ''}</span>${sig}</button>`;
     } else {
-    d.querySelector('.fi').innerHTML = c.ilustracion ? `<img class="fi-ilu"${tam(c.ilustracion, '(max-width:820px) 260px, 620px')} src="${esc(c.ilustracion)}" width="864" height="1152" decoding="async" referrerpolicy="no-referrer" alt="Póster de ${esc(c.jugador)}, creado con IA" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${respaldo}'">` : foto(FOTOS[n % 5], '520px');
+    d.querySelector('.fi').innerHTML = c.ilustracion ? `<img class="fi-ilu" src="${esc(c.ilustracion)}" width="864" height="1152" decoding="async" referrerpolicy="no-referrer" alt="Póster de ${esc(c.jugador)}, creado con IA" onerror="this.onerror=null;this.src='${respaldo}'">` : foto(FOTOS[n % 5], '520px');
     d.querySelector('.fx').innerHTML = `<div class="fx-c"><div><p class="fx-k">Torneo ${c.torneo}${c.trofeo_nombre ? ` · ${esc(c.trofeo_nombre)}` : ' · Campeón'}</p><h2 id="ft">${esc(c.jugador)}</h2>${c.apodo ? `<p class="fx-ap">“${esc(c.apodo)}”</p>` : ''}</div>${c.trofeo && !c.trofeo_historia ? `<img class="fx-tr" src="${esc(c.trofeo)}" width="340" height="900" alt="Trofeo del Torneo ${c.torneo}">` : ''}</div>`
       + (c.historia ? `<p class="fx-h">${esc(c.historia)}</p>` : '')
       + etiq(c.estilo, 'Su estilo')
       + datos([['Jugadores', c.jugadores], ['Títulos', otros.length + 1], ['Premio', c.premio || '1 pase estelar']])
-      + (c.trofeo_historia ? `<button type="button" class="fx-l" data-tro="${c.torneo}"><img class="fx-lt" src="${esc(chico(c.trofeo))}" width="340" height="900" alt=""><span><small>Se llevó la</small><b>${esc(c.trofeo_nombre)}</b><em>Ver qué significa</em></span>${sig}</button>` : '')
+      + (c.trofeo_historia ? `<button type="button" class="fx-l" data-tro="${c.torneo}"><img class="fx-lt" src="${esc(c.trofeo)}" width="340" height="900" alt=""><span><small>Se llevó la</small><b>${esc(c.trofeo_nombre)}</b><em>Ver qué significa</em></span>${sig}</button>` : '')
       + (otros.length ? `<p class="fx-o">También ganó ${otros.map(t => `<button type="button" data-ir="${t}">Torneo ${t}</button>`).join(' ')}</p>` : '');
     }
     d.querySelector('[data-f="-1"]').disabled = n === C.length - 1; d.querySelector('[data-f="1"]').disabled = n === 0;
@@ -116,7 +115,7 @@ if (campeones?.length) {
   const finC = $('[data-fin]');
   if (finC) {
     const fch = f => new Date(f + 'T12:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' }), VE = 6, lis = $('[data-fin-l]'), mb = $('[data-fin-mas]');
-    lis.innerHTML = C.map((c, i) => `<li class="fin-t${i >= VE ? ' fin-x' : ''}" style="--ac:${/^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#4d6bff'}">${c.trofeo ? `<img src="${esc(chico(c.trofeo))}" width="340" height="900" alt="" loading="lazy" decoding="async">` : ''}<div><span class="fin-e">Finalizado</span><b>Torneo ${c.torneo}</b>${c.fin_aprox ? `<small>${fch(c.fin_aprox)}</small>` : ''}<small>${esc(c.jugadores)} jugadores</small></div><button type="button" class="fm-b" aria-haspopup="dialog" aria-label="Ver el Torneo ${c.torneo}, finalizado"></button></li>`).join('');
+    lis.innerHTML = C.map((c, i) => `<li class="fin-t${i >= VE ? ' fin-x' : ''}" style="--ac:${/^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#4d6bff'}">${c.trofeo ? `<img src="${esc(c.trofeo)}" width="340" height="900" alt="" loading="lazy" decoding="async">` : ''}<div><span class="fin-e">Finalizado</span><b>Torneo ${c.torneo}</b>${c.fin_aprox ? `<small>${fch(c.fin_aprox)}</small>` : ''}<small>${esc(c.jugadores)} jugadores</small></div><button type="button" class="fm-b" aria-haspopup="dialog" aria-label="Ver el Torneo ${c.torneo}, finalizado"></button></li>`).join('');
     lis.querySelectorAll('.fm-b').forEach((b, i) => b.onclick = () => abre(i, 'trofeo'));
     if (C.length > VE) { mb.hidden = false; const txt = mb.querySelector('span'), pon1 = ab => { finC.classList.toggle('todos', ab); mb.setAttribute('aria-expanded', ab); txt.textContent = ab ? 'Ver menos' : `Ver los ${C.length} torneos`; }; pon1(false); mb.onclick = () => { const ab = !finC.classList.contains('todos'); pon1(ab); if (!ab) finC.scrollIntoView({ block: 'start' }); }; }
     finC.hidden = false;
@@ -129,16 +128,16 @@ if (campeones?.length) {
      El tiempo lo marca un elemento invisible (.car-b, 5 s, animationend) para poder pausarlo con CSS. Con "reducir movimiento" solo cambia al deslizar */
   const car = $('[data-car]'), via = $('[data-ini-hero]');
   if (car && via) {
-    const L = 2, h = $('[data-car-h]'), txt = $('[data-car-d]'), eti = $('[data-hp-eti]');
+    const L = 2, h = $('[data-car-h]'), txt = $('[data-car-d]'), eti = $('[data-hp-eti]'), barra = $('[data-car-b]');
     const pase0 = { h: h.innerHTML, d: txt.textContent }, hojas = [via.querySelector('.cl-pase')];
     let k = 0, turno = 0, etiPase = null, fuera = false, toque = null, desliza = false;
     /* Cada lámina se crea (y su imagen se descarga) una antes de que toque */
     const hoja = i => { i = (i % L + L) % L; if (!hojas[i]) { const c = C[i - 1], t = document.createElement('template');
-        t.innerHTML = `<button type="button" class="cl" tabindex="-1" aria-hidden="true" aria-label="${esc(c.jugador)}, campeón del torneo ${c.torneo}. Ver su póster"><img ${tam(c.ilustracion, '(max-width:820px) 270px, 60vw')} src="${esc(c.ilustracion || 'img/duelo-900.webp')}" width="864" height="1152" alt="" decoding="async" fetchpriority="low" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='img/duelo-900.webp'"></button>`;
+        t.innerHTML = `<button type="button" class="cl" tabindex="-1" aria-hidden="true" aria-label="${esc(c.jugador)}, campeón del torneo ${c.torneo}. Ver su póster"><img src="${esc(c.ilustracion || 'img/duelo-900.webp')}" width="864" height="1152" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/duelo-900.webp'"></button>`;
         via.append(hojas[i] = t.content.firstChild); } return hojas[i]; };
     /* Los apodos largos bajan de tamaño para caber en un renglón */
     const ajusta = () => { const az = h.querySelector('.az'); az.style.fontSize = ''; const w = h.parentElement.clientWidth - parseFloat(getComputedStyle(h.parentElement).paddingLeft) * (innerWidth > 820 ? 1.9 : 2); if (az.offsetWidth > w && w > 0) az.style.fontSize = `${(w / az.offsetWidth * .98).toFixed(3)}em`; };
-    let reloj = 0; const reinicia = () => { clearTimeout(reloj); if (!calma.matches && !car.classList.contains('espera')) reloj = setTimeout(() => via.contains(document.activeElement) && document.activeElement.matches(':focus-visible') ? reinicia() : mueve(1), 6000); };
+    const reinicia = () => { barra.style.animation = 'none'; void barra.offsetWidth; barra.style.animation = ''; };
     const textos = () => { const c = C[k - 1];
       if (c && etiPase === null) etiPase = eti.innerHTML;
       if (!c) { h.innerHTML = pase0.h; txt.textContent = pase0.d; if (etiPase !== null) { eti.innerHTML = etiPase; etiPase = null; } }
@@ -146,25 +145,27 @@ if (campeones?.length) {
         h.innerHTML = `<span class="to-1">Campeón actual</span> <span class="az to-2 nom"><b>${esc(c.jugador)}</b></span>`;
         txt.textContent = `Ganó el Torneo ${c.torneo} entre ${c.jugadores} jugadores.${nTit.get(c) > 1 ? ` Es su ${{ 2: 'segundo', 3: 'tercer', 4: 'cuarto' }[nTit.get(c)] || nTit.get(c) + '.º'} título en Rainor FC.` : ''}`; }
       ajusta();
-      if (anim && !calma.matches) h.animate([{ opacity: .2, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)' }); };
+      if (anim && !calma.matches) [eti, h, txt].forEach((e, i) => e.animate([{ opacity: 0, transform: i === 1 ? 'scale(1.22) rotate(-3deg)' : 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: i * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })); };
     const mueve = async p => { const mio = ++turno, sig = ((k + p) % L + L) % L, e = hoja(sig); k = sig;
       await Promise.race([Promise.all([...e.querySelectorAll('img')].map(x => x.decode().catch(() => { }))), new Promise(r => setTimeout(r, 1500))]);
       if (mio !== turno) return;
       hojas.forEach(x => { const on = x === e; if (!on && x === document.activeElement) x.blur(); x.classList.toggle('on', on); x.tabIndex = on ? 0 : -1; x.setAttribute('aria-hidden', !on); });
+      if (anim && !calma.matches) { const sale = [eti, h, txt].map(x => x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-in', fill: 'forwards' }));
+        await new Promise(r => setTimeout(r, 330)); sale.forEach(x => x.cancel()); if (mio !== turno) return; }
       textos(); reinicia(); };
+    barra.onanimationend = () => mueve(1);
     via.onclick = e => { if (desliza) { desliza = false; return e.preventDefault(); } if (k && e.target.closest('.cl')) { n = k - 1; llena(); d.showModal(); } };
     via.addEventListener('touchstart', e => { toque = [e.touches[0].clientX, e.touches[0].clientY]; desliza = false; }, { passive: true });
     via.addEventListener('touchend', e => { if (!toque) return; const dx = e.changedTouches[0].clientX - toque[0], dy = e.changedTouches[0].clientY - toque[1]; toque = null;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) { desliza = true; setTimeout(() => desliza = false, 400); mueve(dx < 0 ? 1 : -1); } }, { passive: true });
     /* Se detiene si la pestaña no se ve, si bajaste de la portada o si hay un póster abierto */
-    const freno = () => { const q = document.hidden || d.open || fuera, antes = car.classList.contains('espera'); car.classList.toggle('espera', q); if (q !== antes) reinicia(); };
+    const freno = () => car.classList.toggle('espera', document.hidden || d.open || fuera);
     new IntersectionObserver(x => { fuera = !x.at(-1).isIntersecting; freno(); }, { threshold: .25 }).observe(car);
     document.addEventListener('visibilitychange', freno); new MutationObserver(freno).observe(d, { attributes: true, attributeFilter: ['open'] });
     /* El premio y el póster se mueven un poco con el cursor */
-    if (matchMedia('(hover:hover) and (min-width:821px)').matches && !calma.matches) { let cx = 0, cy = 0, pide = 0; car.addEventListener('pointermove', e => { cx = e.clientX / innerWidth - .5; cy = e.clientY / innerHeight - .5; if (!pide) pide = requestAnimationFrame(() => { pide = 0; via.style.setProperty('--px', cx.toFixed(3)); via.style.setProperty('--py', cy.toFixed(3)); }); }, { passive: true }); }
+    if (matchMedia('(hover:hover) and (min-width:821px)').matches && !calma.matches) car.addEventListener('pointermove', e => { const r = car.getBoundingClientRect(); via.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3)); via.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3)); }, { passive: true });
     addEventListener('resize', ajusta); document.fonts?.ready.then(ajusta);
-    /* La segunda lámina se pide cuando ya cargó todo lo de la primera pantalla */
-    const arranca = () => setTimeout(() => { hoja(1); reinicia(); }, 1500); document.readyState === 'complete' ? arranca() : addEventListener('load', arranca, { once: true });
+    hoja(1); car.classList.add('car-on');
   }
   d.onclick = e => { const ir = e.target.closest('[data-ir]')?.dataset.ir; if (ir) return abre(C.findIndex(c => c.torneo === +ir)); const tr = e.target.closest('[data-tro]')?.dataset.tro; if (tr) return abre(C.findIndex(c => c.torneo === +tr), 'trofeo'); const f = e.target.closest('[data-f]')?.dataset.f; if (e.target === d || f === '0') d.close(); else if (f) { n = Math.max(0, Math.min(C.length - 1, n - f)); llena(); } };
   const reales = campeones.filter(c => c.jugador && !/por confirmar/i.test(c.jugador)), cuenta = {};
@@ -173,7 +174,7 @@ if (campeones?.length) {
   /* Números de Comunidad: un punto por participación */
   if ($('[data-nu-puntos]')) { const N = cifra.participaciones, col = [50, 48, 44, 46, 52, 42, 54, 56, 40].find(n => !(N % n)) || 48;
     $('[data-nu-puntos]').innerHTML = `<svg viewBox="0 0 ${col * 10} ${Math.ceil(N / col) * 10}"><path d="${Array.from({ length: N }, (_, i) => `M${i % col * 10 + 5} ${Math.floor(i / col) * 10 + 5}h0`).join('')}"/></svg>`; }
-  $$('[data-cuenta]').forEach(b => { const k = b.dataset.cuenta; b.dataset.fin = cifra[k] ?? +k; b.textContent = (+b.dataset.fin).toLocaleString('es-MX') + (b.dataset.suf || ''); });
+  $$('[data-cuenta]').forEach(b => { const k = b.dataset.cuenta; b.dataset.fin = cifra[k] ?? +k; b.textContent = (anim ? 0 : +b.dataset.fin).toLocaleString('es-MX') + (b.dataset.suf || ''); });
   /* Salón de la fama: los 5 primeros y un botón para ver a todos los campeones */
   const top = Object.entries(cuenta).sort((a, b) => b[1] - a[1] || reales.findLastIndex(c => c.jugador === b[0]) - reales.findLastIndex(c => c.jugador === a[0])), max = top[0]?.[1] || 1;
   const cuales = j => reales.filter(c => c.jugador === j).map(c => c.torneo);
@@ -182,7 +183,7 @@ if (campeones?.length) {
   /* Quien ya repitió va en grande con su póster; los demás, en tarjetas chicas. Al tocar cualquiera se abre su ficha */
   const titulos = v => `${v} título${v > 1 ? 's' : ''}`, unos = top.filter(t => t[1] === 1).length, resto = unos % 3;
   $('[data-fama]').innerHTML = top.map(([j, v], i) => { const c = C[ultimo(j)], cola = resto && i >= top.length - resto ? ` cola${resto}` : '';
-    return `<li class="${v > 1 ? 'gran' : 'uno' + cola}${i >= 7 ? ' extra' : ''}" style="--ac:${colorDe(j)}">${v > 1 ? `<img class="gr-p"${tam(c.ilustracion, '(max-width:820px) 190px, 340px')} src="${esc(c.ilustracion || 'img/duelo-900.webp')}" width="864" height="1080" loading="lazy" decoding="async" alt="">` : `<img class="av" src="${esc(AVA[j] || 'img/duelo-480.webp')}" width="176" height="176" loading="lazy" decoding="async" alt="">`}<div class="fm-t">${v > 1 ? `<p class="fm-n">${titulos(v)}</p>` : ''}<strong>${esc(j)}</strong>${v > 1 ? '' : `<small>${titulos(v)}</small>`}</div><button type="button" class="fm-b" aria-haspopup="dialog" aria-label="Ver la historia de ${esc(j)}"></button></li>`; }).join('');
+    return `<li class="${v > 1 ? 'gran' : 'uno' + cola}${i >= 7 ? ' extra' : ''}" style="--ac:${colorDe(j)}">${v > 1 ? `<img class="gr-p" src="${esc(c.ilustracion || 'img/duelo-900.webp')}" width="864" height="1080" loading="lazy" decoding="async" alt="">` : `<img class="av" src="${esc(AVA[j] || 'img/duelo-480.webp')}" width="176" height="176" loading="lazy" decoding="async" alt="">`}<div class="fm-t">${v > 1 ? `<p class="fm-n">${titulos(v)}</p>` : ''}<strong>${esc(j)}</strong>${v > 1 ? '' : `<small>${titulos(v)}</small>`}</div><button type="button" class="fm-b" aria-haspopup="dialog" aria-label="Ver la historia de ${esc(j)}"></button></li>`; }).join('');
   const fama = $('.fama'), mas = $('[data-mas]');
   if (top.length > 7) { mas.hidden = false; mas.querySelector('span').textContent = `Ver los ${top.length} campeones`; mas.onclick = () => { const ab = !fama.classList.contains('todos'); fama.classList.toggle('todos', ab); mas.setAttribute('aria-expanded', ab); mas.querySelector('span').textContent = ab ? 'Ver menos' : `Ver los ${top.length} campeones`; if (!ab) fama.scrollIntoView({ behavior: calma.matches ? 'auto' : 'smooth', block: 'nearest' }); }; }
   /* Trofeo único de cada torneo junto a su campeón */
@@ -192,7 +193,7 @@ if (campeones?.length) {
   const FT = Object.fromEntries(campeones.filter(c => c.trofeo).map(c => [c.torneo, c.trofeo]));
   const copas = (j, t) => hayT ? `<span class="tr">${cuales(j).map(n => FT[n] ? `<img class="trofeo trofeo-f" src="${esc(FT[n])}" width="34" height="80" alt="${t ? `Trofeo del Torneo ${n}` : ''}" loading="lazy" decoding="async">` : TROFEOS.trofeo(n, t ? `Trofeo del Torneo ${n}` : '')).join('')}</span>` : '';
   const vit = C.filter(c => c.trofeo);
-  const trofeoLi = c => `<li style="--ac:${/^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#4d6bff'}"><img src="${esc(chico(c.trofeo))}" width="340" height="900" alt="Trofeo del Torneo ${c.torneo}" loading="lazy" decoding="async"><b>Torneo ${c.torneo}</b>${c.trofeo_historia ? `<button type="button" class="vt-b" data-tro="${c.torneo}" aria-haspopup="dialog" aria-label="Ver la historia de ${esc(c.trofeo_nombre)}, trofeo del Torneo ${c.torneo}"></button>` : ''}</li>`;
+  const trofeoLi = c => `<li style="--ac:${/^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#4d6bff'}"><img src="${esc(c.trofeo)}" width="340" height="900" alt="Trofeo del Torneo ${c.torneo}" loading="lazy" decoding="async"><b>Torneo ${c.torneo}</b>${c.trofeo_historia ? `<button type="button" class="vt-b" data-tro="${c.torneo}" aria-haspopup="dialog" aria-label="Ver la historia de ${esc(c.trofeo_nombre)}, trofeo del Torneo ${c.torneo}"></button>` : ''}</li>`;
   /* Vitrina: una sola fila en carrusel, del torneo más reciente al primero; se ven 6 a la vez en computadora */
   const flecha = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   if (vit.length) fama.insertAdjacentHTML('beforeend', `<div class="vitrina vit-car" role="group" aria-label="Trofeos de Rainor FC"><div class="vit-cab"><p class="ceja">Trofeos de Rainor FC</p><div class="vit-fl"><button type="button" data-vit="-1" aria-label="Trofeos más recientes">${flecha('M15 5l-7 7 7 7')}</button><button type="button" data-vit="1" aria-label="Trofeos anteriores">${flecha('M9 5l7 7-7 7')}</button></div></div><ul class="vit-l" tabindex="0" aria-label="Trofeos, desliza para ver más">${vit.map(trofeoLi).join('')}</ul><div class="vit-b" aria-hidden="true"><i></i></div></div>`);
@@ -204,7 +205,7 @@ if (campeones?.length) {
       const max = l.scrollWidth - l.clientWidth, x = l.scrollLeft, ancho = l.clientWidth / (l.scrollWidth || 1);
       bs[0].disabled = x < 4; bs[1].disabled = x > max - 4;
       vc.classList.toggle('ini', x < 4); vc.classList.toggle('fin', x > max - 4);
-      barra.style.cssText = `width:100%;left:0;transform-origin:0 50%;transform:translateX(${(max > 0 ? x / max : 0) * (1 - ancho) * 100}%) scaleX(${ancho})`;
+      barra.style.width = ancho * 100 + '%'; barra.style.left = (max > 0 ? x / max : 0) * (1 - ancho) * 100 + '%';
     };
     bs.forEach(b => b.onclick = () => {
       const paso = l.children[1].offsetLeft - l.children[0].offsetLeft, n = Math.max(1, Math.floor((l.clientWidth + 12) / paso));
@@ -242,7 +243,7 @@ if (campeones?.length) {
     /* Debajo: un póster por campeón en carrusel; al tocarlo se abre su ficha */
     const flecha = d => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${d ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     fama.insertAdjacentHTML('beforeend', `<div class="fama-carr"><div class="fc-cab"><p class="ceja">Póster de cada campeón</p><div class="vred-f"><button type="button" class="vf" data-d="-1" aria-label="Pósters anteriores">${flecha(0)}</button><button type="button" class="vf" data-d="1" aria-label="Más pósters">${flecha(1)}</button></div></div><div class="fc-riel" tabindex="0" aria-label="Pósters de los campeones">${top.map(([j], i) => {
-      return `<button type="button" class="fc-p" data-i="${i}" style="--ac:${colorDe(j)}" aria-haspopup="dialog"><img${tam(ILU[j], '180px')} src="${esc(ILU[j] || 'img/duelo-480.webp')}" width="432" height="576" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Póster de ${esc(j)}" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='img/duelo-480.webp'"><span class="fc-t"><b>${esc(j)}</b></span></button>`; }).join('')}</div></div>`);
+      return `<button type="button" class="fc-p" data-i="${i}" style="--ac:${colorDe(j)}" aria-haspopup="dialog"><img src="${esc(ILU[j] || 'img/duelo-480.webp')}" width="432" height="576" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Póster de ${esc(j)}" onerror="this.onerror=null;this.src='img/duelo-480.webp'"><span class="fc-t"><b>${esc(j)}</b></span></button>`; }).join('')}</div></div>`);
     const riel = fama.querySelector('.fc-riel'), posters = [...riel.querySelectorAll('.fc-p')], botAv = [...pastel.querySelectorAll('.pastel-av')], [ant, sig] = fama.querySelectorAll('.fama-carr .vf');
     const suave = calma.matches ? 'auto' : 'smooth';
     const tope = () => { const max = riel.scrollWidth - riel.clientWidth - 2; ant.disabled = riel.scrollLeft <= 2; sig.disabled = riel.scrollLeft >= max; };
@@ -253,7 +254,7 @@ if (campeones?.length) {
   }
 }
 
-$$('[data-cuenta]').forEach(b => { if (b.dataset.fin) return; b.dataset.fin = +b.dataset.cuenta || 0; b.textContent = (+b.dataset.fin) + (b.dataset.suf || ''); });
+$$('[data-cuenta]').forEach(b => { if (b.dataset.fin) return; b.dataset.fin = +b.dataset.cuenta || 0; b.textContent = (anim ? 0 : +b.dataset.fin) + (b.dataset.suf || ''); });
 
 await pausa();
 /* Próximo torneo: el que ya empezó se quita solo, con cuenta regresiva */
@@ -261,7 +262,7 @@ if (torneos) {
   const prox = () => torneos.filter(t => !t.fecha || hora(t.fecha) > Date.now()).sort((a, b) => (hora(a.fecha) ?? Infinity) - (hora(b.fecha) ?? Infinity));
   const caja = $('[data-prox]'), lista = prox(), t = lista[0];
   const tarjeta = t => { const f = hora(t.fecha), g = t.lugares % 4 ? '' : `${t.lugares / 4} grupos de 4`;
-    return `<article class="k tor" data-n="${esc(t.numero)}"><div class="tor-arte${t.trofeo ? ' con' : ''}">${t.trofeo ? `<img class="tor-tro" src="${esc(chico(t.trofeo))}" width="344" height="900" alt="Trofeo del Torneo ${esc(t.numero)}" loading="lazy" decoding="async">` : ''}<img class="tor-pase" src="img/premio-pase.webp" width="431" height="478" alt="" loading="lazy" decoding="async"></div><div class="top"><span class="chip on">Próximo</span><span class="chip">${f ? diaH(f) : 'Fecha por anunciar'}</span></div><h3 class="a">Torneo ${esc(t.numero)}</h3>${f ? `<div class="reloj" data-reloj="${esc(t.fecha)}">${['Días', 'Horas', 'Min', 'Seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>` : '<p class="espera"><i><span></span></i>Fecha por anunciar. Te avisamos en Discord.</p>'}<dl>${[['Lugares', t.lugares], ['Entrada', t.entrada], ['Premio', t.premio], ['Formato', g]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl><a class="dc-btn dc-btn--chico" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete a Discord</a></article>`; };
+    return `<article class="k tor" data-n="${esc(t.numero)}"><div class="tor-arte${t.trofeo ? ' con' : ''}">${t.trofeo ? `<img class="tor-tro" src="${esc(t.trofeo)}" width="344" height="900" alt="Trofeo del Torneo ${esc(t.numero)}" loading="lazy" decoding="async">` : ''}<img class="tor-pase" src="img/premio-pase.webp" width="431" height="478" alt="" loading="lazy" decoding="async"></div><div class="top"><span class="chip on">Próximo</span><span class="chip">${f ? diaH(f) : 'Fecha por anunciar'}</span></div><h3 class="a">Torneo ${esc(t.numero)}</h3>${f ? `<div class="reloj" data-reloj="${esc(t.fecha)}">${['Días', 'Horas', 'Min', 'Seg'].map(x => `<div><b>00</b><span>${x}</span></div>`).join('')}</div>` : '<p class="espera"><i><span></span></i>Fecha por anunciar. Te avisamos en Discord.</p>'}<dl>${[['Lugares', t.lugares], ['Entrada', t.entrada], ['Premio', t.premio], ['Formato', g]].filter(x => x[1]).map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl><a class="dc-btn dc-btn--chico" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete a Discord</a></article>`; };
   caja.innerHTML = (t ? tarjeta(t) : '') + (lista[1] ? lista.slice(1, 2).map(tarjeta).join('') : `<div class="k aviso"><div><h3 class="a">${t ? 'Después del ' + esc(t.numero) : 'Pronto, el siguiente'}</h3><p>Los torneos se anuncian primero en Discord. Activa las notificaciones para apartar tu lugar antes que nadie.</p></div><a class="dc-btn dc-btn--chico" href="https://discord.gg/4aphfzBJG"><svg width="18" height="18" aria-hidden="true"><use href="#i-discord"/></svg>Únete a Discord</a></div>`);
   /* Portada: cuenta regresiva del premio cuando el torneo tiene fecha */
   /* Datos del próximo torneo: se elige uno y abajo se explica (el camino de 48 lugares solo sale si el torneo es de 48) */
@@ -410,22 +411,37 @@ $$('.lado[data-local]').forEach(im => { const f = () => { im.src = `img/${im.dat
 $$('.cab-img .fd-img[data-local]').forEach(im => { const f = () => { im.src = `img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); im.nextElementSibling?.remove(); }; if (im.complete && !im.naturalWidth) f(); else im.addEventListener('error', f, { once: true }); });
 
 await pausa();
+/* Imágenes: aparecen con un fundido corto al terminar de cargar, en vez de saltar de golpe */
+if (anim) {
+  const suave = img => { if (img.complete || img.dataset.fundido) return; img.dataset.fundido = 1; if (img.closest('.ini-h,.cab-img,.lu,.fc-p')) return; img.classList.add('carga'); const listo = () => { img.classList.remove('carga'); img.classList.add('llega'); }; img.addEventListener('load', listo, { once: true }); img.addEventListener('error', () => img.classList.remove('carga'), { once: true }); };
+  $$('img').forEach(suave);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && (n.tagName === 'IMG' ? suave(n) : n.querySelectorAll?.('img').forEach(suave))))).observe(document.body, { childList: true, subtree: true });
+}
+
 /* Animación al bajar: cada bloque aparece cuando entra a la pantalla */
 if (anim && 'IntersectionObserver' in window) {
-  /* Nada se esconde: el bloque ya se ve y solo se desliza un poco al llegar. Máximo 2 a la vez, más el dibujo de la sección */
-  let van = 0;
-  const una = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; una.unobserve(e.target); e.target.classList.add('vista'); }), { rootMargin: '0px 0px -6% 0px' });
-  $$('.cab,.pasos,.ev,.fama,.cn,.ini-tab,#portada .e-cta').forEach(el => una.observe(el));
-  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el);
-    if (van >= 2 || calma.matches) { el.style.transition = 'none'; el.classList.remove('rev', 'zoom'); requestAnimationFrame(() => { el.style.transition = ''; }); return; }
-    van++; el.classList.add('vis'); setTimeout(() => { van--; el.classList.remove('rev', 'vis', 'zoom'); }, 480); }), { rootMargin: '0px 0px -4% 0px' });
+  /* Las fotos de cada bloque se piden dos pantallas antes de llegar, y el bloque espera a que estén listas
+     (como máximo 0.6 s) para entrar: así no se anima un recuadro vacío ni llega la foto a media animación */
+  const fotosDe = el => [...(el.tagName === 'IMG' ? [el] : el.querySelectorAll('img'))].filter(i => i.getAttribute('src') && !i.hidden && !i.closest('.s:not(.act),.lista ol'));
+  const pide = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; pide.unobserve(e.target); fotosDe(e.target).forEach(i => { i.loading = 'eager'; }); }), { rootMargin: '0px 0px 200% 0px' });
+  const conFotos = (el, entra) => { const f = fotosDe(el).filter(i => !i.complete || i.naturalWidth); if (!f.length) return entra();
+    f.forEach(i => { i.loading = 'eager'; }); let ya = false; const va = () => { if (!ya) { ya = true; requestAnimationFrame(entra); } };
+    Promise.all(f.map(i => i.decode().catch(() => {}))).then(va); setTimeout(va, 600); };
+  /* Bloques que se activan una vez: líneas, barras y números */
+  const una = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; una.unobserve(el); conFotos(el, () => { el.classList.add('vista');
+    el.querySelectorAll?.('[data-cuenta]').forEach(b => { const fin = +b.dataset.fin, suf = b.dataset.suf || '', t0 = performance.now(), paso = t => { const k = Math.max(0, Math.min(1, (t - t0) / 600)); b.textContent = Math.round(fin * (1 - (1 - k) ** 4)).toLocaleString('es-MX') + suf; if (k < 1) requestAnimationFrame(paso); }; b.textContent = '0' + suf; requestAnimationFrame(paso); });
+    if (el.matches('[data-resumen]')) { const fin = parseInt(el.textContent) || 0, t0 = performance.now(), paso = t => { const k = Math.max(0, Math.min(1, (t - t0) / 500)); el.textContent = `${Math.round(fin * (1 - (1 - k) ** 3))} torneos jugados`; if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); } }); }), { rootMargin: '0px 0px -6% 0px' });
+  $$('.cab,.pasos,.ev,.fama,.cn,.ini-tab,#portada .e-cta').forEach(el => { pide.observe(el); una.observe(el); });
+  const io = new IntersectionObserver(es => { let k = 0; es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el); const d = Math.min(k++, 5) * .05 + 's'; conFotos(el, () => { el.style.setProperty('--d', d); el.classList.add('vis'); /* Al terminar se quitan las clases (también si la tarjeta tiene su propio movimiento, como las que se inclinan) */
+    let listo = false; const fin = () => { if (listo) return; listo = true; el.classList.remove('rev', 'vis', 'zoom'); el.style.removeProperty('--d'); };
+    el.addEventListener('transitionend', ev => { if (ev.target === el && (ev.propertyName === 'transform' || ev.propertyName === 'opacity')) fin(); }); setTimeout(fin, 1400); }); }); }, { rootMargin: '0px 0px -4% 0px' });
   /* Se preparan solo los bloques que están abajo de la pantalla. Los apartados ocultos se preparan
      la primera vez que se abren (antes no se animaban porque al cargar no se veían) */
   /* Incluye los bloques del Inicio (carrusel, tarjetas, mosaico, patrocinadores y Discord) para que todas las secciones entren igual */
   const SEL = '.cab,.prox>*,.pasos li,.sub,.tri>.k,.banda,.letras,.par>.k,.nota,.ev,.filtros,.nt,.com>a,.cn,.fama,.vids>a,details,footer>div>*,#portada .ini-s,#portada .ini-pr>*,#portada .ini-t>h2,#portada .ib>*,#portada .patro,#portada .e-cta';
   /* Bloques de los apartados nuevos que no tienen regla propia: entran completos */
   const generico = el => el.matches('.sec.panel>*') && !el.matches(SEL) && !el.querySelector(SEL);
-  const prepara = raiz => $$(SEL + ',.sec.panel>*').filter(el => raiz.contains(el) && !el.closest('[hidden]') && (el.matches(SEL) || generico(el))).forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight || r.left >= el.parentElement.getBoundingClientRect().right - 8) return; /* los que están a la derecha de un carrusel ya quedan visibles */ el.classList.add('rev'); if (el.matches('.nt,.ev,.com>a,.tri>.k')) el.classList.add('zoom'); io.observe(el); });
+  const prepara = raiz => $$(SEL + ',.sec.panel>*').filter(el => raiz.contains(el) && !el.closest('[hidden]') && (el.matches(SEL) || generico(el))).forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight || r.left >= el.parentElement.getBoundingClientRect().right - 8) return; /* los que están a la derecha de un carrusel ya quedan visibles */ el.classList.add('rev'); if (el.matches('.nt,.ev,.com>a,.tri>.k')) el.classList.add('zoom'); pide.observe(el); io.observe(el); });
   prepara(document.body);
   const listos = new WeakSet();
   document.addEventListener('apartado', e => { const p = e.detail; if (listos.has(p)) return; listos.add(p); requestAnimationFrame(() => requestAnimationFrame(() => prepara(p))); });
