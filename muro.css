@@ -81,3 +81,12 @@
 .dc-g .dc-p3{color:#08103a;background:linear-gradient(#ffd21f,#ffd21f) 0 0/100% 100% no-repeat;clip-path:polygon(1% 8%,18% 2%,40% 7%,63% 1%,82% 6%,99% 2%,98% 48%,100% 92%,77% 97%,52% 92%,30% 99%,12% 94%,0 98%,2% 50%)}
 @media(max-width:820px){#portada .e-cta{padding-bottom:86vw}#portada .e-cta>.dc-arte::after{inset:auto -20% 2vw -20%;height:78vw;opacity:1}.dc-arte::before{inset:auto 0 0 0;height:84vw}.dc-g{left:50%;top:auto;bottom:6vw;width:86vw;translate:-50% 0}.dc-g b{font-size:7.4vw}#portada .e-cta>.gis-d{display:none}}
 @media(prefers-reduced-motion:no-preference){.e-cta.vista .dc-pin{animation:flota-p 5s ease-in-out infinite alternate}}
+/* En lugar del brochazo: círculo de puntos tipo cómic y aro de gis (portada y Discord) */
+.esc::before,#portada .e-cta>.dc-arte::after{inset:auto;left:50%;top:53%;width:min(66vw,122svh);height:auto;aspect-ratio:1;translate:-50% -50%;rotate:none;background:radial-gradient(circle,#3a63ff,#1f3fff 38%,#1531c8 72%);-webkit-mask:url(img/trama.webp) 50%/100% 100% no-repeat;mask:url(img/trama.webp) 50%/100% 100% no-repeat;mix-blend-mode:normal;opacity:1}
+#portada .e-cta>.dc-arte::after{left:71%;top:47%;width:min(50vw,980px)}
+.aro{position:absolute;z-index:1;left:50%;top:53%;width:min(47vw,88svh);aspect-ratio:1;translate:-50% -50%;border:5px solid #e9edf8;border-radius:50%;opacity:.55;pointer-events:none;-webkit-mask:url(img/tinta.webp) 0 0/260px;mask:url(img/tinta.webp) 0 0/260px}
+.dc-arte .aro{left:71%;top:47%;width:min(36vw,710px)}
+@media(max-width:820px){.esc::before{top:56%;width:min(128vw,74svh)}.aro{top:56%;width:min(92vw,54svh)}
+ #portada .e-cta>.dc-arte::after{inset:auto;left:50%;top:auto;bottom:-6vw;width:104vw;height:auto;translate:-50% 0}.dc-arte .aro{left:50%;top:auto;bottom:9vw;width:74vw;translate:-50% 0}}
+@media(prefers-reduced-motion:no-preference){.esc::before{animation:trama .7s .1s cubic-bezier(.2,.7,.2,1) backwards}html.anim .e-cta.vista>.cta-fondo::after{animation:trama .7s .2s cubic-bezier(.2,.7,.2,1) backwards}}
+@keyframes trama{from{scale:.5;opacity:0}}
