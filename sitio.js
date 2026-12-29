@@ -145,7 +145,7 @@ if (campeones?.length) {
         h.innerHTML = `<span class="to-1">Campeón actual</span> <span class="az to-2 nom"><b>${esc(c.jugador)}</b></span>`;
         txt.textContent = `Ganó el Torneo ${c.torneo} entre ${c.jugadores} jugadores.${nTit.get(c) > 1 ? ` Es su ${{ 2: 'segundo', 3: 'tercer', 4: 'cuarto' }[nTit.get(c)] || nTit.get(c) + '.º'} título en Rainor FC.` : ''}`; }
       ajusta();
-      if (anim && !calma.matches) [eti, h, txt].forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: i * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })); };
+      if (anim && !calma.matches) [eti, h, txt].forEach((e, i) => e.animate([{ opacity: 0, transform: i === 1 ? 'scale(1.22) rotate(-3deg)' : 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: i * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })); };
     const mueve = async p => { const mio = ++turno, sig = ((k + p) % L + L) % L, e = hoja(sig); k = sig;
       await Promise.race([Promise.all([...e.querySelectorAll('img')].map(x => x.decode().catch(() => { }))), new Promise(r => setTimeout(r, 1500))]);
       if (mio !== turno) return;
@@ -162,6 +162,8 @@ if (campeones?.length) {
     const freno = () => car.classList.toggle('espera', document.hidden || d.open || fuera);
     new IntersectionObserver(x => { fuera = !x.at(-1).isIntersecting; freno(); }, { threshold: .25 }).observe(car);
     document.addEventListener('visibilitychange', freno); new MutationObserver(freno).observe(d, { attributes: true, attributeFilter: ['open'] });
+    /* El premio y el póster se mueven un poco con el cursor */
+    if (matchMedia('(hover:hover) and (min-width:821px)').matches && !calma.matches) car.addEventListener('pointermove', e => { const r = car.getBoundingClientRect(); via.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3)); via.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3)); }, { passive: true });
     addEventListener('resize', ajusta); document.fonts?.ready.then(ajusta);
     hoja(1); car.classList.add('car-on');
   }
@@ -429,7 +431,7 @@ if (anim && 'IntersectionObserver' in window) {
   const una = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; una.unobserve(el); conFotos(el, () => { el.classList.add('vista');
     el.querySelectorAll?.('[data-cuenta]').forEach(b => { const fin = +b.dataset.fin, suf = b.dataset.suf || '', t0 = performance.now(), paso = t => { const k = Math.max(0, Math.min(1, (t - t0) / 600)); b.textContent = Math.round(fin * (1 - (1 - k) ** 4)).toLocaleString('es-MX') + suf; if (k < 1) requestAnimationFrame(paso); }; b.textContent = '0' + suf; requestAnimationFrame(paso); });
     if (el.matches('[data-resumen]')) { const fin = parseInt(el.textContent) || 0, t0 = performance.now(), paso = t => { const k = Math.max(0, Math.min(1, (t - t0) / 500)); el.textContent = `${Math.round(fin * (1 - (1 - k) ** 3))} torneos jugados`; if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); } }); }), { rootMargin: '0px 0px -6% 0px' });
-  $$('.cab,.pasos,.ev,.fama,.cn,#portada .e-cta').forEach(el => { pide.observe(el); una.observe(el); });
+  $$('.cab,.pasos,.ev,.fama,.cn,.ini-tab,#portada .e-cta').forEach(el => { pide.observe(el); una.observe(el); });
   const io = new IntersectionObserver(es => { let k = 0; es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; io.unobserve(el); const d = Math.min(k++, 5) * .05 + 's'; conFotos(el, () => { el.style.setProperty('--d', d); el.classList.add('vis'); /* Al terminar se quitan las clases (también si la tarjeta tiene su propio movimiento, como las que se inclinan) */
     let listo = false; const fin = () => { if (listo) return; listo = true; el.classList.remove('rev', 'vis', 'zoom'); el.style.removeProperty('--d'); };
     el.addEventListener('transitionend', ev => { if (ev.target === el && (ev.propertyName === 'transform' || ev.propertyName === 'opacity')) fin(); }); setTimeout(fin, 1400); }); }); }, { rootMargin: '0px 0px -4% 0px' });
