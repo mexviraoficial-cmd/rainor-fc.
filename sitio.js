@@ -143,7 +143,7 @@ if (campeones?.length) {
       if (!c) { h.innerHTML = pase0.h; txt.textContent = pase0.d; if (etiPase !== null) { eti.innerHTML = etiPase; etiPase = null; } }
       else { eti.textContent = `Torneo ${c.torneo}`;
         h.innerHTML = `<span class="to-1">Campeón actual</span> <span class="az to-2 nom"><b>${esc(c.jugador)}</b></span>`;
-        txt.textContent = `Ganó el Torneo ${c.torneo} entre ${c.jugadores} jugadores.${nTit.get(c) > 1 ? ` Es su ${{ 2: 'segundo', 3: 'tercer', 4: 'cuarto' }[nTit.get(c)] || nTit.get(c) + '.º'} título en Rainor FC.` : ''}`; }
+        txt.textContent = `Ganó el Torneo ${c.torneo} entre ${c.jugadores} jugadores.${nTit.get(c) > 1 ? ` Es su ${{ 2: 'segundo', 3: 'tercer', 4: 'cuarto' }[nTit.get(c)] || nTit.get(c) + '.º'} título en Torneos FC.` : ''}`; }
       ajusta();
       if (anim && !calma.matches) [eti, h, txt].forEach((e, i) => e.animate([{ opacity: 0, transform: i === 1 ? 'scale(1.22) rotate(-3deg)' : 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: i * 60, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' })); };
     const mueve = async p => { const mio = ++turno, sig = ((k + p) % L + L) % L, e = hoja(sig); k = sig;
@@ -197,7 +197,7 @@ if (campeones?.length) {
   const trofeoLi = c => `<li style="--ac:${/^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#4d6bff'}"><img src="${esc(c.trofeo)}" width="340" height="900" alt="Trofeo del Torneo ${c.torneo}" loading="lazy" decoding="async"><b>Torneo ${c.torneo}</b>${c.trofeo_historia ? `<button type="button" class="vt-b" data-tro="${c.torneo}" aria-haspopup="dialog" aria-label="Ver la historia de ${esc(c.trofeo_nombre)}, trofeo del Torneo ${c.torneo}"></button>` : ''}</li>`;
   /* Vitrina: una sola fila en carrusel, del torneo más reciente al primero; se ven 6 a la vez en computadora */
   const flecha = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-  if (vit.length) fama.insertAdjacentHTML('beforeend', `<div class="vitrina vit-car" role="group" aria-label="Trofeos de Rainor FC"><div class="vit-cab"><p class="ceja">Trofeos de Rainor FC</p><div class="vit-fl"><button type="button" data-vit="-1" aria-label="Trofeos más recientes">${flecha('M15 5l-7 7 7 7')}</button><button type="button" data-vit="1" aria-label="Trofeos anteriores">${flecha('M9 5l7 7-7 7')}</button></div></div><ul class="vit-l" tabindex="0" aria-label="Trofeos, desliza para ver más">${vit.map(trofeoLi).join('')}</ul><div class="vit-b" aria-hidden="true"><i></i></div></div>`);
+  if (vit.length) fama.insertAdjacentHTML('beforeend', `<div class="vitrina vit-car" role="group" aria-label="Nuestros trofeos"><div class="vit-cab"><p class="ceja">Nuestros trofeos</p><div class="vit-fl"><button type="button" data-vit="-1" aria-label="Trofeos más recientes">${flecha('M15 5l-7 7 7 7')}</button><button type="button" data-vit="1" aria-label="Trofeos anteriores">${flecha('M9 5l7 7-7 7')}</button></div></div><ul class="vit-l" tabindex="0" aria-label="Trofeos, desliza para ver más">${vit.map(trofeoLi).join('')}</ul><div class="vit-b" aria-hidden="true"><i></i></div></div>`);
   fama.querySelectorAll('.vt-b').forEach(b => b.onclick = () => abre(C.findIndex(c => c.torneo === +b.dataset.tro), 'trofeo'));
   const vc = fama.querySelector('.vit-car');
   if (vc) {
@@ -281,7 +281,7 @@ if (torneos) {
   if (relojes.length) { late(); setInterval(late, 1000); }
   const cabeza = () => { const t = prox()[0], f = t && hora(t.fecha); pon('[data-num]', t ? t.numero : Math.max(0, ...torneos.map(t => t.numero)) + 1); pon('[data-fecha]', f && !isNaN(f) ? `${diaH(f)}. Faltan ${falta(f - Date.now())}` : 'Fecha por anunciar'); };
   cabeza(); setInterval(cabeza, 20000);
-  if (t?.fecha) { const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Event', name: `Rainor FC, torneo ${t.numero} de FC Mobile`, startDate: t.fecha + ':00-06:00', eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', location: { '@type': 'VirtualLocation', url: 'https://discord.gg/4aphfzBJG' }, organizer: { '@type': 'Organization', name: 'Rainor FC' } }); document.head.append(s); }
+  if (t?.fecha) { const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Event', name: `Torneos FC, torneo ${t.numero} de FC Mobile`, startDate: t.fecha + ':00-06:00', eventAttendanceMode: 'https://schema.org/OnlineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', location: { '@type': 'VirtualLocation', url: 'https://discord.gg/4aphfzBJG' }, organizer: { '@type': 'Organization', name: 'Torneos FC' } }); document.head.append(s); }
 }
 
 await pausa();
@@ -382,8 +382,8 @@ if (eventos) {
 await pausa();
 /* Noticias al estilo de EA: imagen arriba, etiqueta, fecha, título y resumen. Abren la nota original */
 if (noticias?.length) {
-  /* Los avisos de Rainor FC van en Torneos; lo demás, en Eventos y noticias */
-  const esAviso = n => n.categoria === 'Rainor FC', AV = noticias.filter(esAviso);
+  /* Los avisos de Torneos FC van en Torneos; lo demás, en Eventos y noticias */
+  const esAviso = n => n.categoria === 'Torneos FC', AV = noticias.filter(esAviso);
   if (AV.length) { $('[data-avisos-c]').hidden = false; $('[data-avisos]').innerHTML = AV.map((n, i) => { const loc = FOTOS.includes(n.imagen) ? n.imagen : FOTOS[i % FOTOS.length], ext = /^https?:/.test(n.enlace || ''); return `<a class="k aviso-k" href="${esc(n.enlace || '#torneos')}"${ext ? ' target="_blank" rel="noopener"' : ''}><img src="${esc(n.imagen_url || `img/${loc}-900.webp`)}" alt="" loading="lazy"><div><p class="me"><span class="chip on">Aviso</span>${n.fecha ? `<time datetime="${esc(n.fecha)}">${dia(hora(n.fecha))}</time>` : ''}</p><h4>${esc(n.titulo)}</h4><p>${esc(n.resumen || '')}</p></div></a>`; }).join(''); }
   noticias = noticias.filter(n => !esAviso(n));
   const N = [...noticias].sort((a, b) => (hora(b.fecha) ?? 0) - (hora(a.fecha) ?? 0)), cats = ['Todas', ...new Set(N.map(n => n.categoria).filter(Boolean))], VER = 8;

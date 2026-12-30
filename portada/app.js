@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RAINOR FC · Bloques estilo esports del apartado Inicio
+   TORNEOS FC · Bloques estilo esports del apartado Inicio
    JS vanilla + GSAP/ScrollTrigger. Convive con sitio.js: solo toca elementos
    con data-e-* o dentro de .esp. Todo el movimiento se apaga con
    prefers-reduced-motion.
@@ -67,7 +67,7 @@ if ($('[data-e-proximo]')) {
   const t = proximo(), num = t ? t.numero : Math.max(0, ...(campeones || []).map(c => c.torneo)) + 1;
   $('[data-e-proximo]').innerHTML = `<li class="fila fila--prox" data-img="duelo">
     <span class="fila__num"><span><small>Torneo</small><span data-e-cuenta>${num}</span></span></span>
-    <div><p class="fila__titulo">Rainor FC · Torneo ${num}</p>
+    <div><p class="fila__titulo">Torneos FC · Torneo ${num}</p>
       <p class="fila__meta">FC Mobile · <b>${esc(t?.lugares ?? 48)} lugares</b> · ${esc(t?.entrada ?? 'Gratis')} · Premio: ${esc(t?.premio ?? '1 pase estelar')}</p></div>
     <p class="fila__fecha"><span class="vivo" aria-hidden="true"></span><span data-e-fecha>${fechaTxt(t)}</span></p>
     <div class="fila__btns">
