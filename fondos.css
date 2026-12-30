@@ -1,0 +1,58 @@
+/* Fondo propio de cada apartado (dic 2026). Se queda fijo al bajar, de orilla a orilla.
+   Muro azul para todos + un motivo por página: llaves, globo, estrellas, audio, titulares, chat y dudas. */
+.fs{position:fixed;z-index:-1;inset:0;overflow:hidden;display:none;pointer-events:none;background:radial-gradient(#ffffff17 1.2px,transparent 1.8px) 0 0/12px 12px,var(--fb,linear-gradient(115deg,#1f3fffb8,#0b1a78cc 38%,#060a2ae0 70%,#1f3fff80)),#0a1040 url(img/muro.webp) 50% 0/cover}
+body:has(.paneles>.panel:not([hidden])) .fs{display:block}
+.panel{background:none}footer{position:relative;background:#050608}
+.f{position:absolute;inset:0;display:none}
+.f svg{position:absolute;overflow:visible;fill:none;stroke:#a9bbff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.f .am{stroke:none;fill:#ffd21f}
+.f b{position:absolute;font-stretch:62%;font-weight:900;line-height:.8;text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:2px #a9bbff}
+body:has(#torneos:not([hidden])) .f-torneos,body:has(#grupos:not([hidden])) .f-grupos,body:has(#champions:not([hidden])) .f-champions,body:has(#creadores:not([hidden])) .f-creadores,body:has(#eventos:not([hidden])) .f-eventos,body:has(#comunidad:not([hidden])) .f-comunidad,body:has(#dudas:not([hidden])) .f-dudas{display:block}
+/* Torneos: llaves de eliminatoria y franjas amarillas */
+body:has(#torneos:not([hidden])) .fs{--fb:linear-gradient(112deg,transparent 0 81%,#ffd21fd9 81% 84%,transparent 84% 85%,#ffd21fd9 85% 85.7%,transparent 85.7%),linear-gradient(112deg,#1f3fffc7,#0c1c86d9 45%,#070c34e6 80%)}
+.f-torneos svg{top:14vh;height:78vh;width:auto;opacity:.5}.f-torneos .m-i{left:-10px}.f-torneos .m-d{right:-10px;transform:scaleX(-1)}
+/* Mundial: globo */
+body:has(#grupos:not([hidden])) .fs{--fb:radial-gradient(circle at 100% 40%,#2f5bffd9,transparent 55%),linear-gradient(200deg,#0d2290d9,#060a2ae6)}
+.f-grupos svg{stroke-width:3.5;opacity:.5}.f-grupos .m-g{width:min(74vw,1050px);right:-22vw;top:4vh}.f-grupos .m-g2{width:min(38vw,540px);left:-15vw;bottom:-12vh;opacity:.35}
+/* Champions: noche de estrellas */
+body:has(#champions:not([hidden])) .fs{--fb:radial-gradient(ellipse 70% 60% at 50% 0,#2947ffd9,transparent),linear-gradient(180deg,#0b1a78d9,#060926ed)}
+.f-champions svg{inset:-3%;width:106%;height:106%;stroke-width:0;fill:#dfe6ff;opacity:.6}.f-champions .hu{fill:none;stroke:#a9bbff;stroke-width:2.5}
+/* Creadores: audio y play */
+body:has(#creadores:not([hidden])) .fs{--fb:linear-gradient(68deg,#070c34e6 0 30%,#1f3fffc7 78%,#ffd21fc7 78% 80%,#0c1c86d9 80%)}
+.f-creadores .m-o{width:52vw;left:-7vw;bottom:9vh;stroke:none;fill:#8ea5ff;opacity:.45}.f-creadores .m-p{width:23vw;right:3vw;top:15vh;opacity:.6}.f-creadores .m-p2{width:10vw;right:25vw;top:62vh;stroke:#ffd21f}
+/* Eventos y noticias: titulares que corren */
+body:has(#eventos:not([hidden])) .fs{--fb:linear-gradient(100deg,#1f3fffb3,#0c1c86d1 50%,#1733d6bf)}
+.f-eventos b{left:-4vw;font-size:25vh;opacity:.42}.f-eventos b:nth-child(1){top:3vh}.f-eventos b:nth-child(2){top:28vh;left:-46vw}.f-eventos b:nth-child(3){top:53vh;left:-12vw}.f-eventos b:nth-child(4){top:78vh;left:-60vw}.f-eventos b:nth-child(even){-webkit-text-stroke-color:#ffd21f;opacity:.26}
+/* Comunidad: globos de chat */
+body:has(#comunidad:not([hidden])) .fs{--fb:radial-gradient(ellipse 50% 70% at 0 100%,#1f3fffe0,transparent),radial-gradient(ellipse 50% 70% at 100% 0,#1f3fffe0,transparent),linear-gradient(#0a1666d9,#0a1666d9)}
+.f-comunidad svg{opacity:.55;width:clamp(120px,15vw,290px)}.f-comunidad .r{fill:#a9bbff;stroke:none}.f-comunidad .b1{left:1.5vw;top:20vh}.f-comunidad .b2{right:1vw;top:13vh;width:clamp(110px,12vw,230px)}.f-comunidad .b3{right:-2vw;top:57vh}.f-comunidad .b4{left:-1vw;top:66vh;width:clamp(100px,11vw,210px)}
+/* Dudas: signos de pregunta */
+body:has(#dudas:not([hidden])) .fs{--fb:radial-gradient(circle at 50% 45%,#0a1666e6 20%,#1f3fffb8 85%)}
+.f-dudas b{font-size:64vh;opacity:.5;line-height:.76}.f-dudas .q1{left:3vw;top:16vh;rotate:-12deg}.f-dudas .q2{right:4vw;top:32vh;rotate:11deg;-webkit-text-stroke-color:#ffd21f}.f-dudas .q3{left:24vw;top:70vh;font-size:26vh;rotate:14deg}.f-dudas .q4{right:25vw;top:9vh;font-size:22vh;rotate:-10deg}.f-dudas .q5{display:none}
+/* Textos sueltos sobre el azul: más claros */
+.paneles :is(.baj,.nota,.pd-h){color:#dbe2ff}
+#dudas details{border-color:#ffffff33}
+/* El encabezado sin foto ya no lleva recuadro ni gis repetido */
+.cab:not(.cab-img):not(.cab-video)>.gis-c{display:none}
+#eventos>.cab,#dudas>.cab{padding-top:clamp(20px,3vw,56px)}
+/* Eventos actuales: franja azul fuerte con las líneas del sitio, hasta el pie */
+.paneles .sec:has(>.franja-ev){margin-bottom:0}
+.franja-ev{position:relative;isolation:isolate;margin:clamp(60px,6vw,110px) calc(50% - 50vw) 0;padding:calc(var(--ct) + 10px) max(var(--m),calc(50vw - 720px + var(--m))) clamp(50px,6vw,100px)}
+.franja-ev::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(#ffffff24 1.2px,transparent 1.8px) 0 0/11px 11px,linear-gradient(112deg,transparent 0 79%,#ffd21f 79% 82.4%,transparent 82.4% 83.4%,#ffd21f 83.4% 84.1%,transparent 84.1%),linear-gradient(112deg,#1733d6,#1f3fff 55%,#1a63e0);clip-path:polygon(0 0,100% calc(var(--ct)*.68),100% 100%,0 100%)}
+.franja-ev>.nu-fr{position:absolute;left:0;top:0;width:100%;height:var(--ct)}
+.franja-ev .cab-ev{margin-top:0}.franja-ev .to .to-1{color:#ffd21f!important}.franja-ev .to .to-2{background-image:url(img/papel-negro.svg)!important}.franja-ev .ev{border:4px solid #f6efdc}
+footer{margin-top:0}
+@media(max-width:820px){.f-torneos svg{height:46vh;opacity:.3}.f-torneos .m-d{top:46vh}.f-grupos .m-g{width:120vw;right:-50vw}.f-grupos .m-g2{width:70vw;left:-34vw}.f-creadores .m-o{width:110vw}.f-creadores .m-p{width:44vw}.f-creadores .m-p2{width:22vw}.f-dudas b{font-size:46vh}.f-dudas .q3{font-size:20vh}.f-eventos b{font-size:18vh}.f-eventos b:nth-child(2){top:27vh}}
+/* Un movimiento lento por página, solo transform; nada si el equipo pide calma */
+@media(prefers-reduced-motion:no-preference){
+.f-eventos b{animation:f-corre 70s linear infinite alternate}.f-eventos b:nth-child(even){animation-direction:alternate-reverse}
+.f-grupos .m-g,.f-dudas .q1,.f-comunidad .b1,.f-comunidad .b3{animation:f-sube 11s ease-in-out infinite alternate}
+.f-dudas .q2,.f-comunidad .b2,.f-comunidad .b4,.f-creadores .m-p,.f-creadores .m-p2{animation:f-sube 14s ease-in-out infinite alternate-reverse}
+.f-champions svg{animation:f-lado 40s ease-in-out infinite alternate}.f-torneos .m-i{animation:f-sube 13s ease-in-out infinite alternate}
+.f-creadores .m-o{animation:f-lado 16s ease-in-out infinite alternate}}
+@keyframes f-corre{to{transform:translateX(18vw)}}
+@keyframes f-sube{from{transform:translateY(-14px) rotate(-1.5deg)}to{transform:translateY(16px) rotate(1.5deg)}}
+@keyframes f-lado{from{transform:translateX(-1.4%)}to{transform:translateX(1.4%)}}
+.paneles{padding-bottom:clamp(56px,6vw,110px)}.paneles:has(#eventos:not([hidden])){padding-bottom:0}
+.franja-ev .ceja{color:#fff!important}.franja-ev :is(.baj,.nota){color:#fff}.franja-ev .nota{margin-bottom:0}
+@media(max-width:820px){body:has(#creadores:not([hidden])) .fs{--fb:linear-gradient(160deg,#1f3fffc7,#0c1c86d9 55%,#070c34e6)}.f-dudas b{opacity:.24}.f-champions svg{opacity:.4}.franja-ev::before{background:radial-gradient(#ffffff24 1.2px,transparent 1.8px) 0 0/11px 11px,linear-gradient(160deg,#1733d6,#1f3fff 55%,#1a63e0)}}
