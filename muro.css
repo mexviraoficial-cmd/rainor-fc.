@@ -20,7 +20,7 @@
 .pz img:nth-child(2){translate:calc(var(--px,0)*18px) calc(var(--py,0)*12px)}.pz img:nth-child(3){translate:calc(var(--px,0)*46px) calc(var(--py,0)*26px)}
 /* Póster pegado, con el papel rasgado */
 .cl:not(.cl-pase)::before{content:"";position:absolute;inset:0;background:#f6efdc;-webkit-mask:url(img/rasga-i2.svg) 0 0/100% 100%;mask:url(img/rasga-i2.svg) 0 0/100% 100%}
-.cl>img{-webkit-mask:url(img/rasga-i.svg) 0 0/100% 100%;mask:url(img/rasga-i.svg) 0 0/100% 100%;-webkit-mask-composite:initial;mask-composite:initial}
+.cl picture img{-webkit-mask:url(img/rasga-i.svg) 0 0/100% 100%;mask:url(img/rasga-i.svg) 0 0/100% 100%;-webkit-mask-composite:initial;mask-composite:initial}
 /* Chispas de pintura */
 .chispas{position:absolute;z-index:2;inset:0;overflow:hidden;pointer-events:none}
 .chispas i{position:absolute;left:var(--x);bottom:-20px;width:var(--s);height:var(--s);background:var(--c);clip-path:polygon(20% 0,100% 18%,78% 100%,0 72%);opacity:0}
@@ -36,7 +36,7 @@
 @media(max-width:820px){
  .gis-h{height:auto;width:150%;bottom:0;opacity:.34}.gis-t2{display:none}#portada .e-cta>.gis-d{left:auto;right:-30px;bottom:auto;top:46%;width:190px;opacity:.4}
  .esc::before{inset:6% -22% 2% -22%}.esc::after{inset:0}
- .cl:not(.cl-pase)::before{-webkit-mask-image:url(img/rasga-b2.svg);mask-image:url(img/rasga-b2.svg)}.cl>img{-webkit-mask-image:url(img/rasga-b.svg);mask-image:url(img/rasga-b.svg)}
+ .cl:not(.cl-pase)::before{-webkit-mask-image:url(img/rasga-b2.svg);mask-image:url(img/rasga-b2.svg)}.cl picture img{-webkit-mask-image:url(img/rasga-b.svg);mask-image:url(img/rasga-b.svg)}
  .ini-g{padding:0 14px;gap:14px}.ini-g .ip,.ini-g .ip:hover{height:190px}.cab>.gis-c{opacity:.28}}
 /* Movimiento: el gis se traza solo y la pintura entra de un brochazo */
 @media(prefers-reduced-motion:no-preference){
@@ -107,13 +107,19 @@
 .fdo-c b:nth-child(1){top:4%}.fdo-c b:nth-child(2){top:34%;left:-9vw}.fdo-c b:nth-child(3){top:64%;left:3vw}.fdo-c b:nth-child(4){top:94%;left:-6vw}
 .es-camp .fdo-c{opacity:1}.gis-h,.esc::before{transition:opacity .8s ease-in-out}
 .es-camp .gis-h,.es-camp .esc::before{opacity:0}
-.cl>img{-webkit-mask:none!important;mask:none!important;clip-path:polygon(18.5% 0,100% 0,100% 100%,2% 100%)}
+.cl picture img{-webkit-mask:none!important;mask:none!important;clip-path:polygon(18.5% 0,100% 0,100% 100%,2% 100%)}
 .cl:not(.cl-pase)::before{-webkit-mask:none!important;mask:none!important;background:#ffd21f;clip-path:polygon(17% 0,19% 0,2.5% 100%,.5% 100%)}
 .cl:not(.cl-pase)::after{content:"";position:absolute;inset:0;background:#4f8bff;clip-path:polygon(16% 0,16.5% 0,0 100%,-.5% 100%)}
 .txt-camp .ini-h h1 .to-1,.ini-h.txt-camp h1.to .to-1{color:#ffd21f!important}
 .ini-h.txt-camp h1.to .to-2{background-image:url(img/papel-negro.svg)!important}
 .ini-h.txt-camp .ini-d{color:#eef1ff}.ini-h.txt-camp .dc-btn{background:#fff;color:#0b1cb5}.ini-h.txt-camp .dc-btn::before{background:#ffd21f}
-@media(max-width:820px){.cl>img{clip-path:polygon(0 0,100% 0,100% 90%,0 95.5%)}
+@media(max-width:820px){.cl picture img{clip-path:polygon(0 0,100% 0,100% 90%,0 95.5%)}
  .cl:not(.cl-pase)::before{clip-path:polygon(0 94%,100% 88.5%,100% 92.4%,0 97.9%)}.cl:not(.cl-pase)::after{clip-path:polygon(0 98.7%,100% 93.2%,100% 94.2%,0 99.7%)}
  .fdo-c::before{background:linear-gradient(112deg,transparent 0 74%,#ffd21f 74% 80%,transparent 80% 82%,#ffd21f 82% 83.4%,transparent 83.4%);opacity:.9}.fdo-c b{font-size:44vw}.fdo-c b:nth-child(1){top:48%}.fdo-c b:nth-child(2){top:66%}.fdo-c b:nth-child(3){top:84%}.fdo-c b:nth-child(4){display:none}}
 .fdo-c::before{background:linear-gradient(101deg,transparent 0 30%,#0a1a7a59 30% 37%,transparent 37% 39%,#0a1a7a59 39% 40.5%,transparent 40.5%)!important;opacity:1}
+/* Foto propia de la portada (campo "inicio" del campeón), horizontal 5:4 y de fondo claro */
+.cl>picture{display:block;position:absolute;inset:0}
+.cl.clara{top:84px;height:calc(100% - 84px)}.cl picture img.ancha{object-position:44% 50%}
+@media(max-width:820px){.cl.clara{top:64px;height:calc(100% - 64px)}.cl picture img.ancha{object-position:50% 0}}
+@media(min-width:821px) and (max-width:1100px){.cl picture img.ancha{object-position:33% 50%}}
+@media(max-width:820px){.cl.clara{top:78px;height:calc(100% - 78px)}}

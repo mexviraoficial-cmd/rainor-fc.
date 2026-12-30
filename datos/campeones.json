@@ -342,6 +342,7 @@
   {
     "torneo": 15,
     "jugador": "Katsu_rx",
+    "inicio": "img/inicio-15.webp",
     "jugadores": 28,
     "ilustracion": "img/campeon-15.webp",
     "apodo": "El muro",
