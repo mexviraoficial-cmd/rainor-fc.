@@ -123,3 +123,10 @@
 @media(max-width:820px){.cl.clara{top:64px;height:calc(100% - 64px)}.cl picture img.ancha{object-position:50% 0}}
 @media(min-width:821px) and (max-width:1100px){.cl picture img.ancha{object-position:33% 50%}}
 @media(max-width:820px){.cl.clara{top:78px;height:calc(100% - 78px)}}
+/* La portada llega hasta la línea diagonal: el fondo de cada lámina llena lo que antes era una franja negra */
+.ini-h{z-index:1;margin-bottom:calc(-1*var(--ct));background:#07080d url(img/muro.webp) 50% 0/max(100%,1600px);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--ct)*.3),0 calc(100% - var(--ct)*.98))}
+.fdo-c{background:radial-gradient(#ffffff1f 1.2px,transparent 1.8px) 0 0/11px 11px,linear-gradient(180deg,#050a2ecc,transparent 150px),linear-gradient(112deg,#0a1a7a 0,#1733d6 42%,#1f3fff 60%)}
+@media(min-width:821px){.ini-h{height:calc(100svh + var(--ct))}.ini-h .ini-x,.cl-pase{height:calc(100% - var(--ct))}.esc::before{top:calc((100% - var(--ct))*.53)}.cl picture img.ancha{object-position:50% 0}}
+@media(max-width:820px){.ini-h .ini-x{padding-bottom:calc(var(--ct) + 44px)}}
+@media(min-width:821px){.gis-h{bottom:var(--ct);height:calc(100% - var(--ct));overflow:visible;-webkit-mask:none;mask:none}}
+@media(min-width:821px) and (max-width:1100px){.cl picture img.ancha{object-position:22% 0}}
