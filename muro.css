@@ -135,3 +135,4 @@
 .ini-h::after{content:"";position:absolute;z-index:2;inset:0 0 auto;height:150px;background:linear-gradient(180deg,#050a2ef2,#050a2ec7 45%,#050a2e00);opacity:0;transition:opacity .8s ease-in-out;pointer-events:none}
 .ini-h.es-camp:has(.clara.on)::after{opacity:1}
 @media(max-width:820px){.cl.clara{top:0;height:100%}.ini-h::after{height:112px}}
+.cab-ev{margin-top:clamp(56px,6vw,100px);scroll-margin-top:84px}#noticias{scroll-margin-top:84px}

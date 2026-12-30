@@ -357,12 +357,11 @@ await pausa();
 /* Eventos de FC Mobile: activos, próximos y los que terminaron en el último mes */
 const ahora = Date.now(), vivos = [], DIA = 864e5;
 if (eventos) {
-  /* Tablero del Inicio: el evento que está activo hoy */
-  { const a = eventos.find(e => e.inicio && e.imagen_url && hora(e.inicio) <= Date.now() && (!e.fin || hora(e.fin) > Date.now())); if (a) $('[data-ini-ev] img').src = a.imagen_url; }
   const fuente = u => /ea\.com/.test(u) ? 'Ver en EA' : 'Ver fuente';
   const E = eventos.map(e => { const i = hora(e.inicio), f = hora(e.fin), fin = e.estado === 'terminado' || (f && f <= ahora); return { ...e, i, f, fin, ya: !fin && i && i <= ahora }; })
     .filter(e => !e.fin || (ahora - (e.f || e.i || 0)) < 45 * DIA);
-  const act = E.filter(e => !e.fin).sort((a, b) => (b.ya - a.ya) || ((a.i ?? Infinity) - (b.i ?? Infinity))), pas = E.filter(e => e.fin).sort((a, b) => (b.f || b.i) - (a.f || a.i));
+  /* Solo los 2 eventos activos: primero los que terminan antes y luego los más nuevos. Los próximos y terminados siguen en eventos.json, pero no se muestran */
+  const act = E.filter(e => e.ya).sort((a, b) => ((a.f ?? Infinity) - (b.f ?? Infinity) || 0) || b.i - a.i).slice(0, 2);
   /* Imágenes de EA en alta resolución: el navegador elige 960, 1440 o 1920 según el tamaño de la tarjeta */
   const grande = (u, ancho) => /^https:\/\/drop-assets\.ea\.com\/images\//.test(u) ? ` srcset="${[960, 1440, 1920].map(w => `${esc(u.split('?')[0])}?im=Resize=(${w}) ${w}w`).join(',')}" sizes="(max-width:720px) 100vw,${ancho ? '100vw' : '(max-width:1240px) 100vw,50vw'}"` : '';
   const tarjeta = (e, k, todos) => { const ancho = todos && todos.length % 2 === 1 && k === todos.length - 1;
@@ -375,7 +374,6 @@ if (eventos) {
     return `<article class="k ev${e.ya ? ' ya' : ''}${e.fin ? ' paso' : ''}">${fondo}<div class="top">${estado}<span class="tipo">${esc(e.tipo || '')}</span></div><h3 class="a">${esc(e.titulo)}</h3><p>${esc(e.resumen || '')}</p><div class="ev-abajo">${cu ? `<p class="cu">${esc(cu)}</p>` : ''}${p ? `<div class="barra" role="img" aria-label="Avance del evento: ${p}%"><i style="--p:${p}%"></i></div>` : ''}<div class="pie"><span>${esc(cuando)}</span>${e.enlace ? `<a href="${esc(e.enlace)}">${fuente(e.enlace)}</a>` : ''}</div></div></article>`;
   };
   $('[data-eventos]').innerHTML = act.map(tarjeta).join('') || '<p class="nota">No hay eventos activos por ahora.</p>';
-  if (pas.length) $('[data-eventos]').insertAdjacentHTML('afterend', `<h3 class="a sub">Terminaron en el último mes</h3><div class="evs pasados">${pas.map(tarjeta).join('')}</div>`);
   $$('.ev-f[data-local]').forEach(im => im.addEventListener('error', () => { im.removeAttribute('srcset'); im.removeAttribute('sizes'); im.src = `img/${im.dataset.local}-900.webp`; im.removeAttribute('data-local'); im.nextElementSibling?.remove(); }, { once: true }));
 }
 

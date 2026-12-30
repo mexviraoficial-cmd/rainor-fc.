@@ -78,7 +78,7 @@ body:has(#portada:not([hidden])) header:not(.solido):not(.abierto){background:no
 .v-c svg{display:block;width:76px;height:76px}.v-b svg{display:block;width:112px;height:70px;rotate:-7deg}
 .v-l{display:grid;grid-template-columns:repeat(12,8px);gap:6px}.v-l i{width:8px;height:8px;border-radius:50%;background:#fff}
 .v-g{display:grid;grid-template-columns:repeat(6,22px);gap:7px}.v-g i{display:grid;grid-template-columns:6px 6px;place-content:center;gap:3px;width:22px;height:24px;background:#ffffff1f}.v-g u{width:6px;height:6px;border-radius:50%;background:#fff}
-.ini-g .ip[data-ini-ev] img{object-position:80% 50%}
+
 
 /* Cambio de color entre secciones de Inicio (azul y negro) */
 :root{--ct:clamp(64px,7.4vw,140px)}
