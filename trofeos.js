@@ -1,4 +1,4 @@
-/* Trofeos de Rainor FC: uno distinto por torneo, dibujado en SVG.
+/* Trofeos de Torneos FC: uno distinto por torneo, dibujado en SVG.
    Cambian la copa (4 formas), las asas (4), la base (3), el metal (8) y el emblema (5); el número del torneo va grabado en la base. */
 const TROFEOS = (() => {
 const METALES = {
