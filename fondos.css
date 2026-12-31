@@ -33,3 +33,35 @@ footer{margin-top:0}
 .paneles{padding-bottom:clamp(56px,6vw,110px)}.paneles:has(#eventos:not([hidden])){padding-bottom:0}
 .franja-ev .ceja{color:#fff!important}.franja-ev :is(.baj,.nota){color:#fff}.franja-ev .nota{margin-bottom:0}
 @media(max-width:820px){body:has(#creadores:not([hidden])) .fs{--fb:linear-gradient(160deg,#1f3fffc7,#0c1c86d9 55%,#070c34e6)}.franja-ev::before{background:radial-gradient(#ffffff24 1.2px,transparent 1.8px) 0 0/11px 11px,linear-gradient(160deg,#1733d6,#1f3fff 55%,#1a63e0)}}
+
+/* Información del Torneo 16: mismo póster que en Inicio, con los datos a la vista */
+#torneos .pd-i{--mi:max(var(--m),calc(50vw - 850px));grid-column:1/-1;min-width:0;min-height:0;align-items:start;margin:clamp(20px,3vw,50px) calc(50% - 50vw);padding:calc(var(--ct) + clamp(24px,3vw,56px)) var(--mi) calc(var(--ct) + clamp(36px,4vw,70px));clip-path:polygon(0 0,100% calc(var(--ct)*.68),100% calc(100% - var(--ct)*.03),0 calc(100% - var(--ct)*.71))}
+.pd-i>.nu-fr{position:absolute;z-index:3;left:0;top:0;width:100%;height:var(--ct);pointer-events:none}.pd-i>.pi-ab{top:auto;bottom:0}
+.pi{margin:clamp(34px,3.4vw,60px) 0 clamp(26px,2.4vw,42px);max-width:720px}
+.pi>div{display:grid;grid-template-columns:clamp(92px,8vw,130px) minmax(0,1fr);gap:0 18px;padding:18px 0;border-top:2px solid #ffffff38}.pi>div:last-child{border-bottom:2px solid #ffffff38}
+.pi dt{padding-top:.5em;font:700 15px/1.3 "Courier New",Courier,ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--cr)}
+.pi dd{margin:0}.pi dd>b{display:block;font-size:clamp(26px,2.2vw,38px);font-weight:900;font-stretch:75%;line-height:1.05;text-transform:uppercase;color:#fff}
+#torneos .pi dd p{margin:6px 0 0;max-width:46ch;font-size:clamp(16px,1.05vw,19px);line-height:1.45;color:#e8ecff}
+@media(max-width:820px){.pi>div{grid-template-columns:minmax(0,1fr);padding:14px 0}.pi dt{padding:0 0 4px}}
+.pd-i .tt-2 b{white-space:nowrap}.pd-i .tt-2 b span{display:inline!important}
+@media(max-width:820px){.pd-i .tt-1{font-size:.8em}}
+/* Tarjetas Torneo 16 y Después del 16, en estilo póster */
+.prox .k.tor{border:4px solid #f6efdc;background:radial-gradient(#ffffff24 1.2px,transparent 1.8px) 0 0/11px 11px,linear-gradient(112deg,transparent 0 70%,#ffd21f 70% 78%,transparent 78% 79.6%,#ffd21f 79.6% 81.2%,transparent 81.2%),linear-gradient(112deg,#0c1f8f,#1f3fff 58%,#1a63e0)}
+.prox .k.aviso{border:4px solid #f6efdc;background:radial-gradient(#ffffff17 1.2px,transparent 1.8px) 0 0/11px 11px,linear-gradient(112deg,transparent 0 80%,#1f3fff 80% 90%,transparent 90% 92%,#1f3fff 92% 94%,transparent 94%),linear-gradient(160deg,#0a1040,#050714)}
+.prox .to{rotate:-4deg;transform-origin:0 100%;width:max-content;max-width:none!important;margin:10px 0 24px}
+.prox .tor .to{font-size:clamp(64px,7.2vw,132px)}.prox .aviso .to{font-size:clamp(50px,4.5vw,84px);margin:14px 0 34px}
+.prox .to .to-1{color:#ffd21f!important}.prox .tor .to-2{background-image:url(img/papel-negro.svg)!important}
+.prox .aviso p{color:#e8ecff;font-size:clamp(16px,1.05vw,19px);line-height:1.45}
+.prox .tor dl{border-radius:0;background:#f6efdc4d}.prox .tor dl div{background:#08134f}.prox .tor dt{color:#cdd6ff}
+.prox .tor dd{font-size:clamp(18px,1.35vw,24px);font-weight:900;font-stretch:75%;line-height:1.1;text-transform:uppercase}
+.prox .tor .dc-btn{background:#fff;color:#0b1cb5}
+.prox .tor .chip:not(.on){background:#08134f;color:#fff}.prox .tor .chip.on{background:#ffd21f;color:#08134f}.prox .tor .chip.on::before{background:#08134f}
+@media(min-width:1001px){.prox .tor-arte{height:clamp(250px,24vw,430px)}.prox .aviso::after{width:88%;bottom:17%}}
+@media(max-width:720px){.prox .tor-arte{height:260px}}
+@media(prefers-reduced-motion:no-preference){.prox .tor-tro{animation:flota 5s ease-in-out infinite alternate}.prox .tor-pase{animation:flota 4s -1.6s ease-in-out infinite alternate}.prox .aviso::after{animation:flota 6s -2s ease-in-out infinite alternate}.pd-i .pr-e img{animation:flota 5.5s ease-in-out infinite alternate}.pd-i .pr-e img:nth-child(2){animation-delay:-2s}}
+.prox .tor .to{font-size:clamp(64px,6.4vw,116px)}
+.prox .tor dd{font-size:clamp(18px,1.15vw,21px);text-wrap:balance}
+.prox .aviso .dc-btn{background:#ffd21f;color:#08134f}
+.pd-i .tt-1{white-space:nowrap}
+@media(max-width:720px){.prox .k.aviso{min-height:470px}.prox .aviso::after{width:84%;right:-4%;bottom:100px}.pd-i .tt-1{font-size:.66em}}
+@media(max-width:720px){.prox .k.aviso{min-height:500px}.prox .k.tor{background:radial-gradient(#ffffff24 1.2px,transparent 1.8px) 0 0/11px 11px,linear-gradient(160deg,#1733d6,#1f3fff 55%,#1a63e0)}.prox .tor .espera{font-size:18px}}
