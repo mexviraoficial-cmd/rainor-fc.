@@ -65,3 +65,6 @@ footer{margin-top:0}
 .pd-i .tt-1{white-space:nowrap}
 @media(max-width:720px){.prox .k.aviso{min-height:470px}.prox .aviso::after{width:84%;right:-4%;bottom:100px}.pd-i .tt-1{font-size:.66em}}
 @media(max-width:720px){.prox .k.aviso{min-height:500px}.prox .k.tor{background:radial-gradient(#ffffff24 1.2px,transparent 1.8px) 0 0/11px 11px,linear-gradient(160deg,#1733d6,#1f3fff 55%,#1a63e0)}.prox .tor .espera{font-size:18px}}
+/* Final del Mundial: trofeo del Torneo 16 */
+.ll-copa.ll-tro{width:auto;height:clamp(230px,22vw,340px);object-fit:contain;justify-self:center;filter:drop-shadow(0 18px 28px #000c) drop-shadow(0 0 26px #ffd21f59)}
+@media(prefers-reduced-motion:no-preference){.ll-tro{animation:flota 5s ease-in-out infinite alternate}}
