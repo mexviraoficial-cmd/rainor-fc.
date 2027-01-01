@@ -259,7 +259,7 @@ fetch('datos/espacios.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : 
     if (E[n]) { let im = cab.querySelector('.fd-img'); if (!im) { im = new Image(); im.className = 'fd-img'; im.alt = ''; cab.prepend(im); cab.querySelector('.fondo-v')?.remove(); cab.classList.replace('cab-video', 'cab-img'); }
       im.onerror = null; im.removeAttribute('srcset'); im.src = E[n]; cab.querySelector('.cred-g')?.remove(); }
     else if (guia || tag) cab.insertAdjacentHTML('beforeend', marca(n, '2000 × 1000')); }
-  $$('[data-hueco]').forEach(f => { const n = f.dataset.hueco, v = f.classList.contains('hueco--v'), [w, a] = v ? [1080, 1350] : [1600, 600];
+  $$('[data-hueco]').forEach(f => { const n = f.dataset.hueco, v = f.classList.contains('hueco--v'), [w, a] = f.dataset.medida ? f.dataset.medida.split('x').map(Number) : v ? [1080, 1350] : [1600, 600];
     if (!E[n] && !guia && !tag) return; f.hidden = false;
     f.innerHTML = E[n] ? `<img src="${esc(E[n])}" width="${w}" height="${a}" alt="" loading="lazy" decoding="async">` : marca(n, `${w} × ${a}`); f.classList.toggle('hueco--guia', !E[n] && guia); f.classList.toggle('hueco--tag', !E[n] && !guia); });
 });
