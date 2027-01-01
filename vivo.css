@@ -346,3 +346,9 @@
 @media(min-width:621px) and (max-width:1000px){.rs-r{font-size:11px;letter-spacing:0}.rs-r i{width:32px;border-radius:9px}}
 @media(max-width:620px){.rs-r i{width:36px;border-radius:10px}.rs-discord h3{font-size:40px}.rs-discord .rs-i img{object-position:50% 88%}}
 @media(max-width:620px){.rs-p .rs-f.hueco--tag{inset:12px 12px auto auto}.rs-s .rs-f.hueco--tag{inset:48px auto auto 12px}}
+/* Fotos de los números */
+.rs-p .rs-f img{object-position:100% 50%}.rs-s .rs-f img{object-position:0 50%}
+.rs-n>div:has(.rs-f img)::before{background:linear-gradient(90deg,#05071473,#05071433 42%,transparent 62%)}
+.rs-n>.rs-s:has(.rs-f img)::before{background:linear-gradient(-90deg,#05071473,#05071433 42%,transparent 62%)}
+.rs-n>div:has(.rs-f img) .rs-f img{filter:brightness(1.18) saturate(1.1)}
+.rs-n p{text-shadow:0 1px 3px #000c,0 2px 12px #000c}
