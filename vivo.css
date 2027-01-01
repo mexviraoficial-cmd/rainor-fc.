@@ -208,3 +208,19 @@
 @media(max-width:1240px){#comunidad .com .red-c:nth-of-type(n){grid-column:span 3!important}#comunidad .com .red-c:first-of-type{grid-column:1/-1!important}}
 @media(max-width:620px){#comunidad .com .red-c:nth-of-type(n){grid-column:1/-1!important}}
 @media(min-width:621px) and (max-width:1100px){.cn-i{gap:6px!important}.cn-i a{width:38px;height:38px}}
+/* Encabezado del Mundial: trofeo a la derecha y título gigante a la izquierda */
+.paneles .cab-mun{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:clamp(430px,40vw,720px);padding:clamp(40px,4vw,70px) clamp(24px,4vw,72px);text-align:left;background:#050d33!important}
+.paneles .cab-mun :is(.cab-gig,.gis-c){display:none}
+.paneles .cab-mun .fd-img{left:21%;right:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.paneles .cab-mun::before{background:var(--pts),linear-gradient(90deg,#0c1f8fb0,#0a1a7a66 42%,transparent 62%)}
+.paneles .cab-mun .a.to{margin:10px 0 clamp(24px,2.4vw,42px);font-size:clamp(90px,14.2vw,262px);transform-origin:0 50%}
+.paneles .cab-mun .to :is(.to-1,.to-2){margin-inline:0!important}
+.paneles .cab-mun .to .to-1{line-height:.84}.paneles .cab-mun .to .to-2{font-size:.6em}
+.paneles .cab-mun .baj{margin:0;max-width:30em;font-size:clamp(17px,1.25vw,21px);color:#fff}
+@media(max-width:820px){.paneles .cab-mun{justify-content:flex-start;align-items:center;text-align:center;min-height:0;padding:44px 14px 318px}
+ .paneles .cab-mun .fd-img{left:0;top:auto;bottom:0;height:340px;object-position:53% 50%;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+ .paneles .cab-mun::before{background:var(--pts),linear-gradient(160deg,#0c1f8fb0,#1f3fff66 40%,transparent 62%)}
+ .paneles .cab-mun .a.to{font-size:clamp(84px,27vw,190px);transform-origin:50% 50%;margin:8px auto 22px}.paneles .cab-mun .to :is(.to-1,.to-2){margin-inline:auto!important}}
+@media(min-width:821px){.paneles .cab-mun{aspect-ratio:2/1;min-height:0}.paneles .cab-mun .a.to{font-size:min(13.6vw,188px)}.paneles .cab-mun .baj{max-width:27em}}
+@media(max-width:820px){.paneles .cab-mun .a.to{font-size:clamp(66px,23vw,180px)}.paneles .cab-mun{padding-bottom:300px}
+ .paneles .cab-mun .fd-img{height:400px;object-position:52% 50%;-webkit-mask-image:linear-gradient(transparent 24%,#000 36%);mask-image:linear-gradient(transparent 24%,#000 36%)}}
