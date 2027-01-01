@@ -194,18 +194,17 @@ if (campeones?.length) {
   const FT = Object.fromEntries(campeones.filter(c => c.trofeo).map(c => [c.torneo, c.trofeo]));
   const copas = (j, t) => hayT ? `<span class="tr">${cuales(j).map(n => FT[n] ? `<img class="trofeo trofeo-f" src="${esc(FT[n])}" width="34" height="80" alt="${t ? `Trofeo del Torneo ${n}` : ''}" loading="lazy" decoding="async">` : TROFEOS.trofeo(n, t ? `Trofeo del Torneo ${n}` : '')).join('')}</span>` : '';
   const vit = C.filter(c => c.trofeo);
-  const trofeoLi = c => `<li style="--ac:${/^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#4d6bff'}"><img src="${esc(c.trofeo)}" width="340" height="900" alt="Trofeo del Torneo ${c.torneo}" loading="lazy" decoding="async"><b>Torneo ${c.torneo}</b>${c.trofeo_historia ? `<button type="button" class="vt-b" data-tro="${c.torneo}" aria-haspopup="dialog" aria-label="Ver la historia de ${esc(c.trofeo_nombre)}, trofeo del Torneo ${c.torneo}"></button>` : ''}</li>`;
-  /* Vitrina: una sola fila en carrusel, del torneo más reciente al primero; se ven 6 a la vez en computadora */
+  const trofeoLi = c => `<li class="rp" style="--ac:${/^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#4d6bff'}"><span class="rp-p" aria-hidden="true"><img src="${esc(c.ilustracion || 'img/duelo-480.webp')}" width="864" height="1080" alt="" loading="lazy" decoding="async"></span><img class="rp-t" src="${esc(c.trofeo)}" width="340" height="900" alt="" loading="lazy" decoding="async"><span class="rp-x"><b>Torneo ${c.torneo}</b><strong>${esc(c.jugador)}</strong></span><button type="button" class="rp-b" data-tro="${c.torneo}" aria-haspopup="dialog" aria-label="Ver ${esc(c.trofeo_nombre || 'el trofeo')}, del Torneo ${c.torneo}, ganada por ${esc(c.jugador)}"></button></li>`;
+  /* Repisa: una sola fila en carrusel, del torneo más reciente al primero; cada copa va parada frente al póster de quien la ganó */
   const flecha = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-  if (vit.length) fama.insertAdjacentHTML('beforeend', `<div class="vitrina vit-car" role="group" aria-label="Nuestros trofeos"><div class="vit-cab"><p class="ceja">Nuestros trofeos</p><div class="vit-fl"><button type="button" data-vit="-1" aria-label="Trofeos más recientes">${flecha('M15 5l-7 7 7 7')}</button><button type="button" data-vit="1" aria-label="Trofeos anteriores">${flecha('M9 5l7 7-7 7')}</button></div></div><ul class="vit-l" tabindex="0" aria-label="Trofeos, desliza para ver más">${vit.map(trofeoLi).join('')}</ul><div class="vit-b" aria-hidden="true"><i></i></div></div>`);
-  fama.querySelectorAll('.vt-b').forEach(b => b.onclick = () => abre(C.findIndex(c => c.torneo === +b.dataset.tro), 'trofeo'));
-  const vc = fama.querySelector('.vit-car');
+  if (vit.length) fama.insertAdjacentHTML('beforeend', `<div class="rep" role="group" aria-label="Copas y campeones"><div class="rep-cab"><h3 class="a to"><span class="to-1">Nuestras</span> <span class="to-2"><b>copas</b></span></h3><p>Cada copa con el campeón que la levantó. Toca una para ver su historia</p><div class="rep-fl"><button type="button" data-vit="-1" aria-label="Copas más recientes">${flecha('M15 5l-7 7 7 7')}</button><button type="button" data-vit="1" aria-label="Copas anteriores">${flecha('M9 5l7 7-7 7')}</button></div></div><ul class="rep-l" tabindex="0" aria-label="Copas, desliza para ver más">${vit.map(trofeoLi).join('')}</ul><div class="rep-b" aria-hidden="true"><i></i></div></div>`);
+  fama.querySelectorAll('.rp-b').forEach(b => b.onclick = () => abre(C.findIndex(c => c.torneo === +b.dataset.tro), 'trofeo'));
+  const vc = fama.querySelector('.rep');
   if (vc) {
-    const l = vc.querySelector('.vit-l'), bs = [...vc.querySelectorAll('[data-vit]')], barra = vc.querySelector('.vit-b i');
+    const l = vc.querySelector('.rep-l'), bs = [...vc.querySelectorAll('[data-vit]')], barra = vc.querySelector('.rep-b i');
     const pinta = () => {
       const max = l.scrollWidth - l.clientWidth, x = l.scrollLeft, ancho = l.clientWidth / (l.scrollWidth || 1);
       bs[0].disabled = x < 4; bs[1].disabled = x > max - 4;
-      vc.classList.toggle('ini', x < 4); vc.classList.toggle('fin', x > max - 4);
       barra.style.width = ancho * 100 + '%'; barra.style.left = (max > 0 ? x / max : 0) * (1 - ancho) * 100 + '%';
     };
     bs.forEach(b => b.onclick = () => {
@@ -241,17 +240,9 @@ if (campeones?.length) {
     const avs = top.map(([j, v], i) => { const a = ((k2 + v / 2) / total - .25) * 2 * Math.PI; k2 += v;
       return `<button type="button" class="pastel-av" data-i="${i}" aria-haspopup="dialog" aria-label="Ver la historia de ${esc(j)}" style="--ac:${colorDe(j)};left:${(50 + 44.5 * Math.cos(a)).toFixed(2)}%;top:${(50 + 44.5 * Math.sin(a)).toFixed(2)}%">${AVA[j] ? `<img src="${esc(AVA[j])}" width="176" height="176" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" onerror="this.onerror=null;this.removeAttribute('src')">` : ''}</button>`; }).join('');
     pastel.querySelector('.pastel-g').insertAdjacentHTML('beforeend', avs);
-    /* Debajo: un póster por campeón en carrusel; al tocarlo se abre su ficha */
-    const flecha = d => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${d ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    fama.insertAdjacentHTML('beforeend', `<div class="fama-carr"><div class="fc-cab"><p class="ceja">Póster de cada campeón</p><div class="vred-f"><button type="button" class="vf" data-d="-1" aria-label="Pósters anteriores">${flecha(0)}</button><button type="button" class="vf" data-d="1" aria-label="Más pósters">${flecha(1)}</button></div></div><div class="fc-riel" tabindex="0" aria-label="Pósters de los campeones">${top.map(([j], i) => {
-      return `<button type="button" class="fc-p" data-i="${i}" style="--ac:${colorDe(j)}" aria-haspopup="dialog"><img src="${esc(ILU[j] || 'img/duelo-480.webp')}" width="432" height="576" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Póster de ${esc(j)}" onerror="this.onerror=null;this.src='img/duelo-480.webp'"><span class="fc-t"><b>${esc(j)}</b></span></button>`; }).join('')}</div></div>`);
-    const riel = fama.querySelector('.fc-riel'), posters = [...riel.querySelectorAll('.fc-p')], botAv = [...pastel.querySelectorAll('.pastel-av')], [ant, sig] = fama.querySelectorAll('.fama-carr .vf');
-    const suave = calma.matches ? 'auto' : 'smooth';
-    const tope = () => { const max = riel.scrollWidth - riel.clientWidth - 2; ant.disabled = riel.scrollLeft <= 2; sig.disabled = riel.scrollLeft >= max; };
-    fama.querySelector('.fama-carr .vred-f').addEventListener('click', e => { const b = e.target.closest('button'); if (b) riel.scrollBy({ left: +b.dataset.d * riel.clientWidth * .9, behavior: suave }); });
-    riel.addEventListener('scroll', tope, { passive: true }); requestAnimationFrame(tope);
-    alMarcar = i => [...botAv, ...posters].forEach(b => b.classList.toggle('on', +b.dataset.i === i));
-    [...botAv, ...posters].forEach(b => { const i = +b.dataset.i; b.addEventListener('click', () => abre(ultimo(top[i][0]))); b.addEventListener('pointerenter', () => sobre(i)); b.addEventListener('pointerleave', fuera); b.addEventListener('focus', () => sobre(i)); b.addEventListener('blur', fuera); });
+    const botAv = [...pastel.querySelectorAll('.pastel-av')];
+    alMarcar = i => botAv.forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+    botAv.forEach(b => { const i = +b.dataset.i; b.addEventListener('click', () => abre(ultimo(top[i][0]))); b.addEventListener('pointerenter', () => sobre(i)); b.addEventListener('pointerleave', fuera); b.addEventListener('focus', () => sobre(i)); b.addEventListener('blur', fuera); });
   }
 }
 
