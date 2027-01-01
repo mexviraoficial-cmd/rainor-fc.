@@ -288,3 +288,32 @@
 @media(min-width:1101px){.rs-discord .rs-g{position:relative;inset:auto;margin:clamp(4px,1vw,20px) auto 0;order:1;width:min(62%,290px)}.rs-discord .rs-r{order:0;margin:0}.rs-discord h3{order:2;margin-top:auto}.rs-discord p{order:3}.rs-discord .rs-b{order:4}}
 @media(max-width:620px){.panel#comunidad .cab-com .a.to{font-size:17vw}.rs-discord .rs-g{width:118px;top:13px;right:16px;translate:none}.rs-discord h3{margin-top:34px}.rs-discord .rs-r{min-height:70px}}
 @media(max-width:620px){.panel#comunidad .cab-com .a.to{font-size:15.6vw}}
+/* Salón de la fama ordenado: título, bicampeones, rueda con los demás, trofeos y pósters */
+.paneles .fama{display:grid;grid-template-columns:repeat(48,minmax(0,1fr));gap:clamp(10px,.9vw,16px);align-items:stretch}
+.fama>div:first-child,.fama .fama-l,.fama [data-fama]{display:contents}
+.paneles .fama>div:first-child>.ceja{grid-column:1/-1;justify-self:center;margin:0}
+.paneles .fama h3.to{grid-column:1/-1;justify-self:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 .2em;margin:6px 0 0;transform-origin:50% 50%}.paneles .fama h3.to :is(.to-1,.to-2){margin:0!important}
+.paneles .fama>div:first-child>.baj{grid-column:1/-1;justify-self:center;margin:14px 0 clamp(16px,1.8vw,30px);text-align:center;max-width:36em;color:#fff;font-size:clamp(16px,1.15vw,20px);text-wrap:balance}
+.paneles .fama [data-fama] li.gran{grid-column:span 24;grid-row:4;min-height:clamp(330px,27vw,460px);padding:clamp(18px,1.7vw,30px)}
+.gran .gr-p{object-position:50% 10%}
+.gran::after{background:linear-gradient(to top,#050608f2 4%,#05060899 30%,transparent 58%)}
+.gran .fm-n{border-radius:0;background:#ffd21f;color:#08134f;font-stretch:75%;font-weight:900;font-size:18px;text-transform:uppercase}
+.gran .fm-t strong{font-size:clamp(26px,2.3vw,40px)}.gran .fm-t small{font-size:17px;color:#fff}
+.gr-c{position:relative;z-index:1;flex:none;display:flex;gap:10px;align-items:flex-end}.gr-c img{width:auto;height:clamp(120px,10.5vw,180px);filter:drop-shadow(0 10px 16px #000)}
+.paneles .fama .pastel{grid-column:1/span 18;grid-row:5/span 4;align-self:center;justify-self:center;width:min(430px,100%);margin:0}
+.paneles .fama [data-fama] li.uno{grid-column:span 10;min-height:clamp(92px,7.4vw,124px);padding:12px clamp(12px,1.1vw,20px);border:3px solid color-mix(in srgb,var(--ac) 75%,#f6efdc);box-shadow:none}
+.paneles .fama [data-fama] li.uno.cola2{grid-column:span 15}.paneles .fama [data-fama] li.uno.cola1{grid-column:span 30}
+.paneles .fama [data-fama] .uno .av{width:clamp(54px,4.4vw,74px);height:clamp(54px,4.4vw,74px);border-width:3px}
+.uno .fm-t strong{font-size:clamp(17px,1.25vw,22px)}.uno .fm-t small{font-size:15px;color:#fff}
+.paneles .fama :is(.vitrina,.fama-carr){grid-column:1/-1;margin-top:clamp(22px,2.6vw,44px)}
+@media(max-width:1000px){.paneles .fama .pastel{grid-column:1/-1;grid-row:auto;order:3;margin-top:18px}.paneles .fama :is(.vitrina,.fama-carr){order:4}.paneles .fama [data-fama] li.uno{grid-column:span 16}.paneles .fama [data-fama] li.uno.cola2{grid-column:span 24}.paneles .fama [data-fama] li.uno.cola1{grid-column:1/-1}}
+@media(max-width:720px){.paneles .fama [data-fama] li.gran{grid-column:1/-1;grid-row:auto;min-height:330px}.gr-c img{height:116px}.paneles .fama [data-fama] li.uno:nth-child(n){grid-column:span 24;min-height:78px;padding:9px;gap:9px}.paneles .fama [data-fama] .uno .av{width:46px;height:46px}.uno .fm-t strong{font-size:15px}.uno .fm-t small{font-size:13.5px}
+ .paneles .fama [data-fama] li.uno.extra{display:flex}.paneles .fama [data-fama] li.uno:last-child{grid-column:1/-1}.paneles .fama .mas{display:none}}
+.paneles .fama [data-fama] .uno .av{width:clamp(50px,4vw,60px);height:clamp(50px,4vw,60px)}
+.uno .fm-t strong{font-size:clamp(16px,1.2vw,18.5px)}
+@media(max-width:720px){.paneles .fama{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .paneles .fama [data-fama] li.uno:nth-child(n){grid-column:span 1}.paneles .fama [data-fama] li.uno:last-child:nth-child(n){grid-column:1/-1}
+ .paneles .fama .pastel{width:min(340px,100%)}.paneles .fama [data-fama] .uno .av{width:42px;height:42px}.uno .fm-t strong{font-size:14.5px}}
+@media(max-width:720px){.paneles .fama{padding-inline:12px}.paneles .fama h3.to{font-size:50px}
+ .paneles .fama [data-fama] li.uno:nth-child(n){padding:8px 7px;gap:7px}.paneles .fama [data-fama] .uno .av{width:38px;height:38px;border-width:2px}.uno .fm-t strong{font-size:clamp(13px,3.7vw,17px);letter-spacing:-.02em}
+ .gran .fm-t strong{font-size:22px;letter-spacing:-.03em}.gr-c{gap:4px}.gr-c img{height:100px}}
