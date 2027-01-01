@@ -156,3 +156,27 @@
 .hu-n{display:grid;justify-items:center;gap:.1em;color:#ffd21f;text-align:center}.hu-n b{font-size:clamp(44px,7vw,120px);font-stretch:62%;font-weight:900;line-height:.9;transform:skewX(-9deg)}.hu-n i{font:700 clamp(12px,1.3vw,20px)/1.3 "Courier New",Courier,ui-monospace,monospace;color:#fff;white-space:nowrap}
 .cab>.hu-n{position:absolute!important;z-index:3;left:14px;top:14px;padding:10px 16px;background:#08134f;border:3px dashed #f6efdc;border-radius:10px}.cab>.hu-n b{font-size:clamp(28px,3vw,48px)}
 @media(max-width:620px){.huecos-3{grid-template-columns:minmax(0,1fr)}.hueco{border-width:3px}.cab>.hu-n{left:8px;top:8px;padding:5px 9px}}
+/* Tabla de grupo: llena la tarjeta y la explicación queda chiquita abajo */
+#grupos .par .tabla{display:flex;flex-direction:column}
+#grupos .par .tabla .desliza{flex:1 1 auto;display:flex}
+#grupos .par .tabla .desliza table{flex:1 0 100%;height:100%}
+#grupos .par .tabla .ley{flex:none;max-width:none;margin:10px 0 0;font-size:11px;line-height:1.3;text-align:center}
+@media(min-width:721px){#grupos .par .tabla{padding-bottom:12px}}
+#grupos .par .tabla{padding:0!important;overflow:hidden;background:var(--hondo)!important}
+#grupos .par .tabla::after{display:none}
+#grupos .par .tabla .desliza{border-top:0;border-bottom:4px solid var(--ama);padding:0;margin:0}
+#grupos .par .tabla .desliza tr:first-child th{background:#1f3fff!important;color:#fff;border-bottom:4px solid var(--ama)}
+#grupos .par .tabla .desliza :is(td,th):first-child{padding-left:clamp(12px,1.4vw,26px)}#grupos .par .tabla .desliza :is(td,th):last-child{padding-right:clamp(12px,1.4vw,26px)}
+#grupos .par .tabla .ley{margin:0;padding:9px 12px;color:#cdd6ff}
+#grupos .par .tabla .desliza :is(td,th):nth-child(2){padding-left:14px}
+@media(max-width:720px){#grupos .par .tabla .desliza table{min-width:0;width:100%;table-layout:fixed}
+ #grupos .par .tabla .desliza :is(td,th){padding-inline:0;font-size:13.5px;text-align:center}
+ #grupos .par .tabla .desliza :is(td,th):nth-child(2){width:39%;padding-left:10px;text-align:left;font-size:14px;line-height:1.15}
+ #grupos .par .tabla .desliza th:nth-child(2){font-size:20px}#grupos .par .tabla .desliza :is(td,th):last-child{padding-right:4px;font-size:15px}
+ #grupos .par .tabla .ley .solo-m{display:none}}
+@media(max-width:720px){#grupos .par .tabla .desliza table{table-layout:auto}
+ #grupos .par .tabla .desliza :is(td,th):nth-child(n+3){width:7.6%!important;min-width:0!important;max-width:none}
+ #grupos .par .tabla .desliza :is(td,th):nth-child(2){width:auto!important;min-width:0!important;max-width:none;overflow-wrap:normal;word-break:normal}
+ #grupos .par .tabla .desliza td:nth-child(2) img{width:20px;height:auto;margin-right:6px}}
+@media(max-width:720px){#grupos .par .tabla .desliza th:nth-child(n+3){font-size:11.5px}#grupos .par .tabla .desliza tbody tr:nth-child(-n+2) td{background:#0d1f7a!important}
+ #grupos .par li:not(.jor-g){font-size:13px;padding-inline:8px;overflow-wrap:normal;word-break:normal}#grupos .par li:not(.jor-g) *{overflow-wrap:normal;word-break:normal}}
