@@ -296,7 +296,6 @@ if (torneos) {
 }
 
 await pausa();
-const COPA = '<svg class="ll-copa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.4 12H8a4 4 0 0 1-4-4V5h3zM6 7v1a2 2 0 0 0 1 1.7V7zm11 0v2.7A2 2 0 0 0 18 8V7z"/></svg>';
 /* Grupos: la tabla sale de los marcadores */
 /* Título de fase en letras de póster: primera palabra suelta y el resto sobre papel */
 const tituloP = t => { const [a, ...b] = t.split(' '); return `${b.length ? `<span class="to-1">${esc(a)}</span> ` : ''}<span class="to-2"><b>${esc(b.join(' ') || a)}</b></span>`; };
@@ -359,7 +358,7 @@ if (ucl?.equipos?.length) {
     bFase.forEach(b => b.setAttribute('aria-pressed', b.dataset.fase === k ? 'true' : 'false'));
     caja.className = `llaves llaves--${f.n}`;
     caja.innerHTML = `<div class="ll-cab"><h3 class="a to">${tituloP(f.t)}</h3><p>${f.d}</p></div>` + Array.from({ length: f.n }, (_, i) => { const m = M[i] || {}, r = res(m.marcador);
-      return `<article class="llave" style="--i:${i}" data-n="${f.n === 1 ? '' : i + 1}">${f.n === 1 ? COPA : ''}<p class="ll-n">${f.n === 1 ? `Final${ucl.final ? ' · ' + esc(ucl.final) : ''}` : `Llave ${i + 1}`}</p>${equipo(m.local)}<p class="ll-vs">${r ? `${r[1]} - ${r[2]}` : 'vs'}</p>${equipo(m.visitante)}</article>`; }).join('');
+      return `<article class="llave" style="--i:${i}" data-n="${f.n === 1 ? '' : i + 1}">${f.n === 1 ? '<img class="ll-copa ll-tro ll-ucl" src="img/trofeos/champions.webp" width="480" height="900" alt="Trofeo de la Champions" loading="lazy" decoding="async">' : ''}<p class="ll-n">${f.n === 1 ? `Final${ucl.final ? ' · ' + esc(ucl.final) : ''}` : `Llave ${i + 1}`}</p>${equipo(m.local)}<p class="ll-vs">${r ? `${r[1]} - ${r[2]}` : 'vs'}</p>${equipo(m.visitante)}</article>`; }).join('');
   };
   bFase.forEach(b => b.addEventListener('click', () => verFase(b.dataset.fase)));
   verFase('playoffs');
