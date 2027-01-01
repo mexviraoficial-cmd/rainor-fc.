@@ -195,4 +195,4 @@
 .paneles .camino{align-items:center}.paneles .camino .fin{margin:0;padding:0}
 .paneles .llaves--1 .llave{row-gap:0}.paneles .llaves--1 .llave .ll-e{grid-row:1/4;align-self:center}
 .paneles .llaves--1 .llave .ll-vs{margin-top:8px;padding:0;line-height:1}
-.paneles .camino{margin-bottom:clamp(30px,3vw,50px)!important}
+.paneles .camino+* .ll-cab,.paneles .ll-cab{padding-top:clamp(14px,1.6vw,28px)}
