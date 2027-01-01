@@ -217,3 +217,10 @@
 .paneles .cab-mun .to .to-1{line-height:.84}.paneles .cab-mun .to .to-2{font-size:.58em}
 .paneles .cab-mun .baj{max-width:34em;font-size:clamp(17px,1.3vw,22px);font-weight:600;color:#fff}
 @media(max-width:820px){.paneles .cab-mun{aspect-ratio:auto;min-height:440px;padding:44px 14px}.paneles .cab-mun .fd-img{object-position:53% 50%;filter:blur(1.6px)}.paneles .cab-mun .a.to{font-size:clamp(66px,23vw,180px)}}
+/* Encabezado de Champions: mismo formato que el Mundial */
+.paneles .cab-cha .estrellas{display:none}
+.panel#champions .cab-cha .a.to{font-size:min(13vw,186px)}
+.panel#champions .cab-cha .to-2{font-size:.62em}
+.panel#champions .cab-cha .fd-img{filter:blur(2px)}
+@media(max-width:820px){.panel#champions .cab-cha .a.to{font-size:clamp(50px,17.2vw,138px)}.panel#champions .cab-cha .fd-img{object-position:52% 50%;filter:blur(1.4px)}}
+.ll-copa.ll-ucl{filter:drop-shadow(0 16px 24px #000a) drop-shadow(0 0 30px #ffe08a8c)}
