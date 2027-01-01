@@ -196,3 +196,10 @@
 .paneles .llaves--1 .llave{row-gap:0}.paneles .llaves--1 .llave .ll-e{grid-row:1/4;align-self:center}
 .paneles .llaves--1 .llave .ll-vs{margin-top:8px;padding:0;line-height:1}
 .paneles .camino+* .ll-cab,.paneles .ll-cab{padding-top:clamp(14px,1.6vw,28px)}
+/* Etiquetas chiquitas de los espacios vacíos (se apagan en datos/espacios.json) */
+.cab>.hu-n,.hueco--tag .hu-n{display:flex;align-items:center;gap:8px;width:max-content;padding:5px 11px;background:#08134f;border:2px dashed #f6efdc;border-radius:8px}
+.cab>.hu-n b,.hueco--tag .hu-n b{font-size:20px;line-height:1}.cab>.hu-n i,.hueco--tag .hu-n i{font-size:12px}
+.hueco--tag{aspect-ratio:auto;margin:14px 0;border:0;border-radius:0;background:none;overflow:visible}
+.huecos-3:has(.hueco--tag){display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.huecos-3 .hueco--tag{margin:0}
+@media(max-width:620px){.cab>.hu-n,.hueco--tag .hu-n{padding:3px 7px;gap:6px}.cab>.hu-n b,.hueco--tag .hu-n b{font-size:16px}.cab>.hu-n i,.hueco--tag .hu-n i{font-size:10.5px}}
+@media(min-width:821px) and (max-width:1240px){#torneos .pd-i .i img.pr-f{top:16%}}
