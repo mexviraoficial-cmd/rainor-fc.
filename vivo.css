@@ -334,3 +334,11 @@
 @media(max-width:620px){.rs-discord p{display:block}}
 @media(max-width:720px){.paneles .fama h3.to{font-size:clamp(50px,15.5vw,84px)}.paneles .fama .rep-cab h3.to{font-size:clamp(30px,8.6vw,46px)}}
 @media(max-width:720px){.paneles .fama>div:first-child h3.to{flex-direction:column;flex-wrap:nowrap;width:auto;gap:.12em;font-size:clamp(46px,14vw,92px)}}
+/* Redes con imagen: el texto va arriba, en el cielo, y abajo queda libre el estadio con el botón */
+.rs::before{inset:0 0 34%;background:linear-gradient(#050714b3,#05071466 62%,transparent)}
+.rs:has(.rs-i img) :is(h3,p){text-shadow:0 2px 8px #000a}
+.rs-r{flex-direction:row;align-items:center;gap:10px;margin:0 0 clamp(10px,1vw,16px)}.rs-r i{width:clamp(38px,3vw,46px)}
+.rs-b{margin-top:auto}
+@media(max-width:1000px){.rs-r{gap:7px;margin-bottom:9px}}
+@media(min-width:621px) and (max-width:1000px){.rs-r{font-size:11px;letter-spacing:0}.rs-r i{width:32px;border-radius:9px}}
+@media(max-width:620px){.rs-r i{width:36px;border-radius:10px}.rs-discord h3{font-size:40px}.rs-discord .rs-i img{object-position:50% 88%}}
