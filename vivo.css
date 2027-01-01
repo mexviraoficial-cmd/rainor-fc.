@@ -191,3 +191,8 @@
 #champions .fmt li b{display:block;margin-bottom:6px;font-stretch:62%;font-weight:900;font-size:clamp(30px,2.7vw,46px);line-height:1;text-transform:uppercase;transform:skewX(-9deg);color:var(--ama)}#champions .fmt li:last-child b{color:#fff}
 @media(max-width:720px){#champions .fmt ul{grid-template-columns:minmax(0,1fr);padding:0}#champions .fmt li{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;text-align:left;padding:14px 4px}#champions .fmt li b{margin:0;font-size:27px;white-space:nowrap}#champions .fmt li+li{border-left:0;border-top:2px solid #ffffff38}}
 @media(min-width:821px) and (max-width:1240px){#torneos .pd-i .i img.pr-f{width:51%}#torneos .pd-i .pi dd p{max-width:33ch}#torneos .pd-i .pi{max-width:47vw}}
+/* Final alineada: .fin también es la clase de "Torneos finalizados" y le metía margen al botón */
+.paneles .camino{align-items:center}.paneles .camino .fin{margin:0;padding:0}
+.paneles .llaves--1 .llave{row-gap:0}.paneles .llaves--1 .llave .ll-e{grid-row:1/4;align-self:center}
+.paneles .llaves--1 .llave .ll-vs{margin-top:8px;padding:0;line-height:1}
+.paneles .camino{margin-bottom:clamp(30px,3vw,50px)!important}
