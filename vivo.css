@@ -181,3 +181,13 @@
 @media(max-width:720px){#grupos .par .tabla .desliza th:nth-child(n+3){font-size:11.5px}#grupos .par .tabla .desliza tbody tr:nth-child(-n+2) td{background:#0d1f7a!important}
  #grupos .par li:not(.jor-g){font-size:13px;padding-inline:8px;overflow-wrap:normal;word-break:normal}#grupos .par li:not(.jor-g) *{overflow-wrap:normal;word-break:normal}}
 @media(min-width:521px) and (max-width:1240px){.paneles .aviso-k>div{padding-right:13%}}
+/* Póster de "Todo sobre el Torneo 16": viene recortado de la pared blanca, sin difuminado extra */
+#torneos .pd-i .i img.pr-f{opacity:1;-webkit-mask-image:none;mask-image:none}
+/* Champions: cómo se juega, en una sola sección de texto */
+#champions .fmt{max-width:1060px;margin:clamp(26px,3vw,46px) auto;text-align:center}
+#champions .fmt-t{max-width:36em;margin:0 auto 24px;font-size:clamp(18px,1.5vw,25px);line-height:1.4;color:#fff;text-wrap:balance}#champions .fmt-t b{color:var(--ama)}
+#champions .fmt ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:22px 0;list-style:none;border-block:2px solid #ffffff38}
+#champions .fmt li{padding:0 16px;font-size:clamp(16px,1.1vw,18px);line-height:1.35;color:#e8ecff}#champions .fmt li+li{border-left:2px solid #ffffff38}
+#champions .fmt li b{display:block;margin-bottom:6px;font-stretch:62%;font-weight:900;font-size:clamp(30px,2.7vw,46px);line-height:1;text-transform:uppercase;transform:skewX(-9deg);color:var(--ama)}#champions .fmt li:last-child b{color:#fff}
+@media(max-width:720px){#champions .fmt ul{grid-template-columns:minmax(0,1fr);padding:0}#champions .fmt li{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;text-align:left;padding:14px 4px}#champions .fmt li b{margin:0;font-size:27px;white-space:nowrap}#champions .fmt li+li{border-left:0;border-top:2px solid #ffffff38}}
+@media(min-width:821px) and (max-width:1240px){#torneos .pd-i .i img.pr-f{width:51%}#torneos .pd-i .pi dd p{max-width:33ch}#torneos .pd-i .pi{max-width:47vw}}
