@@ -224,3 +224,5 @@
 .panel#champions .cab-cha .fd-img{filter:blur(2px)}
 @media(max-width:820px){.panel#champions .cab-cha .a.to{font-size:clamp(50px,17.2vw,138px)}.panel#champions .cab-cha .fd-img{object-position:52% 50%;filter:blur(1.4px)}}
 .ll-copa.ll-ucl{filter:drop-shadow(0 16px 24px #000a) drop-shadow(0 0 30px #ffe08a8c)}
+.panel#grupos .cab-mun .fd-img{filter:blur(2px)}
+@media(max-width:820px){.panel#grupos .cab-mun .fd-img{object-position:51% 50%;filter:blur(1.4px)}}
