@@ -332,3 +332,5 @@
 @media(max-width:1000px){.rs p{display:none}.rs h3{margin-bottom:9px}}
 @media(min-width:621px) and (max-width:1000px){.rss{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.rs{padding:10px}.rs h3{font-size:22px}.rs-r{font-size:12px}.rs-r i{width:40px}.rs-b{font-size:14px;padding:6px 10px}.rs-i.hueco--tag{display:none}}
 @media(max-width:620px){.rs-discord p{display:block}}
+@media(max-width:720px){.paneles .fama h3.to{font-size:clamp(50px,15.5vw,84px)}.paneles .fama .rep-cab h3.to{font-size:clamp(30px,8.6vw,46px)}}
+@media(max-width:720px){.paneles .fama>div:first-child h3.to{flex-direction:column;flex-wrap:nowrap;width:auto;gap:.12em;font-size:clamp(46px,14vw,92px)}}
