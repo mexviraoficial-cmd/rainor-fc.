@@ -352,3 +352,13 @@
 .rs-n>.rs-s:has(.rs-f img)::before{background:linear-gradient(-90deg,#05071473,#05071433 42%,transparent 62%)}
 .rs-n>div:has(.rs-f img) .rs-f img{filter:brightness(1.18) saturate(1.1)}
 .rs-n p{text-shadow:0 1px 3px #000c,0 2px 12px #000c}
+
+/* Comunidad: fotos difuminadas para que mande el texto */
+.rs-n>div:has(.rs-f img) .rs-f img{filter:blur(3px) brightness(1.02) saturate(1.1);transform:scale(1.05)}
+.rs-i img{filter:blur(2.5px) brightness(.9) saturate(1.08);transform:scale(1.06)}
+.rs-n>div:has(.rs-f img)::before{background:linear-gradient(90deg,#071046b3,#07104673 45%,#0710461f 85%)}
+.rs-n>.rs-s:has(.rs-f img)::before{background:linear-gradient(-90deg,#071046b3,#07104673 45%,#0710461f 85%)}
+.rs:has(.rs-i img)::before{inset:0;background:linear-gradient(#050a2ecc,#050a2e99 50%,#050a2e40)}
+@media(max-width:1000px){.rs-n>div:has(.rs-f img) .rs-f img{filter:blur(2px) brightness(1.02) saturate(1.1)}.rs-i img{filter:blur(1.6px) brightness(.9) saturate(1.08)}}
+/* la foto de las cabeceras llega hasta el borde derecho */
+.paneles .cab-mun .fd-img{max-width:none!important}
